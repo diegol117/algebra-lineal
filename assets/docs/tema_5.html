@@ -125,12 +125,12 @@
 
       <h3 class="section-title" id="sec-1-1">1.1 Definición</h3>
       <p>Se puede considerar que una sucesión es una lista de números escritos en un orden definido:</p>
-      $$a_1,\; a_2,\; a_3,\; a_4,\; \dots,\; a_n,\; \dots$$
+      $$a_1,\; a_2,\; a_3,\; a_4,\; \cdots,\; a_n,\; \cdots$$
       <p>El número $a_1$ recibe el nombre de primer término, $a_2$ es el segundo término y, en general, $a_n$ es el
         $n$-ésimo término. Aquí se trata exclusivamente con sucesiones infinitas, por lo que cada término $a_n$ tiene un
         sucesor $a_{n+1}$. Para todo entero positivo $n$ hay un número correspondiente $a_n$, por lo que una sucesión se
         puede definir formalmente como una función cuyo dominio es el conjunto de enteros positivos. Por lo regular, se
-        escribe $a_n$ en lugar de la notación de función $f(n)$. La sucesión $\{a_1,a_2,a_3,\dots\}$ también se denota
+        escribe $a_n$ en lugar de la notación de función $f(n)$. La sucesión $\{a_1,a_2,a_3,\cdots\}$ también se denota
         mediante $\{a_n\}$ o $\{a_n\}_{n=1}^{\infty}$.</p>
 
       <div class="callout callout-def">
@@ -190,9 +190,9 @@
         <ul>
           <li><strong>Límite finito ($L$):</strong> los términos $a_n$ se aproximan tanto a $L$ como se quiera para $n$
             suficientemente grande:
-            $$\forall\varepsilon>0,\;\exists N\in\mathbb{N}\text{ tal que } n\ge N\implies|a_n-L|<\varepsilon$$ </li>
+            $$\forall\varepsilon>0,\;\exists N\in\mathbb{N}\text{ tal que } n\ge N\Rightarrow|a_n-L|<\varepsilon$$ </li>
           <li><strong>Límite infinito ($\infty$):</strong> los términos $a_n$ crecen indefinidamente y sin cota:
-            $$\forall M>0,\;\exists N\in\mathbb{N}\text{ tal que } n\ge N\implies a_n>M$$
+            $$\forall M>0,\;\exists N\in\mathbb{N}\text{ tal que } n\ge N\Rightarrow a_n>M$$
           </li>
         </ul>
       </div>
@@ -563,7 +563,7 @@
 
       <h3 class="section-title" id="sec-3-1">3.1 Sucesión vs. serie</h3>
       <ul>
-        <li><strong>Sucesión ($\{a_n\}$):</strong> lista ordenada infinita $a_1,a_2,\dots$. Su estudio se centra en el
+        <li><strong>Sucesión ($\{a_n\}$):</strong> lista ordenada infinita $a_1,a_2,\cdots$. Su estudio se centra en el
           comportamiento de los términos individuales $a_n$ cuando $n\to\infty$.</li>
         <li><strong>Serie ($\sum a_n$):</strong> suma infinita $a_1+a_2+a_3+\cdots$. Su convergencia depende de cómo se
           acumula la suma, no solo de que $a_n\to 0$.</li>
@@ -577,12 +577,12 @@
         <p style="margin:0;">Para $\sum_{n=1}^{\infty}a_n$ se define la $n$-ésima <strong>suma parcial</strong>
           $s_n=\sum_{i=1}^{n}a_i$:</p>
         <ul>
-          <li>$\displaystyle\lim_{n\to\infty}s_n=s\in\mathbb{R}\implies \sum_{n=1}^{\infty}a_n=s$ (serie
+          <li>$\displaystyle\lim_{n\to\infty}s_n=s\in\mathbb{R}\Rightarrow \sum_{n=1}^{\infty}a_n=s$ (serie
             <strong>convergente</strong>).
           </li>
-          <li>$\sum_{n=1}^{\infty}a_n$ convergente $\implies\lim_{n\to\infty}a_n=0$ (condición necesaria, no
+          <li>$\sum_{n=1}^{\infty}a_n$ convergente $\Rightarrow\lim_{n\to\infty}a_n=0$ (condición necesaria, no
             suficiente).</li>
-          <li>$\sum a_n$ divergente $\iff\lim s_n$ no existe o no es finito.</li>
+          <li>$\sum a_n$ divergente $\Leftrightarrow\lim s_n$ no existe o no es finito.</li>
         </ul>
       </div>
       <p>El Teorema de la Sucesión Monótona corona el análisis asegurando que toda estructura que sea simultáneamente
@@ -626,51 +626,51 @@
         <div class="callout-title">📐 Criterio de la integral</div>
         <p style="margin:0;">Sea \(a_n=f(n)\), con \(f(x)\) continua, positiva y decreciente en \([1,\infty)\):</p>
         <ul>
-          <li>Si \(\int_1^\infty f(x)\,dx\) es convergente \(\implies\sum a_n\) <strong>convergente</strong>.</li>
-          <li>Si \(\int_1^\infty f(x)\,dx\) es divergente \(\implies\sum a_n\) <strong>divergente</strong>.</li>
+          <li>Si \(\int_1^\infty f(x)\,dx\) es convergente \(\Rightarrow\sum a_n\) <strong>convergente</strong>.</li>
+          <li>Si \(\int_1^\infty f(x)\,dx\) es divergente \(\Rightarrow\sum a_n\) <strong>divergente</strong>.</li>
         </ul>
       </div>
 
       <p>La justificación geométrica de este criterio se aprecia al comparar el área total bajo la curva continua
         \(f(x)\) con la suma de las áreas de los rectángulos definidos por los términos discretos \(a_n = f(n)\). Si la
         integral acumulada hasta el infinito es finita, los rectángulos (que representan la serie) también lo serán:</p>
-<div class="diagram-container">
-  <svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;">
-    <defs>
-      <marker id="ah6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-        <path d="M0,0 L10,5 L0,10 Z" fill="#1e293b" />
-      </marker>
-    </defs>
+      <div class="diagram-container">
+        <svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;">
+          <defs>
+            <marker id="ah6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 Z" fill="#1e293b" />
+            </marker>
+          </defs>
 
-    <!-- Ejes con flechas -->
-    <line x1="40" y1="230" x2="530" y2="230" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ah6)" />
-    <line x1="40" y1="230" x2="40" y2="20" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ah6)" />
+          <!-- Ejes con flechas -->
+          <line x1="40" y1="230" x2="530" y2="230" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ah6)" />
+          <line x1="40" y1="230" x2="40" y2="20" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ah6)" />
 
-    <!-- Etiquetas de los ejes -->
-    <text x="525" y="250" font-size="13" fill="#1e293b">x</text>
-    <text x="15" y="25" font-size="13" fill="#1e293b">y</text>
+          <!-- Etiquetas de los ejes -->
+          <text x="525" y="250" font-size="13" fill="#1e293b">x</text>
+          <text x="15" y="25" font-size="13" fill="#1e293b">y</text>
 
-    <!-- Leyenda -->
-    <text x="245" y="75" font-size="13" fill="#1e40af">\(a_n = f(n)\) (Términos)</text>
-    <rect x="245" y="88" width="11" height="11" fill="#b91c1c" />
-    <text x="262" y="99" font-size="13" fill="#b91c1c">Rectángulos de área \(a_n\)</text>
+          <!-- Leyenda -->
+          <text x="245" y="75" font-size="13" fill="#1e40af">\(a_n = f(n)\) (Términos)</text>
+          <rect x="245" y="88" width="11" height="11" fill="#b91c1c" />
+          <text x="262" y="99" font-size="13" fill="#b91c1c">Rectángulos de área \(a_n\)</text>
 
-    <!-- Ecuación de la curva -->
-    <text x="370" y="195" font-size="15" fill="#1e40af">\(f(x) = 3.5e^{-0.35x}\)</text>
+          <!-- Ecuación de la curva -->
+          <text x="370" y="195" font-size="15" fill="#1e40af">\(f(x) = 3.5e^{-0.35x}\)</text>
 
-    <!-- Rectángulos sobre [n,n+1] con altura a_n=f(n) -->
-    <g fill="none" stroke="#b91c1c" stroke-width="1.5">
-      <rect x="40" y="142.1" width="55" height="87.9" />
-      <rect x="95" y="167.5" width="55" height="62.5" />
-      <rect x="150" y="185.4" width="55" height="44.6" />
-      <rect x="205" y="198" width="55" height="32" />
-      <rect x="260" y="207" width="55" height="23" />
-      <rect x="315" y="213.6" width="55" height="16.4" />
-      <rect x="370" y="218.6" width="55" height="11.4" />
-    </g>
+          <!-- Rectángulos sobre [n,n+1] con altura a_n=f(n) -->
+          <g fill="none" stroke="#b91c1c" stroke-width="1.5">
+            <rect x="40" y="142.1" width="55" height="87.9" />
+            <rect x="95" y="167.5" width="55" height="62.5" />
+            <rect x="150" y="185.4" width="55" height="44.6" />
+            <rect x="205" y="198" width="55" height="32" />
+            <rect x="260" y="207" width="55" height="23" />
+            <rect x="315" y="213.6" width="55" height="16.4" />
+            <rect x="370" y="218.6" width="55" height="11.4" />
+          </g>
 
-    <!-- Curva f(x) corregida pasando exactamente por los puntos -->
-    <path d="M 40 142.1
+          <!-- Curva f(x) corregida pasando exactamente por los puntos -->
+          <path d="M 40 142.1
              C 60 156, 80 164, 95 167.5
              C 115 172, 135 181, 150 185.4
              C 170 190, 185 194.5, 205 198
@@ -678,31 +678,30 @@
              C 285 210, 300 211.5, 315 213.6
              C 335 215.5, 350 217, 370 218.6
              C 390 220, 410 221.5, 425 222.3
-             C 450 224.5, 480 227.5, 520 230"
-          fill="none" stroke="#1e40af" stroke-width="2" />
+             C 450 224.5, 480 227.5, 520 230" fill="none" stroke="#1e40af" stroke-width="2" />
 
-    <!-- Puntos a_n = f(n) -->
-    <g fill="#0f172a">
-      <circle cx="40" cy="142.1" r="3.5" />
-      <circle cx="95" cy="167.5" r="3.5" />
-      <circle cx="150" cy="185.4" r="3.5" />
-      <circle cx="205" cy="198" r="3.5" />
-      <circle cx="260" cy="207" r="3.5" />
-      <circle cx="315" cy="213.6" r="3.5" />
-      <circle cx="370" cy="218.6" r="3.5" />
-    </g>
+          <!-- Puntos a_n = f(n) -->
+          <g fill="#0f172a">
+            <circle cx="40" cy="142.1" r="3.5" />
+            <circle cx="95" cy="167.5" r="3.5" />
+            <circle cx="150" cy="185.4" r="3.5" />
+            <circle cx="205" cy="198" r="3.5" />
+            <circle cx="260" cy="207" r="3.5" />
+            <circle cx="315" cy="213.6" r="3.5" />
+            <circle cx="370" cy="218.6" r="3.5" />
+          </g>
 
-    <!-- Marcas y etiquetas del eje x -->
-    <g font-size="11" fill="#334155" text-anchor="middle">
-      <text x="40" y="250">1</text><text x="95" y="250">2</text>
-      <text x="150" y="250">3</text><text x="205" y="250">4</text>
-      <text x="260" y="250">5</text><text x="315" y="250">6</text>
-      <text x="370" y="250">7</text><text x="425" y="250">8</text>
-    </g>
-  </svg>
-  <p class="diagram-caption" style="text-align: justify;">Figura 2: Interpretación geométrica del Criterio de la
-    Integral relacionando el área bajo la curva continua con la suma discreta de los rectángulos.</p>
-</div>
+          <!-- Marcas y etiquetas del eje x -->
+          <g font-size="11" fill="#334155" text-anchor="middle">
+            <text x="40" y="250">1</text><text x="95" y="250">2</text>
+            <text x="150" y="250">3</text><text x="205" y="250">4</text>
+            <text x="260" y="250">5</text><text x="315" y="250">6</text>
+            <text x="370" y="250">7</text><text x="425" y="250">8</text>
+          </g>
+        </svg>
+        <p class="diagram-caption" style="text-align: justify;">Figura 2: Interpretación geométrica del Criterio de la
+          Integral relacionando el área bajo la curva continua con la suma discreta de los rectángulos.</p>
+      </div>
       <h3 class="section-title" id="sec-3-4">3.4 Aplicación: serie $p$</h3>
       <div class="callout callout-thm">
         <div class="callout-title">📐 Convergencia de la serie $p$</div>
@@ -714,7 +713,7 @@
       </div>
 
       <div class="example-box">
-        <div class="example-header">🧩 Ejemplo 3.1: Serie de Basilea generalizada ($p=2$)</div>
+        <div class="example-header">🧩 Ejemplo 3.1: Serie de Basilea generalizada</div>
         <p>Estudiar la convergencia de $\sum_{n=1}^{\infty}\frac{1}{n^2}$.</p>
         <details class="solution">
           <summary>🔍 Ver solución</summary>
@@ -730,385 +729,442 @@
       <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
     </section>
 
-<!-- ===================================================================== -->
-<!-- MÓDULO 04: SERIE GEOMÉTRICA Y ALTERNANTES                            -->
-<!-- ===================================================================== -->
-<section class="card" id="mod-4">
-  <h2 class="module-title"><span class="badge">MÓDULO 04</span> Serie Geométrica y Alternantes</h2>
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 04: SERIE GEOMÉTRICA Y ALTERNANTES                            -->
+    <!-- ===================================================================== -->
+    <section class="card" id="mod-4">
+      <h2 class="module-title"><span class="badge">MÓDULO 04</span> Serie Geométrica y Alternantes</h2>
 
-  <h3 class="section-title" id="sec-4-1">4.1 Aplicación del Criterio: Serie \(p\)</h3>
+      <h3 class="section-title" id="sec-4-1">4.1 Aplicación del Criterio: Serie \(p\)</h3>
 
-  <p>Una de las aplicaciones directas y más útiles del Criterio de la Integral es el estudio de la <strong>Serie \(p\)</strong>, definida de la forma general \(\sum_{n=1}^{\infty} \frac{1}{n^p}\).</p>
+      <p>Una de las aplicaciones directas y más útiles del Criterio de la Integral es el estudio de la <strong>Serie
+          \(p\)</strong>, definida de la forma general \(\sum_{n=1}^{\infty} \frac{1}{n^p}\).</p>
 
-  <div class="callout callout-thm">
-    <div class="callout-title">📐 Convergencia de la Serie \(p\)</div>
-    <p style="margin:0;">Sea una serie \(p\) (también llamada serie hiperarmónica) definida por la expresión:</p>
-    \[
-    \sum_{n=1}^{\infty} \frac{1}{n^p} = 1 + \frac{1}{2^p} + \frac{1}{3^p} + \frac{1}{4^p} + \dots
-    \]
-    <p>donde \(p\) es una constante real. Su criterio de convergencia se establece según el valor del exponente \(p\):</p>
-    <ul>
-      <li>La serie <strong>converge</strong> si y solo si el exponente es estrictamente mayor que uno (\(p > 1\)).</li>
-      <li>La serie <strong>diverge</strong> si el exponente es menor o igual a uno (\(p \le 1\)).</li>
-    </ul>
-  </div>
+      <div class="callout callout-thm">
+        <div class="callout-title">📐 Convergencia de la Serie \(p\)</div>
+        <p style="margin:0;">Sea una serie \(p\) (también llamada serie hiperarmónica) definida por la expresión:</p>
+        \[
+        \sum_{n=1}^{\infty} \frac{1}{n^p} = 1 + \frac{1}{2^p} + \frac{1}{3^p} + \frac{1}{4^p} + \cdots
+        \]
+        <p>donde \(p\) es una constante real. Su criterio de convergencia se establece según el valor del exponente
+          \(p\):</p>
+        <ul>
+          <li>La serie <strong>converge</strong> si y solo si el exponente es estrictamente mayor que uno (\(p > 1\)).
+          </li>
+          <li>La serie <strong>diverge</strong> si el exponente es menor o igual a uno (\(p \le 1\)).</li>
+        </ul>
+      </div>
 
-  <div class="example-box">
-    <div class="example-header">🧩 Ejemplo 4.1: Serie \(p\) con \(p = 2\)</div>
-    <p>Tomemos como ejemplo el caso particular \(p = 2\) (conocida como la serie de Basilea generalizada), cuyos términos son \(a_n = \frac{1}{n^2}\). Si definimos la función continua \(f(x) = \frac{1}{x^2}\) para \(x \ge 1\), evaluamos su integral impropia:</p>
-    $$
-    \int_{1}^{\infty} \frac{1}{x^2} \, dx = \lim_{t \to \infty} \left[ -\frac{1}{x} \right]_{1}^{t} = \lim_{t \to \infty} \left( -\frac{1}{t} + 1 \right) = 1
-    $$
-    <p>Como el valor de la integral es finito (\(1 < \infty\)), el Criterio de la Integral garantiza que la serie \(\sum_{n=1}^{\infty} \frac{1}{n^2}\) es <strong>convergente</strong>. De forma general, se demuestra que la serie \(p\) converge si \(p > 1\) y diverge si \(p \le 1\).</p>
-  </div>
+      <div class="example-box">
+        <div class="example-header">🧩 Ejemplo 4.1: Serie p</div>
+        <p>Tomemos como ejemplo el caso particular \(p = 2\) (conocida como la serie de Basilea generalizada), cuyos
+          términos son \(a_n = \frac{1}{n^2}\). Si definimos la función continua \(f(x) = \frac{1}{x^2}\) para \(x \ge
+          1\), evaluamos su integral impropia:</p>
+        $$
+        \int_{1}^{\infty} \frac{1}{x^2} \, dx = \lim_{t \to \infty} \left[ -\frac{1}{x} \right]_{1}^{t} = \lim_{t \to
+        \infty} \left( -\frac{1}{t} + 1 \right) = 1
+        $$
+        <p>Como el valor de la integral es finito (\(1 < \infty\)), el Criterio de la Integral garantiza que la serie
+            \(\sum_{n=1}^{\infty} \frac{1}{n^2}\) es <strong>convergente</strong>. De forma general, se demuestra que la
+            serie \(p\) converge si \(p > 1\) y diverge si \(p \le 1\).</p>
+      </div>
 
-  <p>La siguiente gráfica muestra cómo decaen los términos \(a_n = \frac{1}{n^2}\) de forma polinómica acelerada:</p>
+      <p>La siguiente gráfica muestra cómo decaen los términos \(a_n = \frac{1}{n^2}\) de forma polinómica acelerada:
+      </p>
 
-  <div class="diagram-container">
-    <svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;">
-      <defs>
-        <marker id="ah-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0,0 L10,5 L0,10 Z" fill="#1e293b" />
-        </marker>
-      </defs>
-      <line x1="40" y1="220" x2="530" y2="220" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ah-p)" />
-      <line x1="40" y1="220" x2="40" y2="20" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ah-p)" />
-      <text x="525" y="240" font-size="13" fill="#1e293b">n</text>
-      <text x="15" y="25" font-size="13" fill="#1e293b">aₙ</text>
+      <div class="diagram-container">
+        <svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;">
+          <defs>
+            <marker id="ah-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 Z" fill="#1e293b" />
+            </marker>
+          </defs>
+          <line x1="40" y1="220" x2="530" y2="220" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ah-p)" />
+          <line x1="40" y1="220" x2="40" y2="20" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ah-p)" />
+          <text x="525" y="240" font-size="13" fill="#1e293b">n</text>
+          <text x="15" y="25" font-size="13" fill="#1e293b">aₙ</text>
 
-      <!-- Curva f(x) = 3.5 / x^2 escalada para visualización -->
-      <path d="M 40 100 C 70 160, 80 170, 100 185 C 130 198, 150 203, 160 204.5 C 190 209.5, 210 211, 220 211.3 C 260 213.8, 300 215.2, 340 216.1 C 400 217.3, 430 217.8, 460 217.8" fill="none" stroke="#1e40af" stroke-width="2" />
+          <!-- Curva f(x) = 3.5 / x^2 escalada para visualización -->
+          <path
+            d="M 40 100 C 70 160, 80 170, 100 185 C 130 198, 150 203, 160 204.5 C 190 209.5, 210 211, 220 211.3 C 260 213.8, 300 215.2, 340 216.1 C 400 217.3, 430 217.8, 460 217.8"
+            fill="none" stroke="#1e40af" stroke-width="2" />
 
-      <!-- Puntos de la serie p -->
-      <g fill="#1e40af">
-        <circle cx="40" cy="100" r="4.5" />
-        <circle cx="100" cy="185" r="4.5" />
-        <circle cx="160" cy="204.5" r="4.5" />
-        <circle cx="220" cy="211.3" r="4.5" />
-        <circle cx="280" cy="214.4" r="4.5" />
-        <circle cx="340" cy="216.1" r="4.5" />
-        <circle cx="400" cy="217.2" r="4.5" />
-        <circle cx="460" cy="217.8" r="4.5" />
-      </g>
+          <!-- Puntos de la serie p -->
+          <g fill="#1e40af">
+            <circle cx="40" cy="100" r="4.5" />
+            <circle cx="100" cy="185" r="4.5" />
+            <circle cx="160" cy="204.5" r="4.5" />
+            <circle cx="220" cy="211.3" r="4.5" />
+            <circle cx="280" cy="214.4" r="4.5" />
+            <circle cx="340" cy="216.1" r="4.5" />
+            <circle cx="400" cy="217.2" r="4.5" />
+            <circle cx="460" cy="217.8" r="4.5" />
+          </g>
 
-      <!-- Etiquetas de los ejes -->
-      <g font-size="11" fill="#334155" text-anchor="middle">
-        <text x="40" y="240">1</text>
-        <text x="100" y="240">2</text>
-        <text x="160" y="240">3</text>
-        <text x="220" y="240">4</text>
-        <text x="280" y="240">5</text>
-        <text x="340" y="240">6</text>
-        <text x="400" y="240">7</text>
-        <text x="460" y="240">8</text>
-      </g>
+          <!-- Etiquetas de los ejes -->
+          <g font-size="11" fill="#334155" text-anchor="middle">
+            <text x="40" y="240">1</text>
+            <text x="100" y="240">2</text>
+            <text x="160" y="240">3</text>
+            <text x="220" y="240">4</text>
+            <text x="280" y="240">5</text>
+            <text x="340" y="240">6</text>
+            <text x="400" y="240">7</text>
+            <text x="460" y="240">8</text>
+          </g>
 
-      <!-- Leyenda -->
-      <text x="180" y="100" font-size="13" fill="#1e40af">aₙ = 1/n² (p = 2 &gt; 1)</text>
-    </svg>
-    <p class="diagram-caption">Figura 3: Términos de la serie p con p = 2, demostrando su rápida convergencia respaldada por la integral.</p>
-  </div>
+          <!-- Leyenda -->
+          <text x="180" y="100" font-size="13" fill="#1e40af">aₙ = 1/n² (p = 2 &gt; 1)</text>
+        </svg>
+        <p class="diagram-caption">Figura 3: Términos de la serie p con p = 2, demostrando su rápida convergencia
+          respaldada por la integral.</p>
+      </div>
 
-  <h3 class="section-title" id="sec-4-2">4.2 Serie geométrica</h3>
-  <div class="callout callout-thm">
-    <div class="callout-title">📐 Convergencia de la serie geométrica</div>
-    <p style="margin:0;">Para la serie geométrica \(\sum_{n=1}^{\infty}ar^{n-1}=a+ar+ar^2+\cdots\) (con \(a\neq 0\)):</p>
-    <ul>
-      <li><strong>Converge</strong> si \(|r|<1\), con suma \(s=\dfrac{a}{1-r}\).</li>
-      <li><strong>Diverge</strong> si \(|r|\ge 1\).</li>
-    </ul>
-  </div>
+      <h3 class="section-title" id="sec-4-2">4.2 Serie geométrica</h3>
+      <div class="callout callout-thm">
+        <div class="callout-title">📐 Convergencia de la serie geométrica</div>
+        <p style="margin:0;">Para la serie geométrica \(\sum_{n=1}^{\infty}ar^{n-1}=a+ar+ar^2+\cdots\) (con \(a\neq
+          0\)):</p>
+        <ul>
+          <li><strong>Converge</strong> si \(|r|<1\), con suma \(s=\dfrac{a}{1-r}\).</li>
+          <li><strong>Diverge</strong> si \(|r|\ge 1\).</li>
+        </ul>
+      </div>
 
-  <div class="example-box">
-    <div class="example-header">🧩 Ejemplo 4.2: Serie geométrica con \(a=4\), \(r=0.65\)</div>
-    <p>Tomemos como ejemplo concreto los valores \(a = 4\) y \(r = 0.65\) (\(|r| < 1\)), cuyos términos son \(a_n = 4(0.65)^{n-1}\). Al tomar el límite cuando \(n \to \infty\), puesto que \(|r| < 1\), se tiene que \(\lim_{n \to \infty} r^n = 0\), lo que lleva a la suma total:</p>
-    $$s=\frac{a}{1-r}=\frac{4}{1-0.65}=\frac{4}{0.35}=\frac{80}{7}\approx 11.43$$
-  </div>
+      <div class="example-box">
+        <div class="example-header">🧩 Ejemplo 4.2: Serie geométrica</div>
+        <p>Tomemos como ejemplo concreto los valores \(a = 4\) y \(r = 0.65\) (\(|r| < 1\)), cuyos términos son
+            \(a_n=4(0.65)^{n-1}\). Al tomar el límite cuando \(n \to \infty\), puesto que \(|r| < 1\), se tiene que
+            \(\lim_{n \to \infty} r^n=0\), lo que lleva a la suma total:</p>
+            $$s=\frac{a}{1-r}=\frac{4}{1-0.65}=\frac{4}{0.35}=\frac{80}{7}\approx 11.43$$
+      </div>
 
-  <p>A continuación se ilustra el comportamiento de los términos de esta serie geométrica:</p>
+      <p>A continuación se ilustra el comportamiento de los términos de esta serie geométrica:</p>
 
-  <div class="diagram-container">
-    <svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;">
-      <defs>
-        <marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0,0 L10,5 L0,10 Z" fill="#1e293b" />
-        </marker>
-      </defs>
-      <line x1="40" y1="220" x2="530" y2="220" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ah-g)" />
-      <line x1="40" y1="220" x2="40" y2="20" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ah-g)" />
-      <text x="525" y="240" font-size="13" fill="#1e293b">n</text>
-      <text x="15" y="25" font-size="13" fill="#1e293b">aₙ</text>
+      <div class="diagram-container">
+        <svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;">
+          <defs>
+            <marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 Z" fill="#1e293b" />
+            </marker>
+          </defs>
+          <line x1="40" y1="220" x2="530" y2="220" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ah-g)" />
+          <line x1="40" y1="220" x2="40" y2="20" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ah-g)" />
+          <text x="525" y="240" font-size="13" fill="#1e293b">n</text>
+          <text x="15" y="25" font-size="13" fill="#1e293b">aₙ</text>
 
-<!-- Curva a_n = 4(0.65)^{n-1} suavizada con derivadas exactas -->
-<path d="M 40 60
+          <!-- Curva a_n = 4(0.65)^{n-1} suavizada con derivadas exactas -->
+          <path d="M 40 60
          C 60 83, 80 101.1, 100 116
          C 120 130.9, 140 142.7, 160 152.4
          C 180 162.1, 200 169.8, 220 176.1
          C 240 182.4, 260 187.3, 280 191.4
          C 300 195.5, 320 198.7, 340 201.4
          C 360 204.1, 380 206.2, 400 207.9
-         C 420 209.6, 440 211.1, 460 212.2"
-      fill="none" stroke="#7c3aed" stroke-width="2" />
-      <!-- Puntos de la serie geométrica -->
-      <g fill="#16a34a">
-        <circle cx="40" cy="60" r="4.5" />
-        <circle cx="100" cy="116" r="4.5" />
-        <circle cx="160" cy="152.4" r="4.5" />
-        <circle cx="220" cy="176.1" r="4.5" />
-        <circle cx="280" cy="191.4" r="4.5" />
-        <circle cx="340" cy="201.4" r="4.5" />
-        <circle cx="400" cy="207.9" r="4.5" />
-        <circle cx="460" cy="212.2" r="4.5" />
-      </g>
+         C 420 209.6, 440 211.1, 460 212.2" fill="none" stroke="#7c3aed" stroke-width="2" />
+          <!-- Puntos de la serie geométrica -->
+          <g fill="#16a34a">
+            <circle cx="40" cy="60" r="4.5" />
+            <circle cx="100" cy="116" r="4.5" />
+            <circle cx="160" cy="152.4" r="4.5" />
+            <circle cx="220" cy="176.1" r="4.5" />
+            <circle cx="280" cy="191.4" r="4.5" />
+            <circle cx="340" cy="201.4" r="4.5" />
+            <circle cx="400" cy="207.9" r="4.5" />
+            <circle cx="460" cy="212.2" r="4.5" />
+          </g>
 
-      <!-- Etiquetas de los ejes -->
-      <g font-size="11" fill="#334155" text-anchor="middle">
-        <text x="40" y="240">1</text>
-        <text x="100" y="240">2</text>
-        <text x="160" y="240">3</text>
-        <text x="220" y="240">4</text>
-        <text x="280" y="240">5</text>
-        <text x="340" y="240">6</text>
-        <text x="400" y="240">7</text>
-        <text x="460" y="240">8</text>
-      </g>
+          <!-- Etiquetas de los ejes -->
+          <g font-size="11" fill="#334155" text-anchor="middle">
+            <text x="40" y="240">1</text>
+            <text x="100" y="240">2</text>
+            <text x="160" y="240">3</text>
+            <text x="220" y="240">4</text>
+            <text x="280" y="240">5</text>
+            <text x="340" y="240">6</text>
+            <text x="400" y="240">7</text>
+            <text x="460" y="240">8</text>
+          </g>
 
-      <!-- Leyenda -->
-      <text x="180" y="100" font-size="13" fill="#16a34a">aₙ → 0 (|r| = 0.65 &lt; 1)</text>
-    </svg>
-    <p class="diagram-caption">Figura 4: Decrecimiento exponencial de los términos de la serie geométrica aₙ = 4(0.65)ⁿ⁻¹.</p>
-  </div>
-
-  <h3 class="section-title" id="sec-4-3">4.3 Series alternadas (criterio de Leibniz)</h3>
-  <div class="callout callout-thm">
-    <div class="callout-title">📐 Criterio de la serie alternada</div>
-    <p style="margin:0;">Para la serie alternada \(\sum_{n=1}^{\infty}(-1)^{n-1}b_n\) (con \(b_n>0\)):</p>
-    <ul>
-      <li><strong>Converge</strong> si:
-        <ol>
-          <li>\(b_{n+1}\le b_n\) (sucesión decreciente en valor absoluto).</li>
-          <li>\(\lim_{n\to\infty}b_n=0\).</li>
-        </ol>
-      </li>
-      <li><strong>Estimación del residuo:</strong> \(|R_n|=|s-s_n|\le b_{n+1}\).</li>
-    </ul>
-  </div>
-
-  <div class="example-box">
-    <div class="example-header">🧩 Ejemplo 4.3: Serie alternada \(a_n=\frac{(-1)^{n-1}\cdot 3}{n}\)</div>
-    <p>Tomemos como ejemplo el caso particular de la serie alternada con términos \(a_n = \frac{(-1)^{n-1} \cdot 3}{n}\), cuya componente en valor absoluto es \(b_n = \frac{3}{n}\). Para verificar su convergencia utilizando el criterio, comprobamos paso a paso sus dos condiciones esenciales:</p>
-    <details class="solution">
-      <summary>🔍 Ver solución</summary>
-      <div class="solution-content">
-        <ol>
-          <li><strong>Decrecimiento (\(b_{n+1} \le b_n\)):</strong> Dado que \(n < n+1\), al evaluar las fracciones se cumple que \(\frac{3}{n+1} < \frac{3}{n}\), confirmando que los términos disminuyen monótonamente en magnitud.</li>
-          <li><strong>Límite al infinito (\(\lim_{n \to \infty} b_n = 0\)):</strong> Evaluamos el límite de la envolvente positiva:
-          \[
-          \lim_{n \to \infty} \frac{3}{n} = 0
-          \]</li>
-        </ol>
-        <p>Al cumplirse ambas hipótesis, el Criterio de la Serie Alternada garantiza que la serie es <strong>convergente</strong>.</p>
+          <!-- Leyenda -->
+          <text x="180" y="100" font-size="13" fill="#16a34a">aₙ → 0 (|r| = 0.65 &lt; 1)</text>
+        </svg>
+        <p class="diagram-caption">Figura 4: Decrecimiento exponencial de los términos de la serie geométrica aₙ =
+          4(0.65)ⁿ⁻¹.</p>
       </div>
-    </details>
-  </div>
 
-  <p>La siguiente gráfica ilustra de forma geométrica este comportamiento oscilatorio y cómo las envolventes acotan los términos:</p>
+      <h3 class="section-title" id="sec-4-3">4.3 Series alternadas (criterio de Leibniz)</h3>
+      <div class="callout callout-thm">
+        <div class="callout-title">📐 Criterio de la serie alternada</div>
+        <p style="margin:0;">Para la serie alternada \(\sum_{n=1}^{\infty}(-1)^{n-1}b_n\) (con \(b_n>0\)):</p>
+        <ul>
+          <li><strong>Converge</strong> si:
+            <ol>
+              <li>\(b_{n+1}\le b_n\) (sucesión decreciente en valor absoluto).</li>
+              <li>\(\lim_{n\to\infty}b_n=0\).</li>
+            </ol>
+          </li>
+          <li><strong>Estimación del residuo:</strong> \(|R_n|=|s-s_n|\le b_{n+1}\).</li>
+        </ul>
+      </div>
 
-  <div class="diagram-container">
-    <svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;">
-      <line x1="40" y1="140" x2="530" y2="140" stroke="#1e293b" stroke-width="1.5" />
-      <line x1="40" y1="140" x2="40" y2="20" stroke="#1e293b" stroke-width="1.5" />
-      <line x1="40" y1="140" x2="40" y2="260" stroke="#1e293b" stroke-width="1.5" />
-      <text x="525" y="158" font-size="13" fill="#1e293b">n</text>
-      <text x="15" y="25" font-size="13" fill="#1e293b">aₙ</text>
-      <!-- Envolventes b_n = 3/n: n=1..8 → y=140-33*(3/n) → arriba ; -b_n abajo -->
-<!-- Envolventes b_n = 3/n suavizadas con derivadas exactas (Corregidas) -->
-<!-- Envolventes b_n = 3/n y -3/n suavizadas sin ondulaciones -->
-<!-- Envolventes b_n = 3/n y -3/n suavizadas pasando exactamente por n = 1..7 -->
-<!-- Envolventes b_n = 3/n y -3/n suavizadas hasta n = 8 (x = 480) -->
-      <path d="M 95 41
+      <div class="example-box">
+        <div class="example-header">🧩 Ejemplo 4.3: Serie alternada </div>
+        <p>Tomemos como ejemplo el caso particular de la serie alternada con términos \(a_n = \frac{(-1)^{n-1} \cdot
+          3}{n}\), cuya componente en valor absoluto es \(b_n = \frac{3}{n}\). Para verificar su convergencia utilizando
+          el criterio, comprobamos paso a paso sus dos condiciones esenciales:</p>
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            <ol>
+              <li><strong>Decrecimiento (\(b_{n+1} \le b_n\)):</strong> Dado que \(n < n+1\), al evaluar las fracciones
+                  se cumple que \(\frac{3}{n+1} < \frac{3}{n}\), confirmando que los términos disminuyen monótonamente
+                  en magnitud.</li>
+              <li><strong>Límite al infinito (\(\lim_{n \to \infty} b_n = 0\)):</strong> Evaluamos el límite de la
+                envolvente positiva:
+                \[
+                \lim_{n \to \infty} \frac{3}{n} = 0
+                \]</li>
+            </ol>
+            <p>Al cumplirse ambas hipótesis, el Criterio de la Serie Alternada garantiza que la serie es
+              <strong>convergente</strong>.</p>
+          </div>
+        </details>
+      </div>
+
+      <p>La siguiente gráfica ilustra de forma geométrica este comportamiento oscilatorio y cómo las envolventes acotan
+        los términos:</p>
+
+      <div class="diagram-container">
+        <svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;">
+          <line x1="40" y1="140" x2="530" y2="140" stroke="#1e293b" stroke-width="1.5" />
+          <line x1="40" y1="140" x2="40" y2="20" stroke="#1e293b" stroke-width="1.5" />
+          <line x1="40" y1="140" x2="40" y2="260" stroke="#1e293b" stroke-width="1.5" />
+          <text x="525" y="158" font-size="13" fill="#1e293b">n</text>
+          <text x="15" y="25" font-size="13" fill="#1e293b">aₙ</text>
+          <!-- Envolventes b_n = 3/n: n=1..8 → y=140-33*(3/n) → arriba ; -b_n abajo -->
+          <!-- Envolventes b_n = 3/n suavizadas con derivadas exactas (Corregidas) -->
+          <!-- Envolventes b_n = 3/n y -3/n suavizadas sin ondulaciones -->
+          <!-- Envolventes b_n = 3/n y -3/n suavizadas pasando exactamente por n = 1..7 -->
+          <!-- Envolventes b_n = 3/n y -3/n suavizadas hasta n = 8 (x = 480) -->
+          <path d="M 95 41
                C 104.17 57.5, 131.67 80, 150 88
                C 168.33 96.46, 186.67 103.33, 205 107
                C 223.33 110.67, 241.67 113.19, 260 115.25
                C 278.33 117.31, 296.67 118.88, 315 120.2
                C 333.33 121.52, 351.67 122.58, 370 123.5
                C 388.33 124.42, 406.67 125.19, 425 125.86
-               C 443.33 126.53, 470.83 127.36, 480 127.63"
-            fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" />
+               C 443.33 126.53, 470.83 127.36, 480 127.63" fill="none" stroke="#7c3aed" stroke-width="2.2"
+            stroke-linecap="round" />
 
-      <path d="M 95 239
+          <path d="M 95 239
                C 104.17 222.5, 131.67 195.46, 150 189.5
                C 168.33 183.54, 186.67 176.67, 205 173
                C 223.33 169.33, 241.67 166.81, 260 164.75
                C 278.33 162.69, 296.67 161.12, 315 159.8
                C 333.33 158.48, 351.67 157.42, 370 156.5
                C 388.33 155.58, 406.67 154.81, 425 154.14
-               C 443.33 153.47, 470.83 152.64, 480 152.38"
-            fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" />
+               C 443.33 153.47, 470.83 152.64, 480 152.38" fill="none" stroke="#7c3aed" stroke-width="2.2"
+            stroke-linecap="round" />
 
-      <!-- Puntos azules discretos de a_n = (-1)^(n-1) * 3 / n para n = 1..7 -->
-      <g fill="#2563eb" stroke="#ffffff" stroke-width="1.5">
-        <circle cx="95"  cy="41"     r="4.5" /> <!-- n = 1 -->
-        <circle cx="150" cy="189.5"  r="4.5" /> <!-- n = 2 -->
-        <circle cx="205" cy="107"    r="4.5" /> <!-- n = 3 -->
-        <circle cx="260" cy="164.75" r="4.5" /> <!-- n = 4 -->
-        <circle cx="315" cy="120.2"  r="4.5" /> <!-- n = 5 -->
-        <circle cx="370" cy="156.5"  r="4.5" /> <!-- n = 6 -->
-        <circle cx="425" cy="125.86" r="4.5" /> <!-- n = 7 -->
-      </g>
-    </svg>
-    <p class="diagram-caption">Figura 5. Representación geométrica de las condiciones de convergencia para la serie alternada \(a_n = \frac{(-1)^{n-1} \cdot 3}{n}\).</p>
-  </div>
+          <!-- Puntos azules discretos de a_n = (-1)^(n-1) * 3 / n para n = 1..7 -->
+          <g fill="#2563eb" stroke="#ffffff" stroke-width="1.5">
+            <circle cx="95" cy="41" r="4.5" /> <!-- n = 1 -->
+            <circle cx="150" cy="189.5" r="4.5" /> <!-- n = 2 -->
+            <circle cx="205" cy="107" r="4.5" /> <!-- n = 3 -->
+            <circle cx="260" cy="164.75" r="4.5" /> <!-- n = 4 -->
+            <circle cx="315" cy="120.2" r="4.5" /> <!-- n = 5 -->
+            <circle cx="370" cy="156.5" r="4.5" /> <!-- n = 6 -->
+            <circle cx="425" cy="125.86" r="4.5" /> <!-- n = 7 -->
+          </g>
+        </svg>
+        <p class="diagram-caption">Figura 5. Representación geométrica de las condiciones de convergencia para la serie
+          alternada \(a_n = \frac{(-1)^{n-1} \cdot 3}{n}\).</p>
+      </div>
 
-  <p>Los puntos azules muestran los términos oscilando entre valores positivos y negativos, confinados estrictamente por las envolventes \(\pm b_n = \pm \frac{3}{n}\) (curvas violetas). Esto ilustra visualmente que los términos decrecen en magnitud (\(b_{n+1} \le b_n\)) y convergen hacia cero a medida que \(n\) crece.</p>
+      <p>Los puntos azules muestran los términos oscilando entre valores positivos y negativos, confinados estrictamente
+        por las envolventes \(\pm b_n = \pm \frac{3}{n}\) (curvas violetas). Esto ilustra visualmente que los términos
+        decrecen en magnitud (\(b_{n+1} \le b_n\)) y convergen hacia cero a medida que \(n\) crece.</p>
 
-  <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
-</section>
+      <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
+    </section>
 
-<!-- ===================================================================== -->
-<!-- MÓDULO 05: CONVERGENCIA ABSOLUTA Y CRITERIOS                         -->
-<!-- ===================================================================== -->
-<section class="card" id="mod-5">
-  <h2 class="module-title"><span class="badge">MÓDULO 05</span> Convergencia Absoluta y Criterios</h2>
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 05: CONVERGENCIA ABSOLUTA Y CRITERIOS                         -->
+    <!-- ===================================================================== -->
+    <section class="card" id="mod-5">
+      <h2 class="module-title"><span class="badge">MÓDULO 05</span> Convergencia Absoluta y Criterios</h2>
 
-  <h3 class="section-title" id="sec-5-1">5.1 Convergencia absoluta y condicional</h3>
+      <h3 class="section-title" id="sec-5-1">5.1 Convergencia absoluta y condicional</h3>
 
-  <p>Para analizar el comportamiento de una serie \(\sum_{n=1}^{\infty} a_n\), especialmente aquellas que contienen términos con signos alternantes o variables, resulta de gran utilidad estudiar la serie formada por sus valores absolutos:</p>
-  $$
-  \sum_{n=1}^{\infty} |a_n| = |a_1| + |a_2| + |a_3| + \cdots
-  $$
+      <p>Para analizar el comportamiento de una serie \(\sum_{n=1}^{\infty} a_n\), especialmente aquellas que contienen
+        términos con signos alternantes o variables, resulta de gran utilidad estudiar la serie formada por sus valores
+        absolutos:</p>
+      $$
+      \sum_{n=1}^{\infty} |a_n| = |a_1| + |a_2| + |a_3| + \cdots
+      $$
 
-  <p>Dependiendo del comportamiento de esta nueva serie, se definen dos tipos fundamentales de convergencia:</p>
+      <p>Dependiendo del comportamiento de esta nueva serie, se definen dos tipos fundamentales de convergencia:</p>
 
-  <div class="callout callout-def">
-    <div class="callout-title">📌 Definiciones</div>
-    <ul>
-      <li><strong>Convergencia absoluta:</strong> Se dice que la serie \(\sum_{n=1}^{\infty} a_n\) converge absolutamente si la serie de valores absolutos \(\sum_{n=1}^{\infty} |a_n|\) converge.</li>
-      <li><strong>Convergencia condicional:</strong> Se dice que converge condicionalmente si la serie original \(\sum_{n=1}^{\infty} a_n\) converge, pero su correspondiente serie de valores absolutos \(\sum_{n=1}^{\infty} |a_n|\) diverge.</li>
-    </ul>
-  </div>
+      <div class="callout callout-def">
+        <div class="callout-title">📌 Definiciones</div>
+        <ul>
+          <li><strong>Convergencia absoluta:</strong> Se dice que la serie \(\sum_{n=1}^{\infty} a_n\) converge
+            absolutamente si la serie de valores absolutos \(\sum_{n=1}^{\infty} |a_n|\) converge.</li>
+          <li><strong>Convergencia condicional:</strong> Se dice que converge condicionalmente si la serie original
+            \(\sum_{n=1}^{\infty} a_n\) converge, pero su correspondiente serie de valores absolutos
+            \(\sum_{n=1}^{\infty} |a_n|\) diverge.</li>
+        </ul>
+      </div>
 
-  <div class="callout callout-thm">
-    <div class="callout-title">📐 Relación de convergencia</div>
-    <p style="margin:0;">Si una serie es <strong>absolutamente convergente</strong>, entonces está garantizado que es <strong>convergente</strong>:</p>
-    $$
-    \sum_{n=1}^{\infty} |a_n| \text{ converge } \implies \sum_{n=1}^{\infty} a_n \text{ converge}
-    $$
-  </div>
+      <div class="callout callout-thm">
+        <div class="callout-title">📐 Relación de convergencia</div>
+        <p style="margin:0;">Si una serie es <strong>absolutamente convergente</strong>, entonces está garantizado que
+          es <strong>convergente</strong>:</p>
+        $$
+        \sum_{n=1}^{\infty} |a_n| \text{ converge } \Rightarrow \sum_{n=1}^{\infty} a_n \text{ converge}
+        $$
+      </div>
 
-  <p>A continuación, visualizamos de manera geométrica cómo la cota superior impuesta por la serie de valores absolutos domina y asegura el comportamiento de la serie oscilante original.</p>
+      <p>A continuación, visualizamos de manera geométrica cómo la cota superior impuesta por la serie de valores
+        absolutos domina y asegura el comportamiento de la serie oscilante original.</p>
 
-  <div class="diagram-container">
-    <svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;">
-      <line x1="40" y1="130" x2="530" y2="130" stroke="#1e293b" stroke-width="1.5" />
-      <line x1="40" y1="130" x2="40" y2="20" stroke="#1e293b" stroke-width="1.5" />
-      <line x1="40" y1="130" x2="40" y2="250" stroke="#1e293b" stroke-width="1.5" />
-      <text x="525" y="148" font-size="13" fill="#1e293b">n</text>
-      <text x="15" y="25" font-size="13" fill="#1e293b">aₙ, |aₙ|</text>
-      <!-- |a_n| = 1.5*(0.65)^{n-1} → y=130 - 50*|a_n| -->
-      <g fill="#ea580c">
-        <circle cx="95" cy="55" r="5" />
-        <circle cx="150" cy="83" r="5" />
-        <circle cx="205" cy="97.5" r="5" />
-        <circle cx="260" cy="105" r="5" />
-        <circle cx="315" cy="110" r="5" />
-        <circle cx="370" cy="113" r="5" />
-        <circle cx="425" cy="114.5" r="5" />
-        <circle cx="480" cy="115.5" r="5" />
-      </g>
-      <!-- a_n alterna signos -->
-      <g fill="#1e40af">
-        <circle cx="95" cy="55" r="3.5" />
-        <circle cx="150" cy="177" r="3.5" />
-        <circle cx="205" cy="97.5" r="3.5" />
-        <circle cx="260" cy="155" r="3.5" />
-        <circle cx="315" cy="110" r="3.5" />
-        <circle cx="370" cy="147" r="3.5" />
-        <circle cx="425" cy="114.5" r="3.5" />
-        <circle cx="480" cy="144.5" r="3.5" />
-      </g>
-      <!-- Leyenda -->
-      <text x="230" y="45" font-size="12" fill="#ea580c">|aₙ| = 1.5(0.65)ⁿ⁻¹ (Valor absoluto)</text>
-      <text x="230" y="65" font-size="12" fill="#1e40af">aₙ = (-1)ⁿ⁻¹1.5(0.65)ⁿ⁻¹ (Original)</text>
-    </svg>
-    <p class="diagram-caption">Figura 11. Comparación gráfica entre la serie oscilante \(a_n\) y su correspondiente serie de valores absolutos \(|a_n|\).</p>
-  </div>
+      <div class="diagram-container">
+        <svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;">
+          <line x1="40" y1="130" x2="530" y2="130" stroke="#1e293b" stroke-width="1.5" />
+          <line x1="40" y1="130" x2="40" y2="20" stroke="#1e293b" stroke-width="1.5" />
+          <line x1="40" y1="130" x2="40" y2="250" stroke="#1e293b" stroke-width="1.5" />
+          <text x="525" y="148" font-size="13" fill="#1e293b">n</text>
+          <text x="15" y="25" font-size="13" fill="#1e293b">aₙ, |aₙ|</text>
+          <!-- |a_n| = 1.5*(0.65)^{n-1} → y=130 - 50*|a_n| -->
+          <g fill="#ea580c">
+            <circle cx="95" cy="55" r="5" />
+            <circle cx="150" cy="83" r="5" />
+            <circle cx="205" cy="97.5" r="5" />
+            <circle cx="260" cy="105" r="5" />
+            <circle cx="315" cy="110" r="5" />
+            <circle cx="370" cy="113" r="5" />
+            <circle cx="425" cy="114.5" r="5" />
+            <circle cx="480" cy="115.5" r="5" />
+          </g>
+          <!-- a_n alterna signos -->
+          <g fill="#1e40af">
+            <circle cx="95" cy="55" r="3.5" />
+            <circle cx="150" cy="177" r="3.5" />
+            <circle cx="205" cy="97.5" r="3.5" />
+            <circle cx="260" cy="155" r="3.5" />
+            <circle cx="315" cy="110" r="3.5" />
+            <circle cx="370" cy="147" r="3.5" />
+            <circle cx="425" cy="114.5" r="3.5" />
+            <circle cx="480" cy="144.5" r="3.5" />
+          </g>
+          <!-- Leyenda -->
+          <text x="230" y="45" font-size="12" fill="#ea580c">|aₙ| = 1.5(0.65)ⁿ⁻¹ (Valor absoluto)</text>
+          <text x="230" y="65" font-size="12" fill="#1e40af">aₙ = (-1)ⁿ⁻¹1.5(0.65)ⁿ⁻¹ (Original)</text>
+        </svg>
+        <p class="diagram-caption">Figura 11. Comparación gráfica entre la serie oscilante \(a_n\) y su correspondiente
+          serie de valores absolutos \(|a_n|\).</p>
+      </div>
 
-  <p>En la representación anterior se comparan los términos de la serie oscilante \(a_n = (-1)^{n-1}1.5(0.65)^{n-1}\) (puntos azules) con los de su respectiva serie de valores absolutos \(|a_n| = 1.5(0.65)^{n-1}\) (puntos naranjas de fondo). Al aplicar los criterios analíticos correspondientes, se obtiene un valor límite \(L = 0.65 \lt 1\), lo cual confirma y garantiza la convergencia absoluta de la serie.</p>
+      <p>En la representación anterior se comparan los términos de la serie oscilante \(a_n =
+        (-1)^{n-1}1.5(0.65)^{n-1}\) (puntos azules) con los de su respectiva serie de valores absolutos \(|a_n| =
+        1.5(0.65)^{n-1}\) (puntos naranjas de fondo). Al aplicar los criterios analíticos correspondientes, se obtiene
+        un valor límite \(L = 0.65 \lt 1\), lo cual confirma y garantiza la convergencia absoluta de la serie.</p>
 
-  <p>Para determinar la convergencia absoluta de una serie, disponemos de herramientas potentes basadas en el análisis asintótico de sus términos cuando \(n\) crece indefinidamente. La elección de qué criterio utilizar depende directamente de la estructura algebraica de la serie.</p>
+      <p>Para determinar la convergencia absoluta de una serie, disponemos de herramientas potentes basadas en el
+        análisis asintótico de sus términos cuando \(n\) crece indefinidamente. La elección de qué criterio utilizar
+        depende directamente de la estructura algebraica de la serie.</p>
 
-  <h3 class="section-title" id="sec-5-2">5.2 Criterio del cociente (o de la razón)</h3>
+      <h3 class="section-title" id="sec-5-2">5.2 Criterio del cociente (o de la razón)</h3>
 
-  <p>El Criterio del Cociente resulta sumamente útil y eficaz cuando la serie contiene factoriales (\(n!\)), potencias elevadas a la \(n\) (como \(r^n\)) o productos de términos algebraicos complejos, ya que al evaluar la relación entre términos consecutivos (\(a_{n+1}\) y \(a_n\)), muchos factores se simplifican algebraicamente en el límite.</p>
+      <p>El Criterio del Cociente resulta sumamente útil y eficaz cuando la serie contiene factoriales (\(n!\)),
+        potencias elevadas a la \(n\) (como \(r^n\)) o productos de términos algebraicos complejos, ya que al evaluar la
+        relación entre términos consecutivos (\(a_{n+1}\) y \(a_n\)), muchos factores se simplifican algebraicamente en
+        el límite.</p>
 
-  <div class="callout callout-thm">
-    <div class="callout-title">📐 Criterio del cociente</div>
-    <p style="margin:0;">Sea \(\sum_{n=1}^{\infty} a_n\) una serie dada. Se define el límite del cociente de sus valores absolutos como:</p>
-    $$ L = \lim_{n \to \infty} \left| \frac{a_{n+1}}{a_n} \right| $$
-    <p style="margin-top: 0.5rem;">Según el valor obtenido de \(L\), se concluye lo siguiente:</p>
-    <ul>
-      <li><strong>Si \(L \lt 1\):</strong> La serie es <strong>absolutamente convergente</strong> (y por ende, convergente).</li>
-      <li><strong>Si \(L \gt 1\) o \(L = \infty\):</strong> La serie es <strong>divergente</strong>.</li>
-      <li><strong>Si \(L = 1\):</strong> El criterio <strong>no es concluyente</strong> (se debe recurrir a otra prueba).</li>
-    </ul>
-  </div>
+      <div class="callout callout-thm">
+        <div class="callout-title">📐 Criterio del cociente</div>
+        <p style="margin:0;">Sea \(\sum_{n=1}^{\infty} a_n\) una serie dada. Se define el límite del cociente de sus
+          valores absolutos como:</p>
+        $$ L = \lim_{n \to \infty} \left| \frac{a_{n+1}}{a_n} \right| $$
+        <p style="margin-top: 0.5rem;">Según el valor obtenido de \(L\), se concluye lo siguiente:</p>
+        <ul>
+          <li><strong>Si \(L \lt 1\):</strong> La serie es <strong>absolutamente convergente</strong> (y por ende,
+            convergente).</li>
+          <li><strong>Si \(L \gt 1\) o \(L = \infty\):</strong> La serie es <strong>divergente</strong>.</li>
+          <li><strong>Si \(L = 1\):</strong> El criterio <strong>no es concluyente</strong> (se debe recurrir a otra
+            prueba).</li>
+        </ul>
+      </div>
 
-  <p>Para ilustrar el funcionamiento práctico del Criterio del Cociente, consideremos una sucesión cuyo comportamiento asintótico nos permita verificar con claridad la frontera de convergencia establecida por la unidad.</p>
+      <p>Para ilustrar el funcionamiento práctico del Criterio del Cociente, consideremos una sucesión cuyo
+        comportamiento asintótico nos permita verificar con claridad la frontera de convergencia establecida por la
+        unidad.</p>
 
-  <div class="diagram-container">
-    <svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;">
-      <line x1="40" y1="220" x2="530" y2="220" stroke="#1e293b" stroke-width="1.5" />
-      <line x1="40" y1="220" x2="40" y2="20" stroke="#1e293b" stroke-width="1.5" />
-      <text x="525" y="240" font-size="13" fill="#1e293b">n</text>
-      <text x="15" y="25" font-size="13" fill="#1e293b">Cociente Lₙ</text>
-      <!-- L = 1 → y = 130 -->
-      <line x1="40" y1="130" x2="520" y2="130" stroke="#dc2626" stroke-dasharray="5 3" stroke-width="2" />
-      <text x="525" y="134" font-size="12" fill="#dc2626" font-weight="700">L = 1</text>
-      <!-- L_n = 1.5 + 1.2*exp(-0.4n) → y=220-35*L_n -->
-      <g fill="#16a34a">
-        <circle cx="95" cy="135" r="4.5" />
-        <circle cx="150" cy="145" r="4.5" />
-        <circle cx="205" cy="151" r="4.5" />
-        <circle cx="260" cy="155" r="4.5" />
-        <circle cx="315" cy="157.5" r="4.5" />
-        <circle cx="370" cy="159" r="4.5" />
-        <circle cx="425" cy="160" r="4.5" />
-        <circle cx="480" cy="160.5" r="4.5" />
-      </g>
-      <g font-size="11" fill="#334155" text-anchor="middle">
-        <text x="95" y="240">1</text><text x="150" y="240">2</text>
-        <text x="205" y="240">3</text><text x="260" y="240">4</text>
-        <text x="315" y="240">5</text><text x="370" y="240">6</text>
-        <text x="425" y="240">7</text><text x="480" y="240">8</text>
-      </g>
-      <!-- Leyenda explicativa -->
-      <text x="230" y="70" font-size="12" fill="#16a34a">Sucesión: aₙ = (0.6)ⁿ</text>
-      <text x="230" y="90" font-size="12" fill="#16a34a">Cociente: Lₙ = |aₙ₊₁ / aₙ| = 0.6 &lt; 1</text>
-    </svg>
-    <p class="diagram-caption">Figura 12. Estabilización de los valores del cociente \(L_n\) frente al umbral crítico \(L = 1\).</p>
-  </div>
+      <div class="diagram-container">
+        <svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%;">
+          <line x1="40" y1="220" x2="530" y2="220" stroke="#1e293b" stroke-width="1.5" />
+          <line x1="40" y1="220" x2="40" y2="20" stroke="#1e293b" stroke-width="1.5" />
+          <text x="525" y="240" font-size="13" fill="#1e293b">n</text>
+          <text x="15" y="25" font-size="13" fill="#1e293b">Cociente Lₙ</text>
+          <!-- L = 1 → y = 130 -->
+          <line x1="40" y1="130" x2="520" y2="130" stroke="#dc2626" stroke-dasharray="5 3" stroke-width="2" />
+          <text x="525" y="134" font-size="12" fill="#dc2626" font-weight="700">L = 1</text>
+          <!-- L_n = 1.5 + 1.2*exp(-0.4n) → y=220-35*L_n -->
+          <g fill="#16a34a">
+            <circle cx="95" cy="135" r="4.5" />
+            <circle cx="150" cy="145" r="4.5" />
+            <circle cx="205" cy="151" r="4.5" />
+            <circle cx="260" cy="155" r="4.5" />
+            <circle cx="315" cy="157.5" r="4.5" />
+            <circle cx="370" cy="159" r="4.5" />
+            <circle cx="425" cy="160" r="4.5" />
+            <circle cx="480" cy="160.5" r="4.5" />
+          </g>
+          <g font-size="11" fill="#334155" text-anchor="middle">
+            <text x="95" y="240">1</text><text x="150" y="240">2</text>
+            <text x="205" y="240">3</text><text x="260" y="240">4</text>
+            <text x="315" y="240">5</text><text x="370" y="240">6</text>
+            <text x="425" y="240">7</text><text x="480" y="240">8</text>
+          </g>
+          <!-- Leyenda explicativa -->
+          <text x="230" y="70" font-size="12" fill="#16a34a">Sucesión: aₙ = (0.6)ⁿ</text>
+          <text x="230" y="90" font-size="12" fill="#16a34a">Cociente: Lₙ = |aₙ₊₁ / aₙ| = 0.6 &lt; 1</text>
+        </svg>
+        <p class="diagram-caption">Figura 12. Estabilización de los valores del cociente \(L_n\) frente al umbral
+          crítico \(L = 1\).</p>
+      </div>
 
-  <p>Como se observa en la representación anterior, al evaluar la sucesión geométrica \(a_n = (0.6)^n\), los puntos verdes que representan el cociente \(L_n = \left|\frac{a_{n+1}}{a_n}\right|\) convergen rápidamente y se estabilizan por debajo de la línea umbral \(L = 1\) (indicada en rojo discontinuo). Dado que este límite se mantiene estrictamente menor que la unidad, el criterio confirma de manera la convergencia absoluta de la serie.</p>
+      <p>Como se observa en la representación anterior, al evaluar la sucesión geométrica \(a_n = (0.6)^n\), los puntos
+        verdes que representan el cociente \(L_n = \left|\frac{a_{n+1}}{a_n}\right|\) convergen rápidamente y se
+        estabilizan por debajo de la línea umbral \(L = 1\) (indicada en rojo discontinuo). Dado que este límite se
+        mantiene estrictamente menor que la unidad, el criterio confirma de manera la convergencia absoluta de la serie.
+      </p>
 
-  <h3 class="section-title" id="sec-5-3">5.3 Criterio de la raíz</h3>
+      <h3 class="section-title" id="sec-5-3">5.3 Criterio de la raíz</h3>
 
-  <p>Por otro lado, el Criterio de la Raíz es la herramienta ideal cuando el término general de la serie se encuentra completamente elevado a la potencia \(n\) (es decir, expresiones de la forma \((b_n)^n\) o expresiones polinómicas/exponenciales complejas dentro de una potencia \(n\)-ésima). La aplicación de la raíz \(n\)-ésima permite eliminar dicho exponente y simplificar drásticamente el cálculo del límite.</p>
+      <p>Por otro lado, el Criterio de la Raíz es la herramienta ideal cuando el término general de la serie se
+        encuentra completamente elevado a la potencia \(n\) (es decir, expresiones de la forma \((b_n)^n\) o expresiones
+        polinómicas/exponenciales complejas dentro de una potencia \(n\)-ésima). La aplicación de la raíz \(n\)-ésima
+        permite eliminar dicho exponente y simplificar drásticamente el cálculo del límite.</p>
 
-  <div class="callout callout-thm">
-    <div class="callout-title">📐 Criterio de la raíz</div>
-    <p style="margin:0;">Sea \(\sum_{n=1}^{\infty} a_n\) una serie dada. Se define el límite de la raíz \(n\)-ésima del valor absoluto como:</p>
-    $$ L = \lim_{n \to \infty} \sqrt[n]{|a_n|} $$
-    <p style="margin-top: 0.5rem;">Dependiendo del valor de \(L\), se establecen los siguientes casos:</p>
-    <ul>
-      <li><strong>Si \(L \lt 1\):</strong> La serie es <strong>absolutamente convergente</strong> (y por ende, convergente).</li>
-      <li><strong>Si \(L \gt 1\) o \(L = \infty\):</strong> La serie es <strong>divergente</strong>.</li>
-      <li><strong>Si \(L = 1\):</strong> El criterio <strong>no es concluyente</strong> (el test falla y se requiere otro método).</li>
-    </ul>
-  </div>
+      <div class="callout callout-thm">
+        <div class="callout-title">📐 Criterio de la raíz</div>
+        <p style="margin:0;">Sea \(\sum_{n=1}^{\infty} a_n\) una serie dada. Se define el límite de la raíz \(n\)-ésima
+          del valor absoluto como:</p>
+        $$ L = \lim_{n \to \infty} \sqrt[n]{|a_n|} $$
+        <p style="margin-top: 0.5rem;">Dependiendo del valor de \(L\), se establecen los siguientes casos:</p>
+        <ul>
+          <li><strong>Si \(L \lt 1\):</strong> La serie es <strong>absolutamente convergente</strong> (y por ende,
+            convergente).</li>
+          <li><strong>Si \(L \gt 1\) o \(L = \infty\):</strong> La serie es <strong>divergente</strong>.</li>
+          <li><strong>Si \(L = 1\):</strong> El criterio <strong>no es concluyente</strong> (el test falla y se requiere
+            otro método).</li>
+        </ul>
+      </div>
 
-  <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
-</section>
+      <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
+    </section>
     <!-- ===================================================================== -->
     <!-- MÓDULO 06: Tabla resumen                                      -->
     <!-- ===================================================================== -->
