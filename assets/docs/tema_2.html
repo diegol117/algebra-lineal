@@ -159,7 +159,8 @@
     </div>
 
     <p>Específicamente, para que un conjunto sea un cuerpo bajo la suma $(+)$ y la multiplicación $(\cdot)$,
-      debe cumplir con reglas clásicas para cualesquiera $a, b, c \in F$:</p>
+      debe cumplir con reglas clásicas para cualesquiera elementos del cuerpo:</p>
+    $$a, b, c \in F$$
 
     <div class="table-wrapper">
       <table>
@@ -192,13 +193,16 @@
     <div class="callout callout-def">
       <div class="callout-title">📌 Definición: Vector</div>
       <p style="margin:0;">Un <strong>vector</strong> es un elemento de un conjunto $V$ llamado espacio vectorial,
-        el cual suele representarse mediante letras minúsculas ($u, v, w \in V$).</p>
+        el cual suele representarse mediante letras minúsculas:</p>
+      $$u, v, w \in V$$
     </div>
 
     <p>La característica fundamental de un vector no es su forma geométrica aislada, sino su comportamiento bajo
       las operaciones definidas por un <strong>cuerpo</strong> $F$. En esta relación, los elementos del cuerpo $F$
       reciben el nombre de <strong>escalares</strong>, los cuales actúan sobre los vectores mediante la multiplicación
-      escalar ($\alpha \cdot v$), permitiendo estirar, contraer o invertir la dirección de estos, garantizando que el
+      escalar:</p>
+    $$\alpha \cdot v$$
+    <p>Esto permite estirar, contraer o invertir la dirección de los vectores, garantizando que el
       resultado de cualquier <strong>combinación lineal</strong> siga perteneciendo al conjunto $V$.</p>
 
     <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
@@ -222,12 +226,12 @@
       <p>Un <strong>espacio vectorial</strong> sobre un campo $F$ es un conjunto no vacío $V$ cuyos elementos llamamos
         <strong>vectores</strong>, dotado de dos operaciones fundamentales que no se salen del conjunto
         (propiedad de cerradura):</p>
-      <ul style="margin: 0.5rem 0 0 0;">
-        <li><strong>Suma de vectores:</strong> a cada par de vectores $u, v \in V$ se le asigna un único vector
-          $u + v \in V$.</li>
-        <li><strong>Multiplicación por un escalar:</strong> a cada número $\alpha \in F$ y a cada vector $v \in V$
-          se le asigna un único vector $\alpha \cdot v \in V$.</li>
-      </ul>
+
+      <p><strong>Suma de vectores.</strong> A cada par de vectores se les asigna un único vector:</p>
+      $$u, v \in V \implies u + v \in V$$
+
+      <p><strong>Multiplicación por un escalar.</strong> A cada escalar y a cada vector se les asigna un único vector:</p>
+      $$\alpha \in F,\; v \in V \implies \alpha \cdot v \in V$$
     </div>
 
     <h3 class="section-title" id="sec-2-2">2.2 Los Ocho Axiomas</h3>
@@ -260,16 +264,21 @@
     <p>Como se introdujo anteriormente, el ejemplo básico más importante de espacio vectorial es el espacio vectorial
       real $\mathbb{R}^2 = (\mathbb{R}^2, +, \cdot)$. Para entenderlo, definamos los tres elementos de esta tríada:</p>
 
-    <ol>
-      <li><strong>El conjunto $\mathbb{R}^2$:</strong> sus elementos son pares ordenados de números reales. Si
-        $u \in \mathbb{R}^2$, se escribe como $u = (u_1, u_2)$, donde cada componente $u_i \in \mathbb{R}$.</li>
-      <li><strong>Suma de vectores ($+$):</strong> se define operando componente a componente. Si
-        $u = (u_1, u_2)$ y $v = (v_1, v_2)$, entonces
-        $$u + v = (u_1 + v_1,\; u_2 + v_2)$$</li>
-      <li><strong>Multiplicación por un escalar ($\cdot$):</strong> si $\alpha \in \mathbb{R}$ es un escalar,
-        multiplica a cada componente del vector de forma individual:
-        $$\alpha \cdot u = (\alpha u_1,\; \alpha u_2)$$</li>
-    </ol>
+    <p><strong>El conjunto $\mathbb{R}^2$.</strong> Sus elementos son pares ordenados de números reales. Si un vector
+      pertenece al conjunto, se escribe como:</p>
+    $$u = (u_1, u_2) \in \mathbb{R}^2$$
+    <p>donde cada componente es un número real:</p>
+    $$u_i \in \mathbb{R}$$
+
+    <p><strong>Suma de vectores $(+)$.</strong> Se define operando componente a componente. Si los vectores son:</p>
+    $$u = (u_1, u_2), \quad v = (v_1, v_2)$$
+    <p>entonces:</p>
+    $$u + v = (u_1 + v_1,\; u_2 + v_2)$$
+
+    <p><strong>Multiplicación por un escalar $(\cdot)$.</strong> Si el escalar y el vector son:</p>
+    $$\alpha \in \mathbb{R}, \quad u \in \mathbb{R}^2$$
+    <p>se multiplica a cada componente del vector de forma individual:</p>
+    $$\alpha \cdot u = (\alpha u_1,\; \alpha u_2)$$
 
     <div class="example-box">
       <div class="example-header">🧩 Ejemplo 2.1: Demostración de los 8 axiomas en $\mathbb{R}^2$</div>
@@ -278,9 +287,10 @@
         <summary>🔍 Ver demostración paso a paso</summary>
         <div class="solution-content">
           <p>La clave de esta demostración es observar que <strong>todas las propiedades se heredan directamente de
-            la aritmética de los números reales</strong>. Sean los vectores
-            $u = (u_1, u_2)$, $v = (v_1, v_2)$, $w = (w_1, w_2) \in \mathbb{R}^2$ y los escalares
-            $\alpha, \beta \in \mathbb{R}$.</p>
+            la aritmética de los números reales</strong>. Sean los vectores:</p>
+          $$u = (u_1, u_2), \quad v = (v_1, v_2), \quad w = (w_1, w_2) \in \mathbb{R}^2$$
+          <p>y los escalares:</p>
+          $$\alpha, \beta \in \mathbb{R}$$
 
           <h4 class="sub-title">Axiomas de la suma</h4>
 
@@ -298,14 +308,16 @@
             &= u + (v + w) && \text{(Definición de suma)}
           \end{aligned}$$
 
-          <p><strong>(A3) Elemento neutro:</strong> sea el vector nulo $\mathbf{0} = (0, 0)$.</p>
+          <p><strong>(A3) Elemento neutro:</strong> sea el vector nulo:</p>
+          $$\mathbf{0} = (0, 0)$$
           $$\begin{aligned}
             u + \mathbf{0} &= (u_1 + 0,\; u_2 + 0) && \text{(Definición de suma)} \\
             &= (u_1, u_2) && \text{(Neutro aditivo en } \mathbb{R}\text{)} \\
             &= u && \text{(Definición de } u\text{)}
           \end{aligned}$$
 
-          <p><strong>(A4) Elemento opuesto:</strong> para cada $u$, existe su negativo $-u = (-u_1, -u_2)$.</p>
+          <p><strong>(A4) Elemento opuesto:</strong> para cada $u$, existe su negativo:</p>
+          $$-u = (-u_1, -u_2)$$
           $$\begin{aligned}
             u + (-u) &= \big(u_1 + (-u_1),\; u_2 + (-u_2)\big) && \text{(Definición de suma)} \\
             &= (0, 0) && \text{(Opuesto aditivo en } \mathbb{R}\text{)} \\
@@ -358,12 +370,15 @@
     <p>El conjunto de matrices de tamaño $n \times n$ con entradas en los números reales $\mathbb{R}$ forma un espacio
       vectorial bajo las siguientes definiciones:</p>
 
-    <ol>
-      <li><strong>Suma de matrices:</strong> si $A, B \in M_{n \times n}(\mathbb{R})$ con elementos genéricos
-        $a_{ij}$ y $b_{ij}$, su suma se define como $A+B = a_{ij} + b_{ij}$.</li>
-      <li><strong>Multiplicación por un escalar:</strong> si $\alpha \in \mathbb{R}$ y $A \in M_{n \times n}(\mathbb{R})$
-        con elemento $a_{ij}$, el producto se define como $\alpha A = \alpha a_{ij}$.</li>
-    </ol>
+    <p><strong>Suma de matrices.</strong> Si dos matrices tienen elementos genéricos:</p>
+    $$A, B \in M_{n \times n}(\mathbb{R}), \quad A = (a_{ij}), \quad B = (b_{ij})$$
+    <p>su suma se define como:</p>
+    $$A + B = (a_{ij} + b_{ij})$$
+
+    <p><strong>Multiplicación por un escalar.</strong> Si el escalar y la matriz son:</p>
+    $$\alpha \in \mathbb{R}, \quad A = (a_{ij}) \in M_{n \times n}(\mathbb{R})$$
+    <p>el producto se define como:</p>
+    $$\alpha A = (\alpha a_{ij})$$
 
     <div class="example-box">
       <div class="example-header">🧩 Ejemplo 2.2: Verificación axiomática para matrices</div>
@@ -458,8 +473,9 @@
         exactamente bajo las mismas reglas de suma y multiplicación escalar definidas en $V$.</p>
     </div>
 
-    <p>Para denotar que $S$ es un subespacio vectorial de $V$, utilizamos el símbolo de desigualdad: $S \leq V$.
-      Además, por comodidad, muchas veces omitiremos la palabra <em>vectorial</em> y diremos simplemente
+    <p>Para denotar que $S$ es un subespacio vectorial de $V$, utilizamos el símbolo de desigualdad:</p>
+    $$S \leq V$$
+    <p>Además, por comodidad, muchas veces omitiremos la palabra <em>vectorial</em> y diremos simplemente
       <em>subespacio</em>.</p>
 
     <p>Demostrar los 8 axiomas cada vez que evaluamos un subconjunto es tedioso e innecesario. Dado que los vectores
@@ -476,117 +492,160 @@
       <div class="callout-title">📐 Teorema: Test del Subespacio 1</div>
       <p style="margin-top:0;">Un subconjunto $S \subseteq V$ es un subespacio vectorial ($S \leq V$) si y solo si
         satisface las siguientes tres condiciones:</p>
-      <ol style="margin:0;">
-        <li>$\mathbf{0} \in S$.</li>
-        <li>Para cualesquiera vectores $u, v \in S$, su suma también pertenece al subconjunto ($u + v \in S$).</li>
-        <li>Para cualquier vector $v \in S$ y cualquier escalar $\alpha \in F$, su producto también pertenece al
-          subconjunto ($\alpha \cdot v \in S$).</li>
-      </ol>
+
+      <p><strong>Condición 1: vector nulo.</strong></p>
+      $$\mathbf{0} \in S$$
+
+      <p><strong>Condición 2: cerradura bajo la suma.</strong> Para cualesquiera vectores:</p>
+      $$u, v \in S \implies u + v \in S$$
+
+      <p><strong>Condición 3: cerradura bajo la multiplicación escalar.</strong> Para cualquier vector y escalar:</p>
+      $$v \in S,\; \alpha \in F \implies \alpha \cdot v \in S$$
     </div>
 
     <div class="callout callout-thm">
       <div class="callout-title">📐 Teorema: Test del Subespacio 2</div>
-      <p style="margin-top:0;">Si sabemos de antemano que el subconjunto no está vacío (es decir, $S \neq \emptyset$,
-        usualmente comprobando rápido que $\mathbf{0} \in S$), podemos comprimir la suma y la multiplicación escalar
-        en una sola condición combinada.</p>
+      <p style="margin-top:0;">Si sabemos de antemano que el subconjunto no está vacío, es decir:</p>
+      $$S \neq \emptyset$$
+      <p>usualmente comprobando rápido que:</p>
+      $$\mathbf{0} \in S$$
+      <p>podemos comprimir la suma y la multiplicación escalar en una sola condición combinada.</p>
+
       <p style="margin-bottom:0;">$S$ es un subespacio vectorial de $V$ si y solo si toda combinación lineal de dos de
-        sus elementos permanece en el conjunto. Es decir, para cualesquiera escalares $\alpha, \beta \in F$ y vectores
-        $u, w \in S$:
-        $$\alpha \cdot u + \beta \cdot w \in S$$</p>
+        sus elementos permanece en el conjunto. Es decir, para cualesquiera escalares y vectores:</p>
+      $$\alpha, \beta \in F, \quad u, w \in S$$
+      <p>se cumple:</p>
+      $$\alpha \cdot u + \beta \cdot w \in S$$
     </div>
 
     <h3 class="section-title" id="sec-3-3">3.3 Ejemplos y Contraejemplo</h3>
 
     <div class="example-box">
       <div class="example-header">🧩 Ejemplo 3.1: Subespacio con una coordenada nula en $\mathbb{R}^3$</div>
-      <p>Considere el conjunto $S = \{(x_1, x_2, x_3) \in \mathbb{R}^3 : x_3 = 0\}$. Verifique si $S$ es un subespacio
-        vectorial de $\mathbb{R}^3$.</p>
+      <p>Considere el conjunto:</p>
+      $$S = \{(x_1, x_2, x_3) \in \mathbb{R}^3 : x_3 = 0\}$$
+      <p>Verifique si $S$ es un subespacio vectorial de $\mathbb{R}^3$.</p>
       <details class="solution">
         <summary>🔍 Ver demostración (ambos criterios)</summary>
         <div class="solution-content">
           <h4 class="sub-title">Test del Subespacio (Forma 1)</h4>
-          <ul>
-            <li><strong>Condición 1:</strong> el vector $\mathbf{0} = (0,0,0) \in S$ porque su tercera coordenada es
-              cero ($0 = 0$).</li>
-            <li><strong>Condición 2:</strong> sean $v = (v_1, v_2, 0)$ y $w = (w_1, w_2, 0)$ dos vectores en $S$.
-              Evaluamos su suma:
-              $$\begin{aligned}
-                v + w &= (v_1, v_2, 0) + (w_1, w_2, 0) && \text{(Definición de } v \text{ y } w\text{)} \\
-                &= (v_1 + w_1,\; v_2 + w_2,\; 0 + 0) && \text{(Suma en } \mathbb{R}^3\text{)} \\
-                &= (v_1 + w_1,\; v_2 + w_2,\; 0) && \text{(Operación en } \mathbb{R}\text{)}
-              \end{aligned}$$
-              Como la tercera coordenada del resultado sigue siendo cero, $v + w \in S$.</li>
-            <li><strong>Condición 3:</strong> sea $v = (v_1, v_2, 0) \in S$ y $\alpha \in \mathbb{R}$. Evaluamos el
-              producto escalar:
-              $$\begin{aligned}
-                \alpha v &= \alpha(v_1, v_2, 0) && \text{(Definición de } v\text{)} \\
-                &= (\alpha v_1,\; \alpha v_2,\; \alpha \cdot 0) && \text{(Multiplicación escalar)} \\
-                &= (\alpha v_1,\; \alpha v_2,\; 0) && \text{(Operación en } \mathbb{R}\text{)}
-              \end{aligned}$$
-              Puesto que la tercera coordenada es cero, $\alpha v \in S$.</li>
-          </ul>
+
+          <p><strong>Condición 1: vector nulo.</strong> El vector nulo pertenece al conjunto:</p>
+          $$\mathbf{0} = (0,0,0) \in S$$
+          <p>porque su tercera coordenada es:</p>
+          $$0 = 0$$
+
+          <p><strong>Condición 2: cerradura bajo la suma.</strong> Sean dos vectores en $S$:</p>
+          $$v = (v_1, v_2, 0), \quad w = (w_1, w_2, 0)$$
+          <p>Evaluamos su suma:</p>
+          $$\begin{aligned}
+            v + w &= (v_1, v_2, 0) + (w_1, w_2, 0) && \text{(Definición de } v \text{ y } w\text{)} \\
+            &= (v_1 + w_1,\; v_2 + w_2,\; 0 + 0) && \text{(Suma en } \mathbb{R}^3\text{)} \\
+            &= (v_1 + w_1,\; v_2 + w_2,\; 0) && \text{(Operación en } \mathbb{R}\text{)}
+          \end{aligned}$$
+          <p>Como la tercera coordenada del resultado sigue siendo cero:</p>
+          $$v + w \in S$$
+
+          <p><strong>Condición 3: cerradura bajo la multiplicación escalar.</strong> Sean:</p>
+          $$v = (v_1, v_2, 0) \in S, \quad \alpha \in \mathbb{R}$$
+          <p>Evaluamos el producto escalar:</p>
+          $$\begin{aligned}
+            \alpha v &= \alpha(v_1, v_2, 0) && \text{(Definición de } v\text{)} \\
+            &= (\alpha v_1,\; \alpha v_2,\; \alpha \cdot 0) && \text{(Multiplicación escalar)} \\
+            &= (\alpha v_1,\; \alpha v_2,\; 0) && \text{(Operación en } \mathbb{R}\text{)}
+          \end{aligned}$$
+          <p>Puesto que la tercera coordenada es cero:</p>
+          $$\alpha v \in S$$
 
           <h4 class="sub-title">Test del Subespacio (Forma 2)</h4>
-          <p>Sabemos que $S \neq \emptyset$ porque $(0,0,0) \in S$. Sean $v = (v_1, v_2, 0)$ y $w = (w_1, w_2, 0)$ en
-            $S$, y sean $\alpha, \beta \in \mathbb{R}$. Evaluamos la combinación lineal:</p>
+
+          <p>Sabemos que el conjunto no es vacío:</p>
+          $$S \neq \emptyset$$
+          <p>porque:</p>
+          $$(0,0,0) \in S$$
+          <p>Sean:</p>
+          $$v = (v_1, v_2, 0), \quad w = (w_1, w_2, 0) \in S$$
+          <p>y los escalares:</p>
+          $$\alpha, \beta \in \mathbb{R}$$
+          <p>Evaluamos la combinación lineal:</p>
           $$\begin{aligned}
             \alpha v + \beta w &= \alpha(v_1, v_2, 0) + \beta(w_1, w_2, 0) && \text{(Definición)} \\
             &= (\alpha v_1, \alpha v_2, 0) + (\beta w_1, \beta w_2, 0) && \text{(Multiplicación escalar)} \\
             &= (\alpha v_1 + \beta w_1,\; \alpha v_2 + \beta w_2,\; 0) && \text{(Suma en } \mathbb{R}^3\text{)}
           \end{aligned}$$
-          <p style="margin-bottom:0;">Como la tercera coordenada de la combinación lineal resultante es exactamente $0$,
-            se cumple que $\alpha v + \beta w \in S$. Por lo tanto, $S$ es un subespacio.</p>
+          <p style="margin-bottom:0;">Como la tercera coordenada de la combinación lineal resultante es exactamente $0$:</p>
+          $$\alpha v + \beta w \in S$$
+          <p>Por lo tanto, $S$ es un subespacio.</p>
         </div>
       </details>
     </div>
 
     <div class="example-box">
       <div class="example-header">🧩 Ejemplo 3.2: Subespacio definido por una ecuación lineal en $\mathbb{R}^3$</div>
-      <p>Considere el conjunto $S = \{(x_1, x_2, x_3) \in \mathbb{R}^3 : x_1 + x_2 - 2x_3 = 0\}$. Verifique si $S$ es
-        un subespacio vectorial de $\mathbb{R}^3$.</p>
+      <p>Considere el conjunto:</p>
+      $$S = \{(x_1, x_2, x_3) \in \mathbb{R}^3 : x_1 + x_2 - 2x_3 = 0\}$$
+      <p>Verifique si $S$ es un subespacio vectorial de $\mathbb{R}^3$.</p>
       <details class="solution">
         <summary>🔍 Ver demostración (ambos criterios)</summary>
         <div class="solution-content">
           <h4 class="sub-title">Test del Subespacio (Forma 1)</h4>
-          <ul>
-            <li><strong>Condición 1:</strong> $\mathbf{0} = (0,0,0) \in S$ porque satisface la ecuación:
-              $0 + 0 - 2(0) = 0$.</li>
-            <li><strong>Condición 2:</strong> sean $v = (v_1, v_2, v_3)$ y $w = (w_1, w_2, w_3)$ en $S$. Sabemos por
-              hipótesis que $v_1 + v_2 - 2v_3 = 0$ y $w_1 + w_2 - 2w_3 = 0$. Sumamos ambas ecuaciones miembro a miembro:
-              $$\begin{aligned}
-                (v_1 + v_2 - 2v_3) + (w_1 + w_2 - 2w_3) &= 0 + 0 && \text{(Suma de las hipótesis)} \\
-                (v_1+w_1) + (v_2+w_2) - 2(v_3+w_3) &= 0 && \text{(Agrupación en } \mathbb{R}\text{)}
-              \end{aligned}$$
-              Como el vector suma $v+w = (v_1+w_1,\; v_2+w_2,\; v_3+w_3)$ satisface la ecuación, $v + w \in S$.</li>
-            <li><strong>Condición 3:</strong> para $v \in S$ y $\alpha \in \mathbb{R}$, sabemos que
-              $v_1 + v_2 - 2v_3 = 0$. Multiplicamos ambos lados por el escalar $\alpha$:
-              $$\begin{aligned}
-                \alpha(v_1 + v_2 - 2v_3) &= \alpha(0) && \text{(Multiplicación en ambos lados)} \\
-                (\alpha v_1) + (\alpha v_2) - 2(\alpha v_3) &= 0 && \text{(Distributividad en } \mathbb{R}\text{)}
-              \end{aligned}$$
-              Como $\alpha v = (\alpha v_1, \alpha v_2, \alpha v_3)$ satisface la ecuación, $\alpha v \in S$.</li>
-          </ul>
+
+          <p><strong>Condición 1: vector nulo.</strong> El vector nulo pertenece al conjunto:</p>
+          $$\mathbf{0} = (0,0,0) \in S$$
+          <p>porque satisface la ecuación:</p>
+          $$0 + 0 - 2(0) = 0$$
+
+          <p><strong>Condición 2: cerradura bajo la suma.</strong> Sean dos vectores en $S$:</p>
+          $$v = (v_1, v_2, v_3), \quad w = (w_1, w_2, w_3)$$
+          <p>Sabemos por hipótesis que:</p>
+          $$v_1 + v_2 - 2v_3 = 0, \quad w_1 + w_2 - 2w_3 = 0$$
+          <p>Sumamos ambas ecuaciones miembro a miembro:</p>
+          $$\begin{aligned}
+            (v_1 + v_2 - 2v_3) + (w_1 + w_2 - 2w_3) &= 0 + 0 && \text{(Suma de las hipótesis)} \\
+            (v_1+w_1) + (v_2+w_2) - 2(v_3+w_3) &= 0 && \text{(Agrupación en } \mathbb{R}\text{)}
+          \end{aligned}$$
+          <p>Como el vector suma:</p>
+          $$v+w = (v_1+w_1,\; v_2+w_2,\; v_3+w_3)$$
+          <p>satisface la ecuación:</p>
+          $$v + w \in S$$
+
+          <p><strong>Condición 3: cerradura bajo la multiplicación escalar.</strong> Sean:</p>
+          $$v \in S, \quad \alpha \in \mathbb{R}$$
+          <p>Sabemos que:</p>
+          $$v_1 + v_2 - 2v_3 = 0$$
+          <p>Multiplicamos ambos lados por el escalar $\alpha$:</p>
+          $$\begin{aligned}
+            \alpha(v_1 + v_2 - 2v_3) &= \alpha(0) && \text{(Multiplicación en ambos lados)} \\
+            (\alpha v_1) + (\alpha v_2) - 2(\alpha v_3) &= 0 && \text{(Distributividad en } \mathbb{R}\text{)}
+          \end{aligned}$$
+          <p>Como:</p>
+          $$\alpha v = (\alpha v_1, \alpha v_2, \alpha v_3)$$
+          <p>satisface la ecuación:</p>
+          $$\alpha v \in S$$
 
           <h4 class="sub-title">Test del Subespacio (Forma 2)</h4>
-          <p>Como $\mathbf{0} \in S$, el conjunto no es vacío. Tomamos $v, w \in S$ y los escalares
-            $\alpha, \beta \in \mathbb{R}$. Multiplicamos la ecuación de $v$ por $\alpha$, la de $w$ por $\beta$, y
-            sumamos ambas igualdades miembro a miembro:</p>
+
+          <p>Como $\mathbf{0} \in S$, el conjunto no es vacío. Tomamos:</p>
+          $$v, w \in S, \quad \alpha, \beta \in \mathbb{R}$$
+          <p>Multiplicamos la ecuación de $v$ por $\alpha$, la de $w$ por $\beta$, y sumamos ambas igualdades miembro a miembro:</p>
           $$\begin{aligned}
             \alpha(v_1 + v_2 - 2v_3) + \beta(w_1 + w_2 - 2w_3) &= \alpha(0) + \beta(0) && \text{(Combinación lineal)} \\
             (\alpha v_1 + \beta w_1) + (\alpha v_2 + \beta w_2) - 2(\alpha v_3 + \beta w_3) &= 0 && \text{(Agrupación)}
           \end{aligned}$$
-          <p style="margin-bottom:0;">Como la combinación lineal
-            $\alpha v + \beta w = (\alpha v_1 + \beta w_1,\; \alpha v_2 + \beta w_2,\; \alpha v_3 + \beta w_3)$
-            satisface la condición del conjunto al agrupar sus términos, concluimos que $\alpha v + \beta w \in S$.
-            Por lo tanto, $S$ es un subespacio.</p>
+          <p style="margin-bottom:0;">Como la combinación lineal:</p>
+          $$\alpha v + \beta w = (\alpha v_1 + \beta w_1,\; \alpha v_2 + \beta w_2,\; \alpha v_3 + \beta w_3)$$
+          <p>satisface la condición del conjunto al agrupar sus términos, concluimos que:</p>
+          $$\alpha v + \beta w \in S$$
+          <p>Por lo tanto, $S$ es un subespacio.</p>
         </div>
       </details>
     </div>
 
     <div class="example-box">
       <div class="example-header">🧩 Ejemplo 3.3: Contraejemplo — condición de subespacio no satisfecha</div>
-      <p>Sea $V = \mathcal{M}_{2 \times 2}(\mathbb{R})$ el espacio de las matrices cuadradas de $2 \times 2$.
-        Determine si el conjunto $H$ de todas las matrices con determinante igual a $1$ es un subespacio de $V$:</p>
+      <p>Sea el espacio de las matrices cuadradas de $2 \times 2$:</p>
+      $$V = \mathcal{M}_{2 \times 2}(\mathbb{R})$$
+      <p>Determine si el conjunto $H$ de todas las matrices con determinante igual a $1$ es un subespacio de $V$:</p>
       $$H = \left\{ A \in \mathcal{M}_{2 \times 2}(\mathbb{R}) \ \big| \ \det(A) = 1 \right\}$$
       <details class="solution">
         <summary>🔍 Ver solución</summary>
@@ -595,14 +654,16 @@
             contener al elemento neutro del espacio y ser cerrado bajo la adición. Procedemos a verificar si estas
             propiedades se cumplen.</p>
 
-          <p><strong>Inexistencia del elemento neutro:</strong> el elemento neutro del espacio $V$ es la matriz nula
-            $\mathbf{0} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$. Evaluamos su determinante para verificar si
-            pertenece a $H$:</p>
+          <p><strong>Inexistencia del elemento neutro.</strong> El elemento neutro del espacio $V$ es la matriz nula:</p>
+          $$\mathbf{0} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$$
+          <p>Evaluamos su determinante para verificar si pertenece a $H$:</p>
           $$\begin{aligned}
             \det(\mathbf{0}) &= (0)(0) - (0)(0) && \text{(Definición de determinante)} \\
             &= 0 && \text{(Operación en } \mathbb{R}\text{)}
           \end{aligned}$$
-          <p style="margin-bottom:0;">Puesto que $0 \neq 1$, la matriz nula no pertenece al conjunto $H$. Esta única
+          <p style="margin-bottom:0;">Puesto que:</p>
+          $$0 \neq 1$$
+          <p style="margin-bottom:0;">la matriz nula no pertenece al conjunto $H$. Esta única
             inconsistencia es suficiente para determinar que el conjunto no forma un subespacio.</p>
         </div>
       </details>
@@ -685,10 +746,11 @@
     </div>
 
     <p>Esta idea de escalar nos lleva de forma natural a entender los <strong>subespacios de dimensión 1</strong>. Si
-      tomamos un vector que no sea nulo y lo multiplicamos por absolutamente todos los escalares posibles
-      ($c \in \mathbb{R}$), el rastro que dejan todos esos vectores escalados forma una recta infinita que atraviesa
-      el origen. Esta recta es, en esencia, el subespacio generado por ese vector, denotado como
-      $\operatorname{gen}\{\vec{v}\}$.</p>
+      tomamos un vector que no sea nulo y lo multiplicamos por absolutamente todos los escalares posibles:</p>
+    $$c \in \mathbb{R}$$
+    <p>el rastro que dejan todos esos vectores escalados forma una recta infinita que atraviesa
+      el origen. Esta recta es, en esencia, el subespacio generado por ese vector, denotado como:</p>
+    $$\operatorname{gen}\{\vec{v}\}$$
 
     <div class="diagram-container" style="display: flex; flex-direction: column; align-items: center;">
       <svg class="fig" viewBox="0 0 320 210" role="img" aria-label="Recta generada por un vector">
@@ -741,7 +803,9 @@
       Una matriz actúa como una transformación lineal que deforma el espacio: puede estirarlo, rotarlo o reflejarlo,
       pero siempre manteniendo las líneas de la cuadrícula paralelas y uniformemente espaciadas, sin mover el origen.
       Si observamos las columnas de una matriz de $2 \times 2$, estas nos revelan exactamente dónde aterrizarán los
-      vectores de la base estándar, $\hat{\imath} = (1,0)$ y $\hat{\jmath} = (0,1)$, tras aplicar la transformación.</p>
+      vectores de la base estándar:</p>
+    $$\hat{\imath} = (1,0), \qquad \hat{\jmath} = (0,1)$$
+    <p>tras aplicar la transformación.</p>
 
     <div class="diagram-container" style="display: flex; flex-direction: column; align-items: center;">
       <svg class="fig" viewBox="0 0 300 210" role="img" aria-label="Columnas de una matriz como imágenes de los vectores base">
@@ -765,9 +829,11 @@
     </div>
 
 <p>Finalmente, esta capacidad de deformar el espacio nos permite darle una interpretación visual muy intuitiva al
-      <strong>determinante</strong>, el cual actúa como el factor de escala con orientación de dicha deformación. En
-      $\mathbb{R}^2$, el valor absoluto del determinante, $|\det(A)|$, equivale al área del paralelogramo que forman los
-      vectores columna de la matriz, mientras que en $\mathbb{R}^3$, $|\det(A)|$ mide el volumen del paralelepípedo
+      <strong>determinante</strong>, el cual actúa como el factor de escala con orientación de dicha deformación. El
+      valor absoluto del determinante:</p>
+    $$|\det(A)|$$
+    <p>equivale al área del paralelogramo que forman los
+      vectores columna de la matriz en $\mathbb{R}^2$, mientras que en $\mathbb{R}^3$ mide el volumen del paralelepípedo
       (una especie de caja deformada) construido por sus tres columnas (en ambos casos, el signo indica si se conserva
       o se invierte la orientación del espacio). Si alguna vez el determinante es $0$, significa que la transformación
       aplastó el espacio hacia una dimensión inferior —el área o volumen desapareció—, colapsando todo en una línea, un
@@ -1277,3 +1343,16 @@
     <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
   </section>
   <!-- (Aquí continúa tu HTML existente si quedaba algo: footer, scripts de toggle, etc.) -->
+
+  </div><!-- /container -->
+
+  <script>
+    function toggleAllDetails(open) {
+      document.querySelectorAll('details.solution').forEach(function (d) {
+        d.open = open;
+      });
+    }
+  </script>
+
+</body>
+</html>
