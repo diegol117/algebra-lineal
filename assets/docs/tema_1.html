@@ -173,15 +173,22 @@
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
             <p>Como ambas matrices comparten el mismo orden $(2 \times 2)$, igualamos algebraicamente cada elemento de
-              $M$ con su homólogo exacto en $N$ $(m_{ij} = n_{ij})$:</p>
-            <ul>
-              <li><strong>Posición (1,1):</strong> $x + 1 = 5 \Rightarrow x = 4$</li>
-              <li><strong>Posición (1,2):</strong> $2y = -4 \Rightarrow y = -2$</li>
-              <li><strong>Posición (2,1):</strong> $z - 3 = 0 \Rightarrow z = 3$</li>
-              <li><strong>Posición (2,2):</strong> $w = 7$</li>
-            </ul>
-            <p>Las condiciones necesarias y suficientes para que se cumpla $M = N$ son: $x = 4$, $y = -2$, $z = 3$ y $w
-              = 7$.</p>
+              $M$ con su homólogo exacto en $N$:</p>
+
+            <p><strong>Posición (1,1).</strong></p>
+            $$x + 1 = 5 \Rightarrow x = 4$$
+
+            <p><strong>Posición (1,2).</strong></p>
+            $$2y = -4 \Rightarrow y = -2$$
+
+            <p><strong>Posición (2,1).</strong></p>
+            $$z - 3 = 0 \Rightarrow z = 3$$
+
+            <p><strong>Posición (2,2).</strong></p>
+            $$w = 7$$
+
+            <p>Las condiciones necesarias y suficientes para que se cumpla $M = N$ son:</p>
+            $$x = 4,\quad y = -2,\quad z = 3,\quad w = 7$$
           </div>
         </details>
       </div>
@@ -216,8 +223,12 @@
         <details class="solution">
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
-            <p>La resta se define como $A + (-1)\cdot B$. Primero calculamos el opuesto de $B$:</p>
+            <p>La resta se define como:</p>
+            $$A - B = A + (-1)\cdot B$$
+
+            <p>Primero calculamos el opuesto de $B$:</p>
             $$-B = \begin{pmatrix} -3 & -5 \\ 2 & -1 \end{pmatrix}$$
+
             <p>Luego sumamos:</p>
             $$\begin{aligned}
             A - B &= \begin{pmatrix} 2 + (-3) & -1 + (-5) \\ 4 + 2 & 0 + (-1) \end{pmatrix} \\[4pt]
@@ -238,8 +249,11 @@
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
             <p>La matriz $C$ tiene orden $1 \times 2$ y $D$ tiene orden $2 \times 1$. La suma $C + D$ <strong>no está
-                definida</strong>: la suma matricial requiere que las matrices tengan la misma dimensión. El elemento
-              $c_{1,2} = 2$ no tiene pareja en $D$. Por lo tanto, $C$ y $D$ no son conformables para la suma.</p>
+                definida</strong>: la suma matricial requiere que las matrices tengan la misma dimensión.</p>
+
+            <p>El elemento</p>
+            $$c_{1,2} = 2$$
+            <p>no tiene pareja en $D$. Por lo tanto, $C$ y $D$ no son conformables para la suma.</p>
           </div>
         </details>
       </div>
@@ -322,13 +336,16 @@
         <p style="margin:0;"><strong>📌 Definición 2.2.1.</strong> Sea $A$ una matriz cuadrada de orden $n$. Para
           cualquier entero positivo $k$:</p>
         $$A^k = \underbrace{A \cdot A \cdot \dots \cdot A}_{k \text{ veces}}$$
-        <p style="margin:0.5rem 0 0 0;">Por convención, si $A$ es no nula, $A^0 = I_n$ (matriz identidad de orden $n)$.
-        </p>
+
+        <p style="margin:0.5rem 0 0 0;">Por convención, si $A$ es no nula:</p>
+        $$A^0 = I_n$$
+        <p style="margin:0.5rem 0 0 0;">donde $I_n$ es la matriz identidad de orden $n$.</p>
       </div>
 
       <div class="example-box">
-        <p><strong>🧩 Ejemplo 2.2.1.</strong> Dada la matriz $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, calcule
-          $A^2$ e interprete el resultado.</p>
+        <p><strong>🧩 Ejemplo 2.2.1.</strong> Dada la matriz</p>
+        $$A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$$
+        <p>calcule $A^2$ e interprete el resultado.</p>
         <details class="solution">
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
@@ -345,10 +362,12 @@
       <h3 class="section-title" id="sec-2-3">2.3 Trasposición</h3>
       <div class="callout callout-def">
         <p style="margin:0;"><strong>📌 Definición 2.3.1.</strong> La traspuesta de $A$, denotada $A^T$, se obtiene al
-          intercambiar filas por columnas. Si $A$ es de orden $m \times n$, entonces $A^T$ es de orden $n \times m$, y
-          sus elementos cumplen $(A^T)_{ij} = a_{ji}$.
-        </p>
+          intercambiar filas por columnas.</p>
+        <p>Si $A$ es de orden $m \times n$, entonces $A^T$ es de orden $n \times m$.</p>
+        <p>Sus elementos cumplen:</p>
+        $$(A^T)_{ij} = a_{ji}$$
       </div>
+
       <div class="example-box">
         <p><strong>🧩 Ejemplo 2.3.1.</strong> Halle la matriz traspuesta $(A^T)$ de la siguiente matriz $A$ de orden $2
           \times 3$:</p>
@@ -357,12 +376,13 @@
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
             <p>Reescribimos secuencialmente cada fila de $A$ como columna:</p>
-            <ul>
-              <li>La <strong>primera fila</strong> $(1, 2, 3)$ se convierte en la <strong>primera columna</strong> de
-                $A^T$.</li>
-              <li>La <strong>segunda fila</strong> $(4, 5, 6)$ se convierte en la <strong>segunda columna</strong> de
-                $A^T$.</li>
-            </ul>
+
+            <p><strong>Primera fila.</strong> La fila $(1, 2, 3)$ se convierte en la primera columna de
+              $A^T$.</p>
+
+            <p><strong>Segunda fila.</strong> La fila $(4, 5, 6)$ se convierte en la segunda columna de
+              $A^T$.</p>
+
             $$A^T = \begin{pmatrix} 1 & 4 \\ 2 & 5 \\ 3 & 6 \end{pmatrix}$$
             <p>El orden ahora es $3 \times 2$.</p>
           </div>
@@ -412,16 +432,19 @@
       </ol>
 
       <h4 class="sub-title">Determinante de una matriz $2 \times 2$</h4>
-      <p>Para $A = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}$, desarrollando por la primera fila:
-      </p>
+      <p>Para la matriz</p>
+      $$A = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}$$
+      <p>desarrollando por la primera fila:</p>
       $$\begin{aligned}
       \det(A) &= a_{11}(+1)\det(M_{11}) + a_{12}(-1)\det(M_{12}) \\[4pt]
       &= a_{11}a_{22} - a_{12}a_{21}
       \end{aligned}$$
 
       <h4 class="sub-title">Determinante de una matriz $3 \times 3$</h4>
-      <p>Para $A = \begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33}
-        \end{pmatrix}$, con signos $(+,-,+)$ en la primera fila:</p>
+      <p>Para la matriz</p>
+      $$A = \begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33}
+        \end{pmatrix}$$
+      <p>con signos $(+,-,+)$ en la primera fila:</p>
       $$\det(A) = a_{11}\det(M_{11}) - a_{12}\det(M_{12}) + a_{13}\det(M_{13})$$
       $$\begin{aligned}
       \det(A) &= a_{11}(a_{22}a_{33} - a_{23}a_{32}) \\[4pt]
@@ -442,9 +465,12 @@
             \det(A) &= 2\det(M_{11}) - 0\det(M_{12}) \\[4pt]
             &\quad + 1\det(M_{13}) - 0\det(M_{14})
             \end{aligned}$$
+
             <p><strong>Menor $M_{11}$</strong> (eliminando fila 1 y columna 1):</p>
             $$M_{11} = \begin{pmatrix} 3 & 0 & 4 \\ 0 & 0 & 5 \\ 2 & 0 & 0 \end{pmatrix}$$
-            <p>Su segunda columna es nula, por lo que $\det(M_{11}) = 0$.</p>
+            <p>Su segunda columna es nula, por lo que:</p>
+            $$\det(M_{11}) = 0$$
+
             <p><strong>Menor $M_{13}$</strong> (eliminando fila 1 y columna 3):</p>
             $$M_{13} = \begin{pmatrix} 0 & 3 & 4 \\ -1 & 0 & 5 \\ 0 & 2 & 0 \end{pmatrix}$$
             <p>Desarrollando por la primera columna:</p>
@@ -453,6 +479,7 @@
             &= (+1)(3 \cdot 0 - 4 \cdot 2) \\[4pt]
             &= -8
             \end{aligned}$$
+
             <p>Por lo tanto:</p>
             $$\begin{aligned}
             \det(A) &= 2(0) + 1(-8) \\[4pt]
@@ -476,13 +503,15 @@
       <div class="callout callout-def">
         <p style="margin:0;"><strong>📌 Definición 5.1.1.</strong> Transformaciones básicas que permiten modificar las
           filas de una matriz sin alterar su información esencial:</p>
-        <ol style="margin:0.5rem 0 0 0;">
-          <li><strong>Intercambio.</strong> Permutar la posición de dos filas: $F_i \leftrightarrow F_j$.</li>
-          <li><strong>Escalamiento.</strong> Multiplicar todos los elementos de una fila por un escalar no nulo: $F_i
-            \leftarrow kF_i \;(k \neq 0)$.</li>
-          <li><strong>Sustitución.</strong> Reemplazar una fila por ella misma más un múltiplo de otra: $F_i \leftarrow
-            F_i + kF_j$.</li>
-        </ol>
+
+        <p><strong>Intercambio.</strong> Permutar la posición de dos filas:</p>
+        $$F_i \leftrightarrow F_j$$
+
+        <p><strong>Escalamiento.</strong> Multiplicar todos los elementos de una fila por un escalar no nulo:</p>
+        $$F_i \leftarrow kF_i \quad (k \neq 0)$$
+
+        <p><strong>Sustitución.</strong> Reemplazar una fila por ella misma más un múltiplo de otra:</p>
+        $$F_i \leftarrow F_i + kF_j$$
       </div>
 
       <h4 class="sub-title">Matrices Elementales y Equivalencia por Filas</h4>
@@ -501,25 +530,27 @@
       <div class="example-box">
         <p><strong>🧩 Ejemplo 5.1.1.</strong> Dada $I_3$, halle las matrices elementales resultantes al aplicar las
           siguientes operaciones:</p>
-        <ul>
-          <li>Multiplicar la segunda fila por $5$ $(F_2 \leftarrow 5F_2)$.</li>
-          <li>Multiplicar la primera fila por $-3$ y sumarla a la tercera $(F_3 \leftarrow F_3 - 3F_1)$.</li>
-          <li>Permutar la segunda y tercera fila $(F_2 \leftrightarrow F_3)$.</li>
-        </ul>
+
+        <p><strong>Operación 1.</strong> Multiplicar la segunda fila por $5$:</p>
+        $$F_2 \leftarrow 5F_2$$
+
+        <p><strong>Operación 2.</strong> Multiplicar la primera fila por $-3$ y sumarla a la tercera:</p>
+        $$F_3 \leftarrow F_3 - 3F_1$$
+
+        <p><strong>Operación 3.</strong> Permutar la segunda y tercera fila:</p>
+        $$F_2 \leftrightarrow F_3$$
+
         <details class="solution">
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
-            <ul>
-              <li><strong>$F_2 \leftarrow 5F_2$:</strong>
-                $$\begin{pmatrix} 1 & 0 & 0 \\ 0 & 5 & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
-              </li>
-              <li><strong>$F_3 \leftarrow F_3 - 3F_1$:</strong>
-                $$\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ -3 & 0 & 1 \end{pmatrix}$$
-              </li>
-              <li><strong>$F_2 \leftrightarrow F_3$:</strong>
-                $$\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}$$
-              </li>
-            </ul>
+            <p><strong>Matriz elemental para $F_2 \leftarrow 5F_2$.</strong></p>
+            $$\begin{pmatrix} 1 & 0 & 0 \\ 0 & 5 & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
+
+            <p><strong>Matriz elemental para $F_3 \leftarrow F_3 - 3F_1$.</strong></p>
+            $$\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ -3 & 0 & 1 \end{pmatrix}$$
+
+            <p><strong>Matriz elemental para $F_2 \leftrightarrow F_3$.</strong></p>
+            $$\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}$$
           </div>
         </details>
       </div>
@@ -527,16 +558,18 @@
       <h3 class="section-title" id="sec-5-2">5.2 Eliminación Gaussiana</h3>
       <p>El objetivo es obtener la <strong>forma escalonada</strong> de una matriz. El primer elemento no nulo de cada
         fila se denomina <strong>elemento pivote</strong>. Una matriz está en forma escalonada si:</p>
-      <ol>
-        <li>Si el pivote es cero, se intercambia la fila con una inferior que tenga elemento no nulo en esa columna.
-        </li>
-        <li>Todos los elementos por debajo de un pivote se anulan usando:
-          $$F_i \leftarrow F_i - \left(\frac{b}{\text{pivote}}\right) F_{\text{pivote}}$$
-          donde $b$ es el elemento a anular.
-        </li>
-        <li>El pivote de una fila inferior está estrictamente a la derecha del pivote de la fila superior.</li>
-        <li>Las filas nulas se ubican al final.</li>
-      </ol>
+
+      <p><strong>Condición 1.</strong> Si el pivote es cero, se intercambia la fila con una inferior que tenga elemento
+        no nulo en esa columna.</p>
+
+      <p><strong>Condición 2.</strong> Todos los elementos por debajo de un pivote se anulan usando:</p>
+      $$F_i \leftarrow F_i - \left(\frac{b}{\text{pivote}}\right) F_{\text{pivote}}$$
+      <p>donde $b$ es el elemento a anular.</p>
+
+      <p><strong>Condición 3.</strong> El pivote de una fila inferior está estrictamente a la derecha del pivote de la
+        fila superior.</p>
+
+      <p><strong>Condición 4.</strong> Las filas nulas se ubican al final.</p>
 
       <p>Al concatenar $A$ con $I$ y aplicar operaciones por fila, se obtienen simultáneamente la forma escalonada $U$ y
         la matriz de transformación $E$:</p>
@@ -544,8 +577,9 @@
       <p>Estas matrices cumplen la relación $EA = U$.</p>
 
       <div class="example-box">
-        <p><strong>🧩 Ejemplo 5.2.1.</strong> Dada $\\ A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 3 & 2 \\ 1 & 1 & 2
-          \end{pmatrix}$, obtenga su forma escalonada.</p>
+        <p><strong>🧩 Ejemplo 5.2.1.</strong> Dada la matriz</p>
+        $$A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 3 & 2 \\ 1 & 1 & 2 \end{pmatrix}$$
+        <p>obtenga su forma escalonada.</p>
         <details class="solution">
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
@@ -562,9 +596,9 @@
       </div>
 
       <div class="example-box">
-        <p><strong>🧩 Ejemplo 5.2.2.</strong> Sea $\\ A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 3 & 2 \\ 1 & 1 & 3
-          \end{pmatrix}$.
-          Obtenga $U$ y $E$ escalonando $[A | I]$.</p>
+        <p><strong>🧩 Ejemplo 5.2.2.</strong> Sea la matriz</p>
+        $$A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 3 & 2 \\ 1 & 1 & 3 \end{pmatrix}$$
+        <p>Obtenga $U$ y $E$ escalonando $[A | I]$.</p>
         <details class="solution">
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
@@ -588,12 +622,12 @@
       <h3 class="section-title" id="sec-5-3">5.3 Eliminación de Gauss-Jordan</h3>
       <p>Continuando el proceso sobre la forma escalonada se llega a la <strong>forma escalonada reducida por
           filas</strong>. Requisitos adicionales:</p>
-      <ol start="5">
-        <li>Cada pivote debe ser igual a $1$: $F_{\text{pivote}} \leftarrow \left(\frac{1}{\text{pivote}}\right)
-          F_{\text{pivote}}$.</li>
-        <li>Los elementos tanto por encima como por debajo de cada pivote deben ser cero: $F_i \leftarrow F_i - c \cdot
-          F_{\text{pivote}}$.</li>
-      </ol>
+
+      <p><strong>Requisito 5.</strong> Cada pivote debe ser igual a $1$:</p>
+      $$F_{\text{pivote}} \leftarrow \left(\frac{1}{\text{pivote}}\right) F_{\text{pivote}}$$
+
+      <p><strong>Requisito 6.</strong> Los elementos tanto por encima como por debajo de cada pivote deben ser cero:</p>
+      $$F_i \leftarrow F_i - c \cdot F_{\text{pivote}}$$
 
       <div class="callout callout-thm">
         <p style="margin:0;"><strong>📐 Teorema 5.3.1.</strong> Si $A$ es cuadrada de orden $n$ y al aplicar
@@ -608,17 +642,25 @@
       </div>
 
       <p><strong>Propiedades de la forma reducida:</strong></p>
-      <ul>
-        <li>La forma escalonada reducida por filas es <strong>única</strong>.</li>
-        <li>El número de pivotes en la forma escalonada define el <strong>rango</strong> de la matriz, denotado
-          $\text{rango}(A)$ o $\text{ran}(A)$.</li>
-        <li>Para $A$ de orden $n$: $U_{red} = I_n \Leftrightarrow \text{rango}(A) = n$ (rango máximo, $n$ pivotes).</li>
-        <li>Si $A$ no es inversible: $U_{red} \neq I_n$, $\text{rango}(A) < n$ y tiene menos de $n$ pivotes.</li>
-      </ul>
+
+      <p><strong>Unicidad.</strong> La forma escalonada reducida por filas es <strong>única</strong>.</p>
+
+      <p><strong>Rango.</strong> El número de pivotes en la forma escalonada define el <strong>rango</strong> de la
+        matriz, denotado $\text{rango}(A)$ o $\text{ran}(A)$.</p>
+
+      <p><strong>Rango máximo.</strong> Para $A$ de orden $n$:</p>
+      $$U_{red} = I_n \Leftrightarrow \text{rango}(A) = n$$
+      <p>es decir, rango máximo con $n$ pivotes.</p>
+
+      <p><strong>No inversible.</strong> Si $A$ no es inversible:</p>
+      $$U_{red} \neq I_n,\quad \text{rango}(A) < n$$
+      <p>y tiene menos de $n$ pivotes.</p>
 
       <div class="example-box">
-        <p><strong>🧩 Ejemplo 5.3.1.</strong> Considere $A = \begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix}$ y $A^{-1} =
-          \begin{pmatrix} 3 & -5 \\ -1 & 2 \end{pmatrix}$. Verifique que $A^{-1}$ es efectivamente la inversa.</p>
+        <p><strong>🧩 Ejemplo 5.3.1.</strong> Considere las matrices</p>
+        $$A = \begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix}, \qquad
+        A^{-1} = \begin{pmatrix} 3 & -5 \\ -1 & 2 \end{pmatrix}$$
+        <p>Verifique que $A^{-1}$ es efectivamente la inversa.</p>
         <details class="solution">
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
@@ -692,6 +734,7 @@
         \vdots \hspace{2cm} \vdots \hspace{2cm} \vdots & \\
         a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n &= b_m
         \end{align*}$$
+
         <p style="margin:0.5rem 0 0 0;">El cual puede separarse en un producto matricial de la siguiente manera:</p>
         $$\begin{pmatrix}
         a_{11} & a_{12} & \dots & a_{1n} \\
@@ -702,16 +745,22 @@
         \begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{pmatrix}
         =
         \begin{pmatrix} b_1 \\ b_2 \\ \vdots \\ b_m \end{pmatrix}$$
-        <p style="margin:0.5rem 0 0 0;">Este sistema puede condensarse en la forma matricial <strong>$Ax = b$</strong>,
-          donde:</p>
-        <ul style="margin:0.5rem 0 0 0;">
-          <li>$A \in \mathbb{R}^{m \times n}$ es la <strong>matriz de coeficientes</strong>.</li>
-          <li>$x \in \mathbb{R}^{n \times 1}$ es el <strong>vector columna de incógnitas</strong> $(x_1, x_2, \dots,
-            x_n)^T$.</li>
-          <li>$b \in \mathbb{R}^{m \times 1}$ es el <strong>vector columna de términos independientes</strong> $(b_1,
-            b_2,
-            \dots, b_m)^T$.</li>
-        </ul>
+
+        <p style="margin:0.5rem 0 0 0;">Este sistema puede condensarse en la forma matricial:</p>
+        $$Ax = b$$
+        <p style="margin:0.5rem 0 0 0;">donde:</p>
+
+        <p><strong>Matriz de coeficientes.</strong></p>
+        $$A \in \mathbb{R}^{m \times n}$$
+        <p>Es la matriz de coeficientes del sistema.</p>
+
+        <p><strong>Vector columna de incógnitas.</strong></p>
+        $$x \in \mathbb{R}^{n \times 1}$$
+        <p>Es el vector columna de incógnitas $(x_1, x_2, \dots, x_n)^T$.</p>
+
+        <p><strong>Vector columna de términos independientes.</strong></p>
+        $$b \in \mathbb{R}^{m \times 1}$$
+        <p>Es el vector columna de términos independientes $(b_1, b_2, \dots, b_m)^T$.</p>
       </div>
 
       <p>A partir de esto, definimos la <strong>matriz ampliada</strong> del sistema, denotada como $A^*$ o $[A|b]$,
@@ -735,20 +784,23 @@
 
       <div class="callout callout-thm">
         <div class="callout-title">📐 Clasificación mediante determinante</div>
-        <ul style="margin:0;">
-          <li>Si $\det(A) \neq 0$, la matriz es invertible y el sistema es <strong>Consistente Determinado</strong>,
-            garantizando una solución única.</li>
-          <li>Si $\det(A) = 0$, la matriz es <strong>singular</strong> y el sistema no posee solución única. Puede
-            ocurrir:
-            <ol style="margin:0.4rem 0 0 0;">
-              <li>Si durante la reducción se obtiene una fila $[0 \dots 0 \mid c]$ con $c \neq 0$: contradicción $0 =
-                c$.
-                Sistema <strong>Inconsistente</strong> (sin solución).</li>
-              <li>Si la reducción produce una fila $[0 \dots 0 \mid 0]$: sistema <strong>Consistente
-                  Indeterminado</strong> con variables libres (infinitas soluciones).</li>
-            </ol>
-          </li>
-        </ul>
+
+        <p><strong>Caso 1: determinante no nulo.</strong> Si</p>
+        $$\det(A) \neq 0$$
+        <p>la matriz es invertible y el sistema es <strong>Consistente Determinado</strong>, garantizando una solución
+          única.</p>
+
+        <p><strong>Caso 2: determinante nulo.</strong> Si</p>
+        $$\det(A) = 0$$
+        <p>la matriz es <strong>singular</strong> y el sistema no posee solución única. Puede ocurrir:</p>
+
+        <p><strong>Subcaso 2.1: contradicción.</strong> Si durante la reducción se obtiene una fila</p>
+        $$[0 \dots 0 \mid c] \quad \text{con } c \neq 0$$
+        <p>se produce la contradicción $0 = c$. El sistema es <strong>Inconsistente</strong> (sin solución).</p>
+
+        <p><strong>Subcaso 2.2: fila nula.</strong> Si la reducción produce una fila</p>
+        $$[0 \dots 0 \mid 0]$$
+        <p>el sistema es <strong>Consistente Indeterminado</strong> con variables libres (infinitas soluciones).</p>
       </div>
 
       <h4 class="sub-title">Clasificación mediante el Análisis de Rangos</h4>
@@ -790,17 +842,20 @@
       <h4 class="sub-title">Sistemas Homogéneos y Estructura de la Solución General</h4>
       <div class="callout callout-def">
         <div class="callout-title">📌 Definición: Sistema Homogéneo</div>
-        <p style="margin:0;">El sistema $Ax=0$ se denomina <strong>Homogéneo</strong> y es <strong>siempre
-            consistente</strong> (el vector nulo $\vec{x}=\vec{0}$ siempre es solución).</p>
+        <p style="margin:0;">El sistema</p>
+        $$Ax = 0$$
+        <p>se denomina <strong>Homogéneo</strong> y es <strong>siempre consistente</strong>.</p>
+        <p>El vector nulo</p>
+        $$\vec{x} = \vec{0}$$
+        <p>siempre es solución.</p>
       </div>
 
       <div class="callout callout-thm">
         <div class="callout-title">📐 Teorema: Solución general</div>
         <p style="margin:0;">Sea un sistema $A\vec{x}=\vec{b}$ compatible con una solución particular $\vec{p}$.
-          Entonces
-          la solución general de $A\vec{x}=\vec{b}$ es
-          $$\vec{x} = \vec{p} + \vec{x}_h$$
-          donde $\vec{x}_h$ es la solución general del sistema homogéneo asociado $A\vec{x}=\vec{0}$.</p>
+          Entonces la solución general de $A\vec{x}=\vec{b}$ es:</p>
+        $$\vec{x} = \vec{p} + \vec{x}_h$$
+        <p>donde $\vec{x}_h$ es la solución general del sistema homogéneo asociado $A\vec{x}=\vec{0}$.</p>
       </div>
 
       <h3 class="section-title" id="sec-6-3">6.3 Métodos Prácticos de Resolución por Eliminación</h3>
@@ -834,10 +889,13 @@
         \end{align*}$$
         <p>Determine su representación matricial $Ax=b$, construya la matriz aumentada $[A|b]$ y analice el tipo de
           sistema bajo dos escenarios:</p>
-        <ul>
-          <li><strong>A)</strong> $b = (1, 2, 3)^T$</li>
-          <li><strong>B)</strong> $b = (1, 2, 5)^T$</li>
-        </ul>
+
+        <p><strong>Escenario A.</strong></p>
+        $$b = (1, 2, 3)^T$$
+
+        <p><strong>Escenario B.</strong></p>
+        $$b = (1, 2, 5)^T$$
+
         <details class="solution">
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
@@ -845,6 +903,7 @@
             $$\begin{pmatrix} 1 & 1 & -1 \\ -2 & -1 & 1 \\ 3 & 0 & 0 \end{pmatrix}
             \begin{pmatrix} x \\ y \\ z \end{pmatrix} =
             \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$$
+
             <p><strong>Determinante de $A$:</strong></p>
             $$\det(A) = 1(0) - 1(-3) - 1(3) = 0$$
             <p>El sistema no tendrá solución única. Construimos la matriz aumentada:</p>
@@ -872,8 +931,12 @@
             0 & 1 & -1 & 4 \\
             0 & 0 & 0 & 12
             \end{array} \right]$$
-            <p>La última fila representa \(0x + 0y + 0z = 12\), es decir, \(0 = 12\). Es una <strong>contradicción
-                matemática</strong>. El sistema es <strong>Inconsistente</strong> (no tiene solución).</p>
+            <p>La última fila representa:</p>
+            $$0x + 0y + 0z = 12$$
+            <p>es decir,</p>
+            $$0 = 12$$
+            <p>Es una <strong>contradicción matemática</strong>. El sistema es <strong>Inconsistente</strong> (no tiene
+              solución).</p>
 
             <p><strong>Escenario B: $b = (1,2,5)^T$ — Inconsistente</strong></p>
             $$\left[ \begin{array}{ccc|c}
@@ -893,8 +956,12 @@
             0 & 1 & -1 & 4 \\
             0 & 0 & 0 & 14
             \end{array} \right]$$
-            <p>La última fila representa $0x + 0y + 0z = 14$, es decir, $0 = 14$. Es una <strong>contradicción
-                matemática</strong>. El sistema es <strong>Inconsistente</strong> (no tiene solución).</p>
+            <p>La última fila representa:</p>
+            $$0x + 0y + 0z = 14$$
+            <p>es decir,</p>
+            $$0 = 14$$
+            <p>Es una <strong>contradicción matemática</strong>. El sistema es <strong>Inconsistente</strong> (no tiene
+              solución).</p>
           </div>
         </details>
       </div>
