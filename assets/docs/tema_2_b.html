@@ -154,9 +154,18 @@
 
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 1.1: Combinación lineal</div>
-        <p>En $\mathbb{R}^3$, el vector $\begin{pmatrix} -7 \\ 7 \\ 7 \end{pmatrix}$ es una combinación lineal de
-          $\begin{pmatrix} -1 \\ 2 \\ 4 \end{pmatrix}$ y $\begin{pmatrix} 5 \\ -3 \\ 1 \end{pmatrix}$, ya que es
-          posible encontrar escalares (en este caso $2$ y $-1$) que satisfacen:</p>
+        <p>En $\mathbb{R}^3$, consideremos el vector</p>
+        \[
+        \begin{pmatrix} -7 \\ 7 \\ 7 \end{pmatrix}
+        \]
+        <p>y los vectores</p>
+        \[
+        \begin{pmatrix} -1 \\ 2 \\ 4 \end{pmatrix},
+        \qquad
+        \begin{pmatrix} 5 \\ -3 \\ 1 \end{pmatrix}.
+        \]
+        <p>El primero es una combinación lineal de los otros dos, ya que es posible encontrar escalares (en este
+          caso $2$ y $-1$) que satisfacen:</p>
         \[
         \begin{pmatrix} -7 \\ 7 \\ 7 \end{pmatrix}
         = 2 \begin{pmatrix} -1 \\ 2 \\ 4 \end{pmatrix}
@@ -166,9 +175,18 @@
 
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 1.2: Combinación lineal</div>
-        <p>En el espacio $P_2$ (polinomios de grado $\le 2$), el polinomio $p(x) = 4x^2 - 3x + 5$ es simplemente
-          una combinación lineal de los monomios estándar $\{x^2, x, 1\}$ con escalares que coinciden con los
-          coeficientes: $a_1 = 4$, $a_2 = -3$, $a_3 = 5$.</p>
+        <p>En el espacio $P_2$ (polinomios de grado $\le 2$), consideremos el polinomio</p>
+        \[
+        p(x) = 4x^2 - 3x + 5.
+        \]
+        <p>Es simplemente una combinación lineal de los monomios estándar</p>
+        \[
+        \{x^2, x, 1\}
+        \]
+        <p>con escalares que coinciden con los coeficientes:</p>
+        \[
+        a_1 = 4,\quad a_2 = -3,\quad a_3 = 5.
+        \]
       </div>
 
       <h3 class="section-title" id="sec-1-2">1.2 Espacio Generado</h3>
@@ -197,21 +215,28 @@
         se denominan <strong>espacios de dimensión finita</strong>.</p>
 
       <p>Sea $S = \{\vec{u}_1, \vec{u}_2, \dots, \vec{u}_m\} \subset \mathbb{R}^n$. Sus propiedades se determinan
-        analizando la <strong>matriz aumentada</strong> asociada:</p>
+        analizando la <strong>matriz aumentada</strong> asociada.</p>
 
-      <ul>
-        <li>$S$ es un <strong>conjunto generador</strong> de $\mathbb{R}^n$ si el sistema
-          $\left[ \vec{u}_1 \ \vec{u}_2 \ \cdots \ \vec{u}_m \mid \vec{u} \right]$ es <strong>consistente</strong>.</li>
-        <li>Al evaluar el caso homogéneo $\left[ \vec{u}_1 \ \cdots \ \vec{u}_m \mid \vec{0} \right]$:
-          <ul>
-            <li>si solo tiene la <strong>solución trivial</strong> $\Rightarrow$ es <strong>linealmente
-                independiente</strong> (LI);</li>
-            <li>si tiene <strong>soluciones no triviales</strong> $\Rightarrow$ es <strong>linealmente
-                dependiente</strong> (LD).</li>
-          </ul>
-        </li>
-        <li>Si el conjunto es generador y linealmente independiente, se dice que es una <strong>base</strong>.</li>
-      </ul>
+      <p><strong>Conjunto generador.</strong> $S$ es un conjunto generador de $\mathbb{R}^n$ si el sistema</p>
+      \[
+      \left[ \vec{u}_1 \ \vec{u}_2 \ \cdots \ \vec{u}_m \mid \vec{u} \right]
+      \]
+      <p>es <strong>consistente</strong>.</p>
+
+      <p><strong>Caso homogéneo.</strong> Al evaluar</p>
+      \[
+      \left[ \vec{u}_1 \ \cdots \ \vec{u}_m \mid \vec{0} \right],
+      \]
+      <p>se tiene:</p>
+
+      <p><strong>Independencia lineal.</strong> Si solo tiene la <strong>solución trivial</strong>, entonces $S$ es
+        <strong>linealmente independiente</strong> (LI).</p>
+
+      <p><strong>Dependencia lineal.</strong> Si tiene <strong>soluciones no triviales</strong>, entonces $S$ es
+        <strong>linealmente dependiente</strong> (LD).</p>
+
+      <p><strong>Base.</strong> Si el conjunto es generador y linealmente independiente, se dice que es una
+        <strong>base</strong>.</p>
 
       <div class="callout callout-note">
         <div class="callout-title">💡 Idea clave</div>
@@ -286,7 +311,11 @@
         </ul>
       </div>
 
-      <p>Sea $S \subseteq \mathbb{R}^n$ un conjunto de $p$ vectores y $n = \dim \mathbb{R}^n$:</p>
+      <p>Sea $S \subseteq \mathbb{R}^n$ un conjunto de $p$ vectores y sea</p>
+      \[
+      n = \dim \mathbb{R}^n.
+      \]
+      <p>Entonces:</p>
 
       \[
       \begin{cases}
@@ -357,7 +386,10 @@
       <h3 class="section-title" id="sec-2-2">2.2 Forma Cartesiana (Ecuaciones Implícitas)</h3>
 
       <p>Describe el subespacio mediante un sistema de ecuaciones lineales <strong>homogéneas</strong>. En
-        notación matricial, es el núcleo de una matriz: $A\vec{x} = \vec{0}$.</p>
+        notación matricial, es el núcleo de una matriz:</p>
+      \[
+      A\vec{x} = \vec{0}.
+      \]
 
       <p>Cada ecuación independiente actúa como una restricción que recorta un grado de libertad. El número
         exacto de ecuaciones es:</p>
@@ -371,9 +403,27 @@
 
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 2.2: de conjuntista a cartesiana en el plano</div>
-        <p>Dado $W = \langle (1,2) \rangle$ en $\mathbb{R}^2$, $n=2$ y $\dim W=1$, luego
-          $\#\text{ecuaciones} = 2 - 1 = 1$. Al observar $(1,2)$, la relación es $y = 2x$, es decir
-          $2x - y = 0$. Por lo tanto</p>
+        <p>Dado</p>
+        \[
+        W = \langle (1,2) \rangle
+        \]
+        <p>en $\mathbb{R}^2$, con $n=2$ y $\dim W=1$, el número de ecuaciones es</p>
+        \[
+        \#\text{ecuaciones} = 2 - 1 = 1.
+        \]
+        <p>Al observar el generador</p>
+        \[
+        (1,2),
+        \]
+        <p>la relación es</p>
+        \[
+        y = 2x,
+        \]
+        <p>es decir,</p>
+        \[
+        2x - y = 0.
+        \]
+        <p>Por lo tanto</p>
         \[
         W = \{(x,y) \in \mathbb{R}^2 \mid 2x - y = 0\}.
         \]
@@ -381,8 +431,15 @@
 
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 2.3: de conjuntista a cartesiana</div>
-        <p>Para $U = \langle (1,1,0), (0,0,1) \rangle$, $\dim U = 2$ y $n = 3$, luego $\#\text{ecuaciones} = 1$.
-          Ambos generadores tienen la primera coordenada igual a la segunda, así que</p>
+        <p>Para</p>
+        \[
+        U = \langle (1,1,0), (0,0,1) \rangle,
+        \]
+        <p>se tiene $\dim U = 2$ y $n = 3$, luego</p>
+        \[
+        \#\text{ecuaciones} = 1.
+        \]
+        <p>Ambos generadores tienen la primera coordenada igual a la segunda, así que</p>
         \[
         U = \{(x,y,z) \in \mathbb{R}^3 \mid x - y = 0\}.
         \]
@@ -400,20 +457,40 @@
         subespacio <em>desde dentro</em>: asignando valores reales a los $t_i$ se generan puntos concretos.</p>
 <div class="example-box">
   <div class="example-header">🧩 Ejemplo 2.4</div>
-  <p>Paramétrica de la recta \(W = \langle (1,2)\rangle\). Un solo parámetro \(t\):</p>
+  <p>Paramétrica de la recta</p>
+  \[
+  W = \langle (1,2)\rangle.
+  \]
+  <p>Un solo parámetro \(t\):</p>
   \[
   (x,y) = t(1,2) \;\Longrightarrow\; x = t,\; y = 2t.
   \]
-  <p>Eliminando \(t\): \(y = 2x \Rightarrow 2x - y = 0\) (misma ecuación implícita del ejemplo 2.2).</p>
+  <p>Eliminando \(t\):</p>
+  \[
+  y = 2x \;\Rightarrow\; 2x - y = 0
+  \]
+  <p>(misma ecuación implícita del ejemplo 2.2).</p>
 </div>
 
 <div class="example-box">
   <div class="example-header">🧩 Ejemplo 2.5</div>
-  <p>Paramétrica del plano \(U = \langle(1,1,0),(0,0,1)\rangle\). Dos parámetros \(t_1, t_2\):</p>
+  <p>Paramétrica del plano</p>
+  \[
+  U = \langle(1,1,0),(0,0,1)\rangle.
+  \]
+  <p>Dos parámetros \(t_1, t_2\):</p>
   \[
   (x,y,z) = t_1(1,1,0) + t_2(0,0,1) = (t_1, t_1, t_2).
   \]
-  <p>Es decir \(x = t_1\), \(y = t_1\), \(z = t_2\). Eliminando \(t_1\) y \(t_2\): \(x - y = 0\) (misma cartesiana del ejemplo 2.3).</p>
+  <p>Es decir,</p>
+  \[
+  x = t_1,\quad y = t_1,\quad z = t_2.
+  \]
+  <p>Eliminando \(t_1\) y \(t_2\):</p>
+  \[
+  x - y = 0
+  \]
+  <p>(misma cartesiana del ejemplo 2.3).</p>
 </div>
       <h4 class="sub-title">Gráficas representativas</h4>
 
@@ -589,10 +666,14 @@
         \]
       </div>
 
-      <p>Operativamente, si $H = \operatorname{gen}(S_1)$ y $F = \operatorname{gen}(S_2)$:</p>
+      <p>Operativamente, si</p>
+      \[
+      H = \operatorname{gen}(S_1), \quad F = \operatorname{gen}(S_2),
+      \]
+      <p>entonces</p>
 
       \[
-      H + F = \operatorname{gen}(S_1 \cup S_2)
+      H + F = \operatorname{gen}(S_1 \cup S_2).
       \]
 
       <p>La naturaleza de la suma se decide según la intersección:</p>
@@ -608,7 +689,7 @@
       <p>Y $F$ es un <strong>subespacio complementario</strong> de $H$ si su suma directa cubre todo el espacio:</p>
 
       \[
-      \mathbb{R}^n = H \oplus F
+      \mathbb{R}^n = H \oplus F.
       \]
 
       <div class="callout callout-note">
@@ -629,38 +710,70 @@
 
   <p class="example-statement">
     En \(\mathbb{R}^3\), se estudian los generadores, la intersección y la suma de los subespacios
-    \[
-    H_1 = \{(x,y,z) : x - y + 2z = 0\}, \qquad
-    H_2 = \{(x,y,z) : 3x + y - z = 0\}.
-    \]
   </p>
+  \[
+  H_1 = \{(x,y,z) : x - y + 2z = 0\},
+  \]
+  \[
+  H_2 = \{(x,y,z) : 3x + y - z = 0\}.
+  \]
         <details class="solution">
           <summary>🔍 Ver desarrollo completo</summary>
           <div class="solution-content">
-            <p><strong>Generadores de $H_1$.</strong> Despejando $x = y - 2z$, se obtiene</p>
+            <p><strong>Generadores de $H_1$.</strong> Despejando</p>
             \[
-            (x,y,z) = y(1,1,0) + z(-2,0,1) \;\Rightarrow\; H_1 = \langle(1,1,0),(-2,0,1)\rangle.
+            x = y - 2z,
             \]
-            <p>Dos vectores no proporcionales $\Rightarrow$ LI, $\dim H_1 = 2$.</p>
+            <p>se obtiene</p>
+            \[
+            (x,y,z) = y(1,1,0) + z(-2,0,1),
+            \]
+            <p>es decir,</p>
+            \[
+            H_1 = \langle(1,1,0),(-2,0,1)\rangle.
+            \]
+            <p>Dos vectores no proporcionales son LI, por lo que</p>
+            \[
+            \dim H_1 = 2.
+            \]
 
-            <p><strong>Generadores de $H_2$.</strong> Despejando $z = 3x + y$,</p>
+            <p><strong>Generadores de $H_2$.</strong> Despejando</p>
             \[
-            (x,y,z) = x(1,0,3) + y(0,1,1) \;\Rightarrow\; H_2 = \langle(1,0,3),(0,1,1)\rangle,
+            z = 3x + y,
             \]
-            <p>también con $\dim H_2 = 2$.</p>
+            <p>se tiene</p>
+            \[
+            (x,y,z) = x(1,0,3) + y(0,1,1),
+            \]
+            <p>es decir,</p>
+            \[
+            H_2 = \langle(1,0,3),(0,1,1)\rangle,
+            \]
+            <p>también con</p>
+            \[
+            \dim H_2 = 2.
+            \]
 
             <p><strong>Intersección $H_1 \cap H_2$.</strong> Resolviendo el sistema despejando y sustituyendo:</p>
             \[
-            y = x + 2z \;\Rightarrow\; 3x + (x+2z) - z = 0 \;\Rightarrow\; 4x + z = 0
+            y = x + 2z,
             \]
+            \[
+            3x + (x+2z) - z = 0 \;\Rightarrow\; 4x + z = 0.
+            \]
+            <p>De aquí,</p>
             \[
             z = -4x,\quad y = x + 2(-4x) = -7x.
             \]
             <p>Por lo tanto,</p>
             \[
-            (x,y,z) = x(1, -7, -4) \;\Rightarrow\; H_1 \cap H_2 = \langle(1,-7,-4)\rangle,
+            (x,y,z) = x(1, -7, -4),
             \]
-            <p>una recta (dimensión 1).</p>
+            <p>es decir,</p>
+            \[
+            H_1 \cap H_2 = \langle(1,-7,-4)\rangle,
+            \]
+            <p>una recta de dimensión 1.</p>
 
             <p><strong>Suma.</strong> Unión de generadores:</p>
             \[
@@ -675,26 +788,34 @@
         <p>Determine la intersección de dos subespacios dados por generadores en $\mathbb{R}^3$:</p>
         \[
         U =
-        \operatorname{gen}\left\{\begin{pmatrix}1\\0\\0\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix}\right\},\quad
+        \operatorname{gen}\left\{\begin{pmatrix}1\\0\\0\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix}\right\},
+        \]
+        \[
         W = \operatorname{gen}\left\{\begin{pmatrix}1\\1\\1\end{pmatrix},\begin{pmatrix}0\\0\\1\end{pmatrix}\right\}.
         \]
         <details class="solution">
           <summary>🔍 Ver solución (igualando combinaciones)</summary>
           <div class="solution-content">
-            <p>Igualando combinaciones lineales con escalares $\alpha_1,\alpha_2$ para $U$ y $\beta_1,\beta_2$ para $W$:
-            </p>
+            <p>Igualando combinaciones lineales con escalares $\alpha_1,\alpha_2$ para $U$ y $\beta_1,\beta_2$ para $W$:</p>
             \[
             \alpha_1 \begin{pmatrix}1\\0\\0\end{pmatrix} + \alpha_2 \begin{pmatrix}0\\1\\1\end{pmatrix}
-            = \beta_1 \begin{pmatrix}1\\1\\1\end{pmatrix} + \beta_2 \begin{pmatrix}0\\0\\1\end{pmatrix}
+            = \beta_1 \begin{pmatrix}1\\1\\1\end{pmatrix} + \beta_2 \begin{pmatrix}0\\0\\1\end{pmatrix}.
             \]
             <p>Componente a componente:</p>
             \[
             \alpha_1 = \beta_1, \quad \alpha_2 = \beta_1, \quad \alpha_2 = \beta_1 + \beta_2.
             \]
-            <p>De las dos primeras, $\alpha_2 = \beta_1$. Sustituyendo en la tercera: $\beta_1 = \beta_1 + \beta_2
-              \Rightarrow \beta_2 = 0$. Tomando $\beta_1 = \lambda$, la intersección es</p>
+            <p>De las dos primeras, $\alpha_2 = \beta_1$. Sustituyendo en la tercera:</p>
             \[
-            U \cap W = \operatorname{gen}\left\{\begin{pmatrix}1\\1\\1\end{pmatrix}\right\},\quad \dim = 1.
+            \beta_1 = \beta_1 + \beta_2 \;\Rightarrow\; \beta_2 = 0.
+            \]
+            <p>Tomando $\beta_1 = \lambda$, la intersección es</p>
+            \[
+            U \cap W = \operatorname{gen}\left\{\begin{pmatrix}1\\1\\1\end{pmatrix}\right\},
+            \]
+            <p>con</p>
+            \[
+            \dim = 1.
             \]
           </div>
         </details>
@@ -713,37 +834,48 @@
 <div class="example-box">
   <div class="example-header">🧩 Ejemplo 2.8</div>
 
-  <p class="example-statement">
-    Sea \(H=\langle(1,2,3)\rangle\) en \(\mathbb{R}^3\). Determinar un subespacio complementario de \(H\).
-  </p>
-          <div class="solution-content">
-            \[
-            \left(\begin{array}{c|ccc}
-            1 & 1 & 0 & 0\\
-            2 & 0 & 1 & 0\\
-            3 & 0 & 0 & 1
-            \end{array}\right)
-            \xrightarrow[F_3 \to F_3 - 3F_1]{F_2 \to F_2 - 2F_1}
-            \left(\begin{array}{c|ccc}
-            1 & 1 & 0 & 0\\
-            0 & -2 & 1 & 0\\
-            0 & -3 & 0 & 1
-            \end{array}\right)
-            \xrightarrow{F_3 \to F_3 - \frac{3}{2}F_2}
-            \left(\begin{array}{c|ccc}
-            1 & 1 & 0 & 0\\
-            0 & -2 & 1 & 0\\
-            0 & 0 & -\tfrac{3}{2} & 1
-            \end{array}\right)
-            \]
-            <p>Pivotes en las columnas 1, 2 y 3: la 1 es el vector original, y las columnas 2 y 3 corresponden a
-              $\vec{e}_1$ y $\vec{e}_2$. Por lo tanto,</p>
-            \[
-            U = \langle(1,0,0),(0,1,0)\rangle,\quad W \oplus U = \mathbb{R}^3.
-            \]
-          </div>
-        </details>
-      </div>
+  <p class="example-statement">Sea</p>
+  \[
+  H=\langle(1,2,3)\rangle
+  \]
+  <p class="example-statement">en \(\mathbb{R}^3\). Determinar un subespacio complementario de \(H\).</p>
+
+  <details class="solution">
+    <summary>🔍 Ver solución</summary>
+    <div class="solution-content">
+      \[
+      \left(\begin{array}{c|ccc}
+      1 & 1 & 0 & 0\\
+      2 & 0 & 1 & 0\\
+      3 & 0 & 0 & 1
+      \end{array}\right)
+      \xrightarrow[F_3 \to F_3 - 3F_1]{F_2 \to F_2 - 2F_1}
+      \left(\begin{array}{c|ccc}
+      1 & 1 & 0 & 0\\
+      0 & -2 & 1 & 0\\
+      0 & -3 & 0 & 1
+      \end{array}\right)
+      \]
+      \[
+      \xrightarrow{F_3 \to F_3 - \frac{3}{2}F_2}
+      \left(\begin{array}{c|ccc}
+      1 & 1 & 0 & 0\\
+      0 & -2 & 1 & 0\\
+      0 & 0 & -\tfrac{3}{2} & 1
+      \end{array}\right)
+      \]
+      <p>Pivotes en las columnas 1, 2 y 3: la 1 es el vector original, y las columnas 2 y 3 corresponden a
+        $\vec{e}_1$ y $\vec{e}_2$. Por lo tanto,</p>
+      \[
+      U = \langle(1,0,0),(0,1,0)\rangle,
+      \]
+      <p>y</p>
+      \[
+      W \oplus U = \mathbb{R}^3.
+      \]
+    </div>
+  </details>
+</div>
 
       <div class="callout callout-note">
         <div class="callout-title">💡 El complementario no es único</div>
@@ -824,25 +956,27 @@
       <div class="callout callout-thm">
         <div class="callout-title">📐 Teorema</div>
         <p>Sea $V$ de dimensión finita $n$ y $H, F \le V$. Se cumplen:</p>
-        <ol style="margin:0;">
-          <li><strong>Dimensión según la representación</strong>
-            <ul>
-              <li>Conjuntista: número de generadores LI.</li>
-              <li>Cartesiana: $\dim H = n - (\#\text{restricciones LI})$.</li>
-              <li>Paramétrica: número de parámetros libres.</li>
-            </ul>
-          </li>
-          <li><strong>Fórmula de Grassmann:</strong>
+
+        <p><strong>Dimensión según la representación.</strong></p>
+        <ul>
+          <li>Conjuntista: número de generadores LI.</li>
+          <li>Cartesiana:
             \[
-            \dim(H + F) = \dim H + \dim F - \dim(H \cap F).
+            \dim H = n - (\#\text{restricciones LI}).
             \]
           </li>
-          <li><strong>Suma directa:</strong>
-            \[
-            \dim(H \oplus F) = \dim H + \dim F.
-            \]
-          </li>
-        </ol>
+          <li>Paramétrica: número de parámetros libres.</li>
+        </ul>
+
+        <p><strong>Fórmula de Grassmann.</strong></p>
+        \[
+        \dim(H + F) = \dim H + \dim F - \dim(H \cap F).
+        \]
+
+        <p><strong>Suma directa.</strong></p>
+        \[
+        \dim(H \oplus F) = \dim H + \dim F.
+        \]
       </div>
 <div class="diagram-container">
         <div>
@@ -925,14 +1059,30 @@
         <div class="example-header">🧩 Ejemplo 2.9: suma directa vía determinante</div>
         <p>En $\mathbb{R}^3$, con</p>
         \[
-        H = \{x + y + z = 0\}, \quad F = \{x - y = 0,\ y - z = 0\}.
+        H = \{x + y + z = 0\},
+        \]
+        \[
+        F = \{x - y = 0,\ y - z = 0\}.
         \]
         <details class="solution">
           <summary>🔍 Ver desarrollo</summary>
           <div class="solution-content">
-            <p><strong>Generadores de $H$:</strong> $x = -y - z \Rightarrow H = \langle(-1,1,0),(-1,0,1)\rangle$.</p>
-            <p><strong>Generador de $F$:</strong> $x = y = z \Rightarrow F = \langle(1,1,1)\rangle$.</p>
-            <p><strong>Suma:</strong> $H + F = \langle(-1,1,0),(-1,0,1),(1,1,1)\rangle$.</p>
+            <p><strong>Generadores de $H$:</strong> despejando</p>
+            \[
+            x = -y - z,
+            \]
+            <p>se obtiene</p>
+            \[
+            H = \langle(-1,1,0),(-1,0,1)\rangle.
+            \]
+            <p><strong>Generador de $F$:</strong> de $x=y=z$,</p>
+            \[
+            F = \langle(1,1,1)\rangle.
+            \]
+            <p><strong>Suma:</strong></p>
+            \[
+            H + F = \langle(-1,1,0),(-1,0,1),(1,1,1)\rangle.
+            \]
             <p><strong>Determinante:</strong></p>
             \[
             \begin{vmatrix}
@@ -942,7 +1092,10 @@
             \end{vmatrix}
             = -1(0-1) + 1(1-0) + 1(1-0) = 1 + 1 + 1 = 3 \neq 0.
             \]
-            <p>Como el determinante es no nulo, los tres vectores son LI $\Rightarrow H \oplus F = \mathbb{R}^3$.</p>
+            <p>Como el determinante es no nulo, los tres vectores son LI, por lo que</p>
+            \[
+            H \oplus F = \mathbb{R}^3.
+            \]
           </div>
         </details>
       </div>
@@ -960,8 +1113,11 @@
 
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 2.11: intersección </div>
-        <p>Con $H_1 = \{p(0) = 0\}$ y $H_2 = \{p(1) = 0\}$, se tiene $c = 0$ y $a + b + c = 0
-          \Rightarrow b = -a$, por lo tanto</p>
+        <p>Con $H_1 = \{p(0) = 0\}$ y $H_2 = \{p(1) = 0\}$, se tiene $c = 0$ y</p>
+        \[
+        a + b + c = 0 \;\Rightarrow\; b = -a.
+        \]
+        <p>Por lo tanto</p>
         \[
         H_1 \cap H_2 = \{a(x^2 - x) : a \in \mathbb{R}\}.
         \]
@@ -969,17 +1125,38 @@
 
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 2.12: intersección por ecuaciones implícitas</div>
-        <p>Con $H = \operatorname{gen}\{(1,0,1,0),(0,1,0,-1)\}$ y $F = \{x - y = 0,\ z + w = 0\}$:</p>
+        <p>Con</p>
+        \[
+        H = \operatorname{gen}\{(1,0,1,0),(0,1,0,-1)\}
+        \]
+        <p>y</p>
+        \[
+        F = \{x - y = 0,\ z + w = 0\}.
+        \]
         <details class="solution">
           <summary>🔍 Ver desarrollo</summary>
           <div class="solution-content">
-            <p><strong>Ecuaciones de $H$:</strong> escribiendo $(x,y,z,w) = \alpha(1,0,1,0)+\beta(0,1,0,-1)$,
-              obtenemos $x = z$ y $y = -w$, es decir $x - z = 0$ y $y + w = 0$.</p>
+            <p><strong>Ecuaciones de $H$:</strong> escribiendo</p>
+            \[
+            (x,y,z,w) = \alpha(1,0,1,0)+\beta(0,1,0,-1),
+            \]
+            <p>obtenemos</p>
+            \[
+            x = z,\quad y = -w,
+            \]
+            <p>es decir,</p>
+            \[
+            x - z = 0,\quad y + w = 0.
+            \]
             <p><strong>Intersección con $F$:</strong> el sistema es</p>
             \[
             x - z = 0,\quad y + w = 0,\quad x - y = 0,\quad z + w = 0.
             \]
-            <p>De $y = x$ y $w = -y = -x$, y se verifica $z + w = x + (-x) = 0$. Entonces</p>
+            <p>De $y = x$ y $w = -y = -x$, y se verifica</p>
+            \[
+            z + w = x + (-x) = 0.
+            \]
+            <p>Entonces</p>
             \[
             H \cap F = \operatorname{gen}\{(1,1,1,-1)\}.
             \]
@@ -1017,8 +1194,12 @@
             $\vec{x}$ respecto a $B$</strong>.</p>
       </div>
 
-      <p>Cuando se escribe $\vec{x} = (x_1, \dots, x_n)^T$ sin especificar base, se asume que $x_i$ son las
-        coordenadas respecto a la base canónica de $\mathbb{R}^n$.</p>
+      <p>Cuando se escribe</p>
+      \[
+      \vec{x} = (x_1, \dots, x_n)^T
+      \]
+      <p>sin especificar base, se asume que $x_i$ son las coordenadas respecto a la base canónica de
+        $\mathbb{R}^n$.</p>
 
 
 
@@ -1055,8 +1236,15 @@
 
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 3.1:</div>
-        <p>En $\mathbb{R}^2$, sea $B = \left\{\begin{pmatrix}1\\1\end{pmatrix},
-          \begin{pmatrix}-1\\1\end{pmatrix}\right\}$ y $[\vec{x}]_B = \begin{pmatrix}4\\1\end{pmatrix}$.</p>
+        <p>En $\mathbb{R}^2$, sea</p>
+        \[
+        B = \left\{\begin{pmatrix}1\\1\end{pmatrix},
+          \begin{pmatrix}-1\\1\end{pmatrix}\right\}
+        \]
+        <p>y</p>
+        \[
+        [\vec{x}]_B = \begin{pmatrix}4\\1\end{pmatrix}.
+        \]
         <details class="solution">
           <summary>🔍 Ver cálculo</summary>
           <div class="solution-content">
@@ -1072,10 +1260,15 @@
       </div>
 <div class="example-box">
   <div class="example-header">🧩 Ejemplo 3.2</div>
-  <p>Coordenadas en \(B\) → canónicas en \(\mathbb{R}^3\). Con
-    \(B = \left\{\begin{pmatrix}1\\0\\0\end{pmatrix},
-    \begin{pmatrix}1\\1\\0\end{pmatrix}, \begin{pmatrix}1\\1\\1\end{pmatrix}\right\}\) y
-    \([\vec{x}]_B = \begin{pmatrix}2\\-1\\3\end{pmatrix}\):</p>
+  <p>Coordenadas en \(B\) → canónicas en \(\mathbb{R}^3\). Con</p>
+  \[
+  B = \left\{\begin{pmatrix}1\\0\\0\end{pmatrix},
+    \begin{pmatrix}1\\1\\0\end{pmatrix}, \begin{pmatrix}1\\1\\1\end{pmatrix}\right\}
+  \]
+  <p>y</p>
+  \[
+  [\vec{x}]_B = \begin{pmatrix}2\\-1\\3\end{pmatrix}:
+  \]
   <details class="solution">
     <summary>🔍 Ver cálculo</summary>
     <div class="solution-content">
@@ -1093,8 +1286,11 @@
 
       <p>Cualquier espacio vectorial, como el plano $\mathbb{R}^2$, no está atado a la cuadrícula rectangular
         habitual. Si elegimos dos pares diferentes de vectores linealmente independientes, obtenemos dos bases
-        alternativas, digamos $B = \{\vec{b}_1, \vec{b}_2\}$ y $C = \{\vec{c}_1, \vec{c}_2\}$, ninguna de las
-        cuales necesita coincidir con los ejes estándar. Piensa en estas dos bases como dos sistemas de
+        alternativas:</p>
+      \[
+      B = \{\vec{b}_1, \vec{b}_2\}, \qquad C = \{\vec{c}_1, \vec{c}_2\}.
+      \]
+      <p>Ninguna de las cuales necesita coincidir con los ejes estándar. Piensa en estas dos bases como dos sistemas de
         coordenadas oblicuos o “mapas con cuadrículas inclinadas”: el punto o vector físico $\vec{w}$ en el
         espacio es único, pero sus “instrucciones de navegación” (los vectores de coordenadas $[\vec{w}]_B$ y
         $[\vec{w}]_C$) se expresan en términos de diferentes pasos a lo largo de los ejes de cada base.</p>

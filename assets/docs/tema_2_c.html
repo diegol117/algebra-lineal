@@ -211,15 +211,29 @@
 
     <div class="callout callout-thm">
       <div class="callout-title">📐 Teorema 6.1 (propiedades)</div>
-      <ol style="margin:0;">
-        <li>$\vec{u}\cdot\vec{v} = \vec{v}\cdot\vec{u}$</li>
-        <li>$(\vec{u}+\vec{v})\cdot\vec{w} = \vec{u}\cdot\vec{w} + \vec{v}\cdot\vec{w}$</li>
-        <li>$(c\vec{u})\cdot\vec{v} = c(\vec{u}\cdot\vec{v}) = \vec{u}\cdot(c\vec{v})$</li>
-        <li>$\vec{u}\cdot\vec{u} \ge 0$, y $\vec{u}\cdot\vec{u}=0 \Leftrightarrow \vec{u}=\vec{0}$</li>
-      </ol>
+
+      <p><strong>Conmutatividad.</strong></p>
+      \[
+        \vec{u}\cdot\vec{v} = \vec{v}\cdot\vec{u}
+      \]
+
+      <p><strong>Distributividad respecto de la suma.</strong></p>
+      \[
+        (\vec{u}+\vec{v})\cdot\vec{w} = \vec{u}\cdot\vec{w} + \vec{v}\cdot\vec{w}
+      \]
+
+      <p><strong>Homogeneidad escalar.</strong></p>
+      \[
+        (c\vec{u})\cdot\vec{v} = c(\vec{u}\cdot\vec{v}) = \vec{u}\cdot(c\vec{v})
+      \]
+
+      <p><strong>Positividad definida.</strong></p>
+      \[
+        \vec{u}\cdot\vec{u} \ge 0, \qquad \vec{u}\cdot\vec{u}=0 \Leftrightarrow \vec{u}=\vec{0}
+      \]
     </div>
 
-    <p>Combinando (b) y (c): para cualquier combinación lineal se cumple</p>
+    <p>Combinando la distributividad y la homogeneidad, para cualquier combinación lineal se cumple</p>
 
     \[
       \begin{aligned}
@@ -246,8 +260,19 @@
     <p>En $\mathbb{R}^2$ coincide con la longitud del segmento del origen a $(a,b)$ (Pitágoras); en
       $\mathbb{R}^3$ es la diagonal del paralelepípedo con lados $a, b, c$.</p>
 
-    <p>Para cualquier escalar $c$: $\|c\vec{v}\| = |c|\|\vec{v}\|$. Un <strong>vector unitario</strong> es
-      aquel con $\|\vec{u}\|=1$. <em>Normalizar</em> un vector $\vec{v}\ne\vec{0}$ consiste en:</p>
+    <p>Para cualquier escalar $c$, la norma se comporta homogéneamente:</p>
+
+    \[
+      \|c\vec{v}\| = |c|\,\|\vec{v}\|.
+    \]
+
+    <p>Un <strong>vector unitario</strong> es aquel cuya norma vale uno:</p>
+
+    \[
+      \|\vec{u}\| = 1.
+    \]
+
+    <p><em>Normalizar</em> un vector $\vec{v}\ne\vec{0}$ consiste en dividirlo por su norma:</p>
 
     \[
       \begin{aligned}
@@ -297,7 +322,12 @@
 
     <h3 class="section-title" id="sec-1-4">1.4 Ángulo entre Vectores</h3>
 
-    <p>El ángulo entre $\vec{u}$ y $\vec{v}$ (no nulos) es $\alpha \in [0,\pi]$ tal que</p>
+    <p>El ángulo entre $\vec{u}$ y $\vec{v}$ (no nulos) es un valor en el intervalo</p>
+
+    \[
+      \alpha \in [0,\pi]
+    \]
+    <p>que satisface</p>
 
     \[
       \begin{aligned}
@@ -306,11 +336,22 @@
       \end{aligned}
     \]
 
-    <ul>
-      <li>$\vec{u}\cdot\vec{v} = 0 \Leftrightarrow \alpha = \pi/2$ (perpendiculares).</li>
-      <li>$\vec{u}\cdot\vec{v} > 0 \Leftrightarrow \alpha \in [0,\pi/2)$ (ángulo agudo).</li>
-      <li>$\vec{u}\cdot\vec{v} < 0 \Leftrightarrow \alpha \in (\pi/2,\pi]$ (ángulo obtuso).</li>
-    </ul>
+    <p>El signo del producto escalar clasifica el ángulo:</p>
+
+    <p><strong>Vectores perpendiculares.</strong> Ángulo recto:</p>
+    \[
+      \vec{u}\cdot\vec{v} = 0 \Leftrightarrow \alpha = \pi/2
+    \]
+
+    <p><strong>Ángulo agudo.</strong></p>
+    \[
+      \vec{u}\cdot\vec{v} > 0 \Leftrightarrow \alpha \in [0,\pi/2)
+    \]
+
+    <p><strong>Ángulo obtuso.</strong></p>
+    \[
+      \vec{u}\cdot\vec{v} < 0 \Leftrightarrow \alpha \in (\pi/2,\pi]
+    \]
 
     <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
   </section>
@@ -325,16 +366,25 @@
 
     <div class="callout callout-def">
       <div class="callout-title">📌 Definición 6.5</div>
-      <p>Dos vectores $\vec{u},\vec{v}\in\mathbb{R}^n$ son <strong>ortogonales</strong> si
-        $\vec{u}\cdot\vec{v}=0$.</p>
+      <p>Dos vectores $\vec{u},\vec{v}\in\mathbb{R}^n$ son <strong>ortogonales</strong> si su producto escalar
+        se anula:</p>
+      \[
+        \vec{u}\cdot\vec{v} = 0.
+      \]
     </div>
 
-    <p>El vector nulo es ortogonal a todos los vectores, pues $\vec{0}^t\vec{v}=0$ para todo $\vec{v}$.</p>
+    <p>El vector nulo es ortogonal a todos los vectores, pues</p>
+    \[
+      \vec{0}^t\vec{v}=0
+    \]
+    <p>para todo $\vec{v}$.</p>
 
     <div class="callout callout-thm">
       <div class="callout-title">📐 Teorema 6.2 (Pitágoras)</div>
-      <p style="margin:0;">$\vec{u}$ y $\vec{v}$ son ortogonales si y solo si
-        $\|\vec{u}+\vec{v}\|^2 = \|\vec{u}\|^2 + \|\vec{v}\|^2$.</p>
+      <p style="margin:0;">$\vec{u}$ y $\vec{v}$ son ortogonales si y solo si se cumple la relación pitagórica:</p>
+      \[
+        \|\vec{u}+\vec{v}\|^2 = \|\vec{u}\|^2 + \|\vec{v}\|^2.
+      \]
     </div>
 
     <div class="diagram-container">
@@ -374,11 +424,20 @@
 
     <div class="callout callout-def">
       <div class="callout-title">📌 Definiciones 6.6 y 6.7</div>
-      <ul style="margin:0;">
-        <li><strong>Conjunto ortogonal:</strong> $\vec{u}_i \cdot \vec{u}_j = 0$ si $i \ne j$.</li>
-        <li><strong>Conjunto ortonormal:</strong> conjunto ortogonal de vectores unitarios:
-          $\vec{u}_i\cdot\vec{u}_j = 0$ si $i \ne j$, y $\vec{u}_i\cdot\vec{u}_i = 1$.</li>
-      </ul>
+
+      <p><strong>Conjunto ortogonal.</strong> Un conjunto de vectores es ortogonal cuando todo par de vectores
+        distintos es perpendicular:</p>
+      \[
+        \vec{u}_i \cdot \vec{u}_j = 0 \quad \text{si } i \ne j.
+      \]
+
+      <p><strong>Conjunto ortonormal.</strong> Un conjunto es ortonormal cuando es ortogonal y además todos sus
+        vectores son unitarios:</p>
+      \[
+        \vec{u}_i\cdot\vec{u}_j = 0 \;\text{si } i \ne j,
+        \qquad
+        \vec{u}_i\cdot\vec{u}_i = 1.
+      \]
     </div>
 
     <div class="callout callout-thm">
@@ -428,8 +487,10 @@
 
     <div class="callout callout-thm">
       <div class="callout-title">📐 Corolario 6.1 (base ortonormal)</div>
-      <p style="margin:0;">Si la base es <strong>ortonormal</strong>, la fórmula se simplifica a
-        $c_j = \vec{y}\cdot\vec{u}_j$.</p>
+      <p>Si la base es <strong>ortonormal</strong>, la fórmula se simplifica a:</p>
+      \[
+        c_j = \vec{y}\cdot\vec{u}_j.
+      \]
     </div>
 
     <p>Esto explica por qué una base ortogonal es <em>mucho</em> más sencilla de tratar: las coordenadas se
@@ -439,21 +500,34 @@
 
     <div class="callout callout-thm">
       <div class="callout-title">📐 Teorema 6.5</div>
-      <p style="margin:0;">Una matriz real $Q_{n\times n}$ es <strong>ortogonal</strong> (es decir,
-        $Q^{-1} = Q^t)$ si y solo si sus columnas forman una base ortonormal de $\mathbb{R}^n$.</p>
+      <p>Una matriz real $Q_{n\times n}$ es <strong>ortogonal</strong> si y solo si sus columnas forman una base
+        ortonormal de $\mathbb{R}^n$. En tal caso:</p>
+      \[
+        Q^{-1} = Q^t.
+      \]
     </div>
 
-    <p>Si $Q$ es ortogonal, sus columnas forman una base ortonormal, y se cumple $Q^tQ = QQ^t = I$. Las
-      matrices ortogonales preservan producto interno, norma y ángulo: $\|Q\vec{x}\| = \|\vec{x}\|$.</p>
+    <p>Si $Q$ es ortogonal, sus columnas forman una base ortonormal, y se cumple:</p>
+    \[
+      Q^tQ = QQ^t = I.
+    \]
+    <p>Las matrices ortogonales preservan producto interno, norma y ángulo:</p>
+    \[
+      \|Q\vec{x}\| = \|\vec{x}\|.
+    \]
 
     <h3 class="section-title" id="sec-2-5">2.5 Subespacios Ortogonales</h3>
 
     <div class="callout callout-def">
       <div class="callout-title">📌 Definiciones 6.10 y 6.11</div>
-      <ul style="margin:0;">
-        <li>$\vec{z}$ es ortogonal a un subespacio $W$ si $\vec{z}\cdot\vec{w} = 0$ para todo $\vec{w}\in W$.</li>
-        <li>Dos subespacios $V$ y $W$ son ortogonales si todo $\vec{z}\in V$ es ortogonal a $W$.</li>
-      </ul>
+
+      <p><strong>Vector ortogonal a un subespacio.</strong> $\vec{z}$ es ortogonal a $W$ si</p>
+      \[
+        \vec{z}\cdot\vec{w} = 0 \quad \forall\, \vec{w}\in W.
+      \]
+
+      <p><strong>Subespacios ortogonales.</strong> Dos subespacios $V$ y $W$ son ortogonales si todo
+        $\vec{z}\in V$ es ortogonal a $W$.</p>
     </div>
 
     <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
@@ -483,22 +557,32 @@
 
     <div class="callout callout-thm">
       <div class="callout-title">📐 Teorema 6.6</div>
-      <ol style="margin:0;">
-        <li>$\vec{x}\in H^\perp$ si y solo si $\vec{x}$ es ortogonal a todos los vectores de un sistema de
-          generadores de $H$.</li>
-        <li>$H^\perp$ es un subespacio de $\mathbb{R}^n$.</li>
-        <li>$H \oplus H^\perp = \mathbb{R}^n$ (suma directa).</li>
-      </ol>
+
+      <p><strong>Caracterización por generadores.</strong> $\vec{x}\in H^\perp$ si y solo si $\vec{x}$ es
+        ortogonal a todos los vectores de un sistema de generadores de $H$.</p>
+
+      <p><strong>Naturaleza.</strong> $H^\perp$ es un subespacio de $\mathbb{R}^n$.</p>
+
+      <p><strong>Suma directa.</strong></p>
+      \[
+        H \oplus H^\perp = \mathbb{R}^n.
+      \]
     </div>
 
-    <p>En particular, se cumplen:</p>
+    <p>En particular, se cumplen las siguientes relaciones de dimensión y unicidad:</p>
 
-    <ul>
-      <li>$\dim H + \dim H^\perp = n$.</li>
-      <li>$H \cap H^\perp = \{\vec{0}\}$.</li>
-      <li>Todo subespacio admite infinitos complementos (no necesariamente ortogonales), pero <strong>solo uno
-        es ortogonal</strong>.</li>
-    </ul>
+    <p><strong>Relación de dimensiones.</strong></p>
+    \[
+      \dim H + \dim H^\perp = n.
+    \]
+
+    <p><strong>Intersección trivial.</strong></p>
+    \[
+      H \cap H^\perp = \{\vec{0}\}.
+    \]
+
+    <p>Todo subespacio admite infinitos complementos (no necesariamente ortogonales), pero <strong>solo uno
+      es ortogonal</strong>.</p>
 
     <h3 class="section-title" id="sec-3-2">3.2 Descomposición Ortogonal</h3>
 
@@ -668,14 +752,18 @@
       \frac{\vec{y}\cdot\vec{u}}{\vec{u}\cdot\vec{u}}\,\vec{u}.
     \]
 
-    <p>Si $\vec{y}\in H$, entonces $\text{proy}_H\vec{y}=\vec{y}$ (corolario 6.2).</p>
+    <p>Si $\vec{y}\in H$, entonces (corolario 6.2):</p>
+
+    \[
+      \text{proy}_H\vec{y} = \vec{y}.
+    \]
 
     <h3 class="section-title" id="sec-3-4">3.4 Mejor Aproximación y Distancia</h3>
 
     <div class="callout callout-thm">
       <div class="callout-title">📐 Mejor aproximación</div>
       <p>La proyección ortogonal $\text{proy}_H\vec{y}$ es el <strong>vector de $H$ más cercano</strong> a
-        $\vec{y}$. Para cualquier $\vec{h}\in H$, $\vec{h}\ne\text{proy}_H\vec{y}$:</p>
+        $\vec{y}$. Para cualquier $\vec{h}\in H$ con $\vec{h}\ne\text{proy}_H\vec{y}$:</p>
 
       \[
         \|\vec{y} - \text{proy}_H\vec{y}\| < \|\vec{y} - \vec{h}\|.
@@ -692,8 +780,11 @@
       \end{aligned}
     \]
 
-    <p>Análogamente, la distancia de $\vec{y}$ a $H^\perp$ es
-      $d(\vec{y}, H^\perp) = \|\text{proy}_H\vec{y}\|$.</p>
+    <p>Análogamente, la distancia de $\vec{y}$ a $H^\perp$ es:</p>
+
+    \[
+      d(\vec{y}, H^\perp) = \|\text{proy}_H\vec{y}\|.
+    \]
 
     <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
   </section>
@@ -729,9 +820,19 @@
       \]
 
       <p>Entonces $\{\vec{v}_1,\dots,\vec{v}_p\}$ es una base <strong>ortogonal</strong> de $W$. Además,
-        $\langle\vec{v}_1,\dots,\vec{v}_k\rangle = \langle\vec{x}_1,\dots,\vec{x}_k\rangle$ para todo $k$.</p>
-      <p style="margin:0;">Finalmente, normalizando $\vec{u}_k = \vec{v}_k/\|\vec{v}_k\|$ se obtiene una base
-        <strong>ortonormal</strong>.</p>
+        se preservan los subespacios generados:</p>
+
+      \[
+        \langle\vec{v}_1,\dots,\vec{v}_k\rangle
+        = \langle\vec{x}_1,\dots,\vec{x}_k\rangle
+        \quad \forall k.
+      \]
+
+      <p style="margin:0;">Finalmente, normalizando</p>
+      \[
+        \vec{u}_k = \frac{\vec{v}_k}{\|\vec{v}_k\|}
+      \]
+      <p style="margin:0;">se obtiene una base <strong>ortonormal</strong>.</p>
     </div>
 
     <div class="diagram-container">
@@ -814,6 +915,8 @@
             \end{aligned}
           \]
 
+          <p>Entonces:</p>
+
           \[
             \begin{aligned}
               \mathbf{v}_2 &= \mathbf{w}_2 - \text{proy} \\[0.5em]
@@ -828,9 +931,13 @@
             \mathbf{v}_2 \to (-1,2,-1).
           \]
 
-          <p>Verificación: $\mathbf{v}_1\cdot\mathbf{v}_2 = -1 + 0 + 1 = 0$ ✓</p>
+          <p>Verificación:</p>
 
-          <p><strong>4) Normalizamos.</strong></p>
+          \[
+            \mathbf{v}_1\cdot\mathbf{v}_2 = -1 + 0 + 1 = 0.
+          \]
+
+          <p><strong>4) Normalizamos.</strong> Las normas son:</p>
 
           \[
             \begin{aligned}
@@ -839,6 +946,8 @@
             \end{aligned}
           \]
 
+          <p>Los vectores unitarios son:</p>
+
           \[
             \begin{aligned}
               \mathbf{u}_1 &= \left(\tfrac{1}{\sqrt{2}},0,-\tfrac{1}{\sqrt{2}}\right), \\[0.5em]
@@ -846,7 +955,7 @@
             \end{aligned}
           \]
 
-          <p><strong>5) Comprobación.</strong></p>
+          <p><strong>5) Comprobación.</strong> Se verifica:</p>
 
           \[
             \begin{aligned}
@@ -886,10 +995,13 @@
               \tfrac{1}{\sqrt{2}} & -\tfrac{1}{\sqrt{6}} & \tfrac{1}{\sqrt{3}} \\
               0 & \tfrac{2}{\sqrt{6}} & \tfrac{1}{\sqrt{3}} \\
               -\tfrac{1}{\sqrt{2}} & -\tfrac{1}{\sqrt{6}} & \tfrac{1}{\sqrt{3}}
-            \end{pmatrix}, \quad Q^{-1} = Q^t.
+            \end{pmatrix},
+          \]
+          \[
+            Q^{-1} = Q^t.
           \]
 
-          <p><strong>Proyección.</strong></p>
+          <p><strong>Proyección.</strong> Los productos punto son:</p>
 
           \[
             \begin{aligned}
@@ -905,6 +1017,8 @@
             \end{aligned}
           \]
 
+          <p>Por lo tanto:</p>
+
           \[
             \begin{aligned}
               \text{proy}_H\mathbf{v} &= -\tfrac{2}{\sqrt{2}}\left(\tfrac{1}{\sqrt{2}},0,-\tfrac{1}{\sqrt{2}}\right) \\[0.5em]
@@ -912,8 +1026,17 @@
             \end{aligned}
           \]
 
-          <p><strong>Comprobación.</strong> $(-1)+0+1=0$ ✓ (pertenece a $H$); además
-            $\mathbf{v}-\text{proy}_H\mathbf{v} = (2,2,2) \propto (1,1,1) \in H^\perp$ ✓.</p>
+          <p><strong>Comprobación.</strong> Se verifica la pertenencia a $H$:</p>
+
+          \[
+            (-1)+0+1 = 0.
+          \]
+
+          <p>Y la componente perpendicular:</p>
+
+          \[
+            \mathbf{v}-\text{proy}_H\mathbf{v} = (2,2,2) \propto (1,1,1) \in H^\perp.
+          \]
         </div>
       </details>
     </div>
@@ -972,8 +1095,13 @@
       </div>
     </div>
 
-    <p>El espacio de columnas coincide con la imagen $(C_A = \text{Im}(A))$. Además, se cumple la relación
-      fundamental entre ecuaciones implícitas y complemento ortogonal:</p>
+    <p>El espacio de columnas coincide con la imagen:</p>
+
+    \[
+      C_A = \text{Im}(A).
+    \]
+
+    <p>Además, se cumple la relación fundamental entre ecuaciones implícitas y complemento ortogonal:</p>
 
     \[
       \operatorname{Col}(A)^\perp = \operatorname{Nul}(A^t).
@@ -983,23 +1111,35 @@
 
     <div class="callout callout-thm">
       <div class="callout-title">📐 Propiedades estructurales</div>
-<div class="table-wrapper" style="margin-top:0.6rem;">
-  <table>
-    <thead><tr><th>Propiedad</th><th>Relación / condición</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Rango-Nulidad</strong></td>
-          <td>$ran(A) + nul(A) = n$</td></tr>
-      <tr><td><strong>Dimensiones</strong></td>
-          <td>$\dim R_A = \dim C_A$<br>$= \dim\text{Im}(A) = ran(A)$</td></tr>
-      <tr><td><strong>Invarianza</strong></td>
-          <td>Si $A\sim B$, comparten $R_A$, rango y nulidad.<br>$\operatorname{rg}(A)$ = número de pivotes.</td></tr>
-      <tr><td><strong>Invertibilidad</strong> $(n\times n)$</td>
-          <td>$A$ invertible<br>$\Leftrightarrow ran(A) = n$<br>$\Leftrightarrow nul(A) = 0$</td></tr>
-      <tr><td><strong>Consistencia</strong></td>
-          <td>$A\vec{x}=\vec{b}$ tiene solución<br>$\Leftrightarrow \vec{b}\in C_A$<br>$\Leftrightarrow ran(A) = ran(A\mid\vec{b})$</td></tr>
-    </tbody>
-  </table>
-</div>
+
+      <p><strong>Rango-Nulidad.</strong> Para toda matriz $A$ de $m\times n$:</p>
+      \[
+        ran(A) + nul(A) = n.
+      \]
+
+      <p><strong>Dimensiones.</strong></p>
+      \[
+        \dim R_A = \dim C_A = \dim\text{Im}(A) = ran(A).
+      \]
+
+      <p><strong>Invarianza.</strong> Si $A\sim B$ (equivalentes por filas), comparten $R_A$, rango y nulidad.
+        El rango $\operatorname{rg}(A)$ es el número de pivotes.</p>
+
+      <p><strong>Invertibilidad</strong> (para $A$ de $n\times n$):</p>
+      \[
+        A \text{ invertible}
+        \;\Leftrightarrow\;
+        ran(A) = n
+        \;\Leftrightarrow\;
+        nul(A) = 0.
+      \]
+
+      <p><strong>Consistencia.</strong> El sistema $A\vec{x}=\vec{b}$ tiene solución si y solo si:</p>
+      \[
+        \vec{b}\in C_A
+        \;\Leftrightarrow\;
+        ran(A) = ran(A\mid\vec{b}).
+      \]
     </div>
 
     <h3 class="section-title" id="sec-5-3">5.3 Ejemplo</h3>
@@ -1019,7 +1159,7 @@
       <details class="solution">
         <summary>🔍 Ver solución</summary>
         <div class="solution-content">
-          <p>Matriz aumentada y Gauss-Jordan:</p>
+          <p><strong>Gauss-Jordan.</strong> La matriz de coeficientes y su forma escalonada son:</p>
 
           \[
             \begin{aligned}
@@ -1031,7 +1171,10 @@
           <p><strong>Espacio fila.</strong> Filas no nulas de $R$:</p>
 
           \[
-            \operatorname{Base}(R_A) = \{(1,2,0,2),\, (0,0,1,1)\}, \quad \dim = 2.
+            \operatorname{Base}(R_A) = \{(1,2,0,2),\, (0,0,1,1)\},
+          \]
+          \[
+            \dim R_A = 2.
           \]
 
           <p>Interpretación: el sistema original tiene solo dos restricciones independientes.</p>
@@ -1041,7 +1184,10 @@
           \[
             \operatorname{Base}(C_A) =
             \left\{\begin{pmatrix}1\\2\\-1\end{pmatrix},
-            \begin{pmatrix}-1\\-1\\2\end{pmatrix}\right\}, \quad \dim = 2.
+            \begin{pmatrix}-1\\-1\\2\end{pmatrix}\right\},
+          \]
+          \[
+            \dim C_A = 2.
           \]
 
           <p><strong>Espacio nulo.</strong> Con $x_2=s$, $x_4=t$ libres:</p>
@@ -1049,17 +1195,25 @@
           \[
             \begin{aligned}
               x_1 &= -2s-2t, \\[0.5em]
-              x_3 &= -t,
+              x_3 &= -t.
             \end{aligned}
           \]
+
+          <p>Entonces:</p>
 
           \[
             \operatorname{Base}(N_A) =
             \left\{\begin{pmatrix}-2\\1\\0\\0\end{pmatrix},
-            \begin{pmatrix}-2\\0\\-1\\1\end{pmatrix}\right\}, \quad \dim = 2.
+            \begin{pmatrix}-2\\0\\-1\\1\end{pmatrix}\right\},
+          \]
+          \[
+            \dim N_A = 2.
           \]
 
-          <p><strong>Verificación rango-nulidad:</strong> $2 + 2 = 4 = n$ ✓</p>
+          <p><strong>Verificación rango-nulidad.</strong></p>
+          \[
+            2 + 2 = 4 = n.
+          \]
         </div>
       </details>
     </div>
