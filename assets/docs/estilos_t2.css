@@ -427,3 +427,7 @@ li,
      se deja scroll SOLO en ese caso. Las cortas no muestran barra. */
   .katex-display { font-size: 0.95em; padding: 0.35rem 0; }
 }
+
+#mapa-de-contenidos table td:last-child {
+  white-space: nowrap;
+}
