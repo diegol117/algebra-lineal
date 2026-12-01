@@ -44,7 +44,6 @@ body {
   padding: 2rem 1.5rem 5rem;
 }
 
-/* Header */
 header.doc-header {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
   color: white;
@@ -76,7 +75,6 @@ header.doc-header h1 {
   color: #ffffff;
 }
 
-/* Controls Bar */
 .controls-bar {
   display: flex;
   justify-content: flex-end;
@@ -104,7 +102,6 @@ header.doc-header h1 {
   color: var(--primary);
 }
 
-/* Cards & Sections */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -150,7 +147,6 @@ h4.sub-title {
   margin-bottom: 0.5rem;
 }
 
-/* Tables */
 .table-wrapper {
   overflow-x: auto;
   margin: 1.2rem 0;
@@ -195,7 +191,6 @@ table a:hover {
   text-decoration: underline;
 }
 
-/* Callout Boxes */
 .callout {
   border-left: 4px solid;
   border-radius: 0 10px 10px 0;
@@ -234,7 +229,6 @@ table a:hover {
   color: var(--accent);
 }
 
-/* Examples & Collapsible Details */
 .example-box {
   background: #fafafa;
   border: 1px solid #e2e8f0;
@@ -298,7 +292,6 @@ details.solution summary:hover {
   border-top: 1px solid #e2e8f0;
 }
 
-/* Diagram Containers */
 .diagram-container {
   display: flex;
   flex-wrap: wrap;
@@ -320,35 +313,30 @@ details.solution summary:hover {
   font-weight: 600;
 }
 
-/* ---- 1) SVG: ocupa el ancho disponible con un tope reducido ---- */
 svg.fig {
   display: block;
   margin: 0 auto;
   width: 100%;
-  max-width: min(100%, 432px); /* antes 720 px → −40 % */
+  max-width: min(100%, 432px);
   height: auto;
 }
 svg.fig.sm {
   max-width: min(100%, 240px);
-} /* antes 400 px */
+}
 svg.fig.wide {
   max-width: min(100%, 540px);
-} /* antes 900 px */
+}
 
-/* ---- 2) Wrappers: los <div> dentro de .diagram-container ---- */
-/* ---- 2) Wrappers: los <div> dentro de .diagram-container ---- */
 .diagram-container > div {
-  flex: 1 1 auto;      /* flex-basis: auto en lugar de 192px */
-  min-width: 192px;    /* El ancho mínimo que antes daba el flex-basis */
+  flex: 1 1 auto;
+  min-width: 192px;
   max-width: 100%;
 }
 
-/* ---- 3) Contenedor: alinea arriba para que las captions queden parejas ---- */
 .diagram-container {
   align-items: flex-start;
 }
 
-/* Back to top link */
 .back-top {
   text-align: right;
   margin-top: 1.5rem;
@@ -365,7 +353,6 @@ svg.fig.wide {
   color: var(--primary);
 }
 
-/* ===== AJUSTES RESPONSIVE ===== */
 @media (max-width: 640px) {
   body {
     font-size: 0.96rem;
@@ -448,28 +435,52 @@ svg.fig.wide {
   }
 }
 
-/* 1) Fórmulas inline en celdas: nunca se parten */
 .table-wrapper table td .katex,
 .table-wrapper table th .katex {
   white-space: nowrap;
 }
 
-/* 2) Celdas con matemática: no parten palabras/fórmulas */
 .table-wrapper table td,
 .table-wrapper table th {
   white-space: nowrap;
-  vertical-align: middle;      /* centrado vertical */
+  vertical-align: middle;
 }
 
-/* 3) Scroll horizontal si la fórmula es más ancha que la columna */
 .table-wrapper {
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;   /* iOS */
+  -webkit-overflow-scrolling: touch;
 }
 
-/* 4) Si alguna celda SÍ necesita texto largo con salto (p. ej. la columna "Subtemas"), */
-/*    márcala con class="wrap" para revertir el nowrap */
 .table-wrapper table td.wrap,
 .table-wrapper table th.wrap {
   white-space: normal;
+}
+
+.katex {
+  white-space: nowrap;
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+}
+
+p,
+li,
+td,
+th,
+.callout,
+.solution-content {
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+p,
+li,
+.callout p,
+.solution-content p {
+  text-wrap: pretty;
+  widows: 2;
+  orphans: 2;
 }

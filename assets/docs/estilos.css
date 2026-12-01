@@ -13,7 +13,8 @@
   --text: #1e293b;
   --text-muted: #64748b;
   --border: #e2e8f0;
-  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
 }
 
 * {
@@ -22,7 +23,14 @@
 }
 
 body {
-  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.65;
@@ -309,9 +317,6 @@ details.solution summary:hover {
   color: var(--primary);
 }
 
-/* ===== KaTeX: reglas seguras ===== */
-
-/* Ecuaciones en bloque: tamaño consistente (antes 0.82em) */
 .katex-display {
   font-size: 0.9em !important;
   overflow-x: auto;
@@ -320,14 +325,10 @@ details.solution summary:hover {
   max-width: 100%;
 }
 
-/* SVGs reales que KaTeX sí dibuja (√, \overline, \overrightarrow, etc.)
-   heredan el color del texto. No afecta a los corchetes de matrices. */
 .katex svg {
   fill: currentColor;
   stroke: currentColor;
 }
-
-/* ===== Responsive ===== */
 
 @media (max-width: 640px) {
   body {
@@ -400,7 +401,8 @@ details.solution summary:hover {
     margin: 1rem 0;
   }
 
-  th, td {
+  th,
+  td {
     padding: 0.55rem 0.65rem;
     font-size: 0.86rem;
   }
@@ -411,86 +413,99 @@ details.solution summary:hover {
   }
 }
 
-
-/* ===== KaTeX: Corrección definitiva para Modo Oscuro/Claro ===== */
-
-/* 1. Forzar que el contenedor de KaTeX herede el color del texto padre */
 .katex,
 .katex-display {
-    color: inherit !important;
+  color: inherit !important;
 }
 
-/* 2. Forzar a que TODOS los SVG (paréntesis, corchetes, raíces) usen el color actual */
 .katex svg,
 .katex svg path,
 .katex svg line,
 .katex svg rect,
 .katex svg polygon {
-    fill: currentColor !important;
-    stroke: currentColor !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
 }
 
-/* 3. Corregir elementos que KaTeX dibuja con bordes CSS (fracciones, flechas, líneas) */
 .katex .frac-line,
 .katex .overline .overline-line,
 .katex .underline .underline-line,
 .katex .hline,
 .katex .hdashline,
 .katex .rule {
-    border-color: currentColor !important;
-    background-color: currentColor !important;
+  border-color: currentColor !important;
+  background-color: currentColor !important;
 }
 
-/* 4. Evitar problemas de apilamiento de glifos */
 .katex .delimsizing,
 .katex .op-symbol {
-    color: inherit !important;
+  color: inherit !important;
 }
 
-/* ===== Corrección específica para el Modo Oscuro Forzado de Edge ===== */
-
-/* 1. Forzar que los SVG de KaTeX hereden siempre el color del texto y anulen el filtro de Edge */
 .katex svg {
-    fill: currentColor !important;
-    stroke: currentColor !important;
-    filter: none !important; /* Anula el filtro de inversión de Edge */
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  filter: none !important;
 }
 
 .katex svg path {
-    fill: currentColor !important;
-    stroke: none !important; /* Evita que los paréntesis se vean "hinchados" o borrosos */
+  fill: currentColor !important;
+  stroke: none !important;
 }
 
-/* 2. Asegurar que el contenedor de KaTeX mantenga su color base */
 .katex,
 .katex-display {
-    color: inherit !important;
-    -webkit-filter: none !important;
-    filter: none !important;
+  color: inherit !important;
+  -webkit-filter: none !important;
+  filter: none !important;
 }
 
-/* 1) Fórmulas inline en celdas: nunca se parten */
 .table-wrapper table td .katex,
 .table-wrapper table th .katex {
   white-space: nowrap;
 }
 
-/* 2) Celdas con matemática: no parten palabras/fórmulas */
 .table-wrapper table td,
 .table-wrapper table th {
   white-space: nowrap;
-  vertical-align: middle;      /* centrado vertical */
+  vertical-align: middle;
 }
 
-/* 3) Scroll horizontal si la fórmula es más ancha que la columna */
 .table-wrapper {
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;   /* iOS */
+  -webkit-overflow-scrolling: touch;
 }
 
-/* 4) Si alguna celda SÍ necesita texto largo con salto (p. ej. la columna "Subtemas"), */
-/*    márcala con class="wrap" para revertir el nowrap */
 .table-wrapper table td.wrap,
 .table-wrapper table th.wrap {
   white-space: normal;
+}
+
+.katex {
+  white-space: nowrap;
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+}
+
+p,
+li,
+td,
+th,
+.callout,
+.solution-content {
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+p,
+li,
+.callout p,
+.solution-content p {
+  text-wrap: pretty;
+  widows: 2;
+  orphans: 2;
 }
