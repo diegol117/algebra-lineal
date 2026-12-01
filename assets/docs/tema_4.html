@@ -106,93 +106,183 @@
 
       <!-- ===================== 1.1 ===================== -->
       <h3 class="section-title" id="sec-1-1">1.1 Motivación e introducción</h3>
+
       <p>Cuando el dominio y el codominio coinciden y se utiliza una única base $B_1$, la matriz asociada a un operador
         lineal se relaciona con la matriz canónica $M_{T(E)}$ mediante la <strong>fórmula de semejanza</strong>:</p>
+
       $$M(T)_{B_1B_1}=M_{B_1}^{-1}\,M_{T(E)}\,M_{B_1},$$
+
       <p>donde $M_{B_1}$ es la matriz de cambio de base cuyas columnas son los vectores de la base $B_1$.</p>
 
-      <p>La pregunta central es si existe una base $B_1$ ideal tal que $M(T)_{B_1B_1}$ adopte la forma más simple
-        posible, es decir, una matriz diagonal $D$.</p>
+      <p>La pregunta central es si existe una base $B_1$ ideal tal que la matriz asociada</p>
 
-      <p>Si construimos una base $B_1=\{v_1,v_2,\dots,v_n\}$ formada por vectores que, al aplicarles $M_{T(E)}$,
-        resultan múltiplos escalares de sí mismos:</p>
+      $$M(T)_{B_1B_1}$$
+
+      <p>adopte la forma más simple posible, es decir, una matriz diagonal $D$.</p>
+
+      <p>Si construimos una base</p>
+
+      $$B_1=\{v_1,v_2,\dots,v_n\}$$
+
+      <p>formada por vectores que, al aplicarles $M_{T(E)}$, resultan múltiplos escalares de sí mismos:</p>
+
       $$M_{T(E)}\,v_i=\lambda_i\,v_i,$$
+
       <p>entonces la matriz $M_{B_1}$, formada por dichos vectores, diagonaliza la matriz original:</p>
+
       $$D=M_{B_1}^{-1}\,M_{T(E)}\,M_{B_1},$$
-      <p>donde $D$ contiene en su diagonal principal los factores de escala $\lambda_i$. Esto motiva introducir los
-        <strong>autovalores</strong> ($\lambda_i$) y <strong>autovectores</strong> ($v_i$).</p>
+
+      <p>donde $D$ contiene en su diagonal principal los factores de escala</p>
+
+      $$\lambda_i.$$
+
+      <p>Esto motiva introducir los conceptos de</p>
+
+      <p><strong>autovalores</strong> ($\lambda_i$)</p>
+
+      <p>y de</p>
+
+      <p><strong>autovectores</strong> ($v_i$).</p>
 
       <!-- ===================== 1.2 ===================== -->
       <h3 class="section-title" id="sec-1-2">1.2 Definiciones</h3>
 
       <div class="callout callout-def">
         <div class="callout-title">📌 Definición: Autovalor, autovector y autoespacio</div>
+
         <p style="margin:0;">Si al multiplicar la matriz $A$ por un <strong>vector no nulo</strong> $v$ obtenemos un
           vector múltiplo de sí mismo, es decir:</p>
+
         $$Av=\lambda v,$$
-        <p style="margin:.5rem 0 0 0;">decimos que $\lambda\in\mathbb{R}$ es un <strong>autovalor</strong> (o valor
-          propio) y $v$ es su <strong>autovector</strong> (vector propio) asociado. Reescribiendo la ecuación se obtiene
-          el <strong>autoespacio</strong> $S_\lambda$:</p>
+
+        <p style="margin:.5rem 0 0 0;">decimos que</p>
+
+        $$\lambda\in\mathbb{R}$$
+
+        <p style="margin:.5rem 0 0 0;">es un <strong>autovalor</strong> (o valor propio) y que $v$ es su
+          <strong>autovector</strong> (vector propio) asociado. Reescribiendo la ecuación se obtiene el
+          <strong>autoespacio</strong> $S_\lambda$:</p>
+
         $$S_\lambda=\left\{v\in\mathbb{R}^{n\times 1}\mid (A-\lambda I)v=0\right\}.$$
       </div>
 
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 1: Verificación directa de autovalores y autovectores</div>
-        <p>Consideremos la matriz $A=\begin{pmatrix}3&2\\1&4\end{pmatrix}$ y los vectores
-          $v_1=\begin{pmatrix}1\\1\end{pmatrix}$, $v_2=\begin{pmatrix}-2\\1\end{pmatrix}$. Al multiplicar:</p>
+
+        <p>Consideremos la matriz</p>
+
+        $$A=\begin{pmatrix}3&2\\1&4\end{pmatrix}$$
+
+        <p>y los vectores</p>
+
+        $$v_1=\begin{pmatrix}1\\1\end{pmatrix},\qquad v_2=\begin{pmatrix}-2\\1\end{pmatrix}.$$
+
+        <p>Al multiplicar:</p>
+
         $$Av_1=\begin{pmatrix}3&2\\1&4\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}5\\5\end{pmatrix}=5\,v_1,$$
+
         $$Av_2=\begin{pmatrix}3&2\\1&4\end{pmatrix}\begin{pmatrix}-2\\1\end{pmatrix}=\begin{pmatrix}-4\\2\end{pmatrix}=2\,v_2.$$
-        <p>Así, $v_1$ y $v_2$ son autovectores de $A$ con autovalores $\lambda=5$ y $\lambda=2$, respectivamente. En la
-          sección siguiente aprenderemos a <em>descubrir</em> estos valores sin tener que adivinarlos.</p>
+
+        <p>Así, $v_1$ y $v_2$ son autovectores de $A$ con autovalores</p>
+
+        $$\lambda=5 \qquad\text{y}\qquad \lambda=2,$$
+
+        <p>respectivamente. En la sección siguiente aprenderemos a <em>descubrir</em> estos valores sin tener que
+          adivinarlos.</p>
       </div>
 
       <p>¿Cómo se descubren exactamente esos valores de $\lambda$? Por definición, un autovector $v$ jamás puede ser el
         vector nulo ($v\neq 0$). En álgebra lineal, un sistema homogéneo de este tipo solo posee soluciones no triviales
-        si la matriz de coeficientes $(A-\lambda I)$ carece de inversa, o equivalentemente, si sus columnas son
-        linealmente dependientes. La condición algebraica exacta es que su determinante se anule.</p>
+        si la matriz de coeficientes</p>
+
+      $$(A-\lambda I)$$
+
+      <p>carece de inversa, o equivalentemente, si sus columnas son linealmente dependientes. La condición algebraica
+        exacta es que su determinante se anule.</p>
 
       <!-- ===================== 1.3 ===================== -->
       <h3 class="section-title" id="sec-1-3">1.3 Polinomio característico</h3>
+
       <div class="callout callout-def">
         <div class="callout-title">📌 Polinomio característico</div>
-        <p style="margin:0;">El <strong>polinomio característico</strong> de $A$, denotado $p(\lambda)=\det(A-\lambda
-          I)$, es un polinomio de grado $n$ (con coeficiente principal $(-1)^n$). Al plantear la <strong>ecuación
-            característica</strong>:</p>
+
+        <p style="margin:0;">El <strong>polinomio característico</strong> de $A$, denotado</p>
+
+        $$p(\lambda)=\det(A-\lambda I),$$
+
+        <p style="margin:.5rem 0 0 0;">es un polinomio de grado $n$ (con coeficiente principal $(-1)^n$). Al plantear
+          la <strong>ecuación característica</strong>:</p>
+
         $$\det(A-\lambda I)=0,$$
+
         <p style="margin:.5rem 0 0 0;">obtenemos la relación directa para despejar y descubrir todos los autovalores
           posibles de la matriz.</p>
       </div>
 
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 2:</div>
-        <p>Retomemos la matriz del Ejemplo 1: $A=\begin{pmatrix}3&2\\1&4\end{pmatrix}$. Su polinomio característico es
-        </p>
-        $$p(\lambda)=(3-\lambda)(4-\lambda)-2=\lambda^2-7\lambda+10=(\lambda-5)(\lambda-2).$$
-        <p>Autovalores: $\lambda_1=5$ y $\lambda_2=2$, ambos con multiplicidad algebraica $m_\lambda=1$.</p>
 
-        <p><strong>Autoespacio $S_5$.</strong> La ecuación $(A-5I)v=0$ conduce a $x=y$, luego</p>
+        <p>Retomemos la matriz del Ejemplo 1:</p>
+
+        $$A=\begin{pmatrix}3&2\\1&4\end{pmatrix}.$$
+
+        <p>Su polinomio característico es</p>
+
+        $$p(\lambda)=(3-\lambda)(4-\lambda)-2=\lambda^2-7\lambda+10=(\lambda-5)(\lambda-2).$$
+
+        <p>Autovalores:</p>
+
+        $$\lambda_1=5 \qquad\text{y}\qquad \lambda_2=2,$$
+
+        <p>ambos con multiplicidad algebraica $m_\lambda=1$.</p>
+
+        <p><strong>Autoespacio $S_5$.</strong> La ecuación</p>
+
+        $$(A-5I)v=0$$
+
+        <p>conduce a $x=y$, luego</p>
+
         $$S_5=\operatorname{gen}\left\{\begin{pmatrix}1\\1\end{pmatrix}\right\}.$$
 
-        <p><strong>Autoespacio $S_2$.</strong> La ecuación $(A-2I)v=0$ conduce a $x=-2y$, luego</p>
+        <p><strong>Autoespacio $S_2$.</strong> La ecuación</p>
+
+        $$(A-2I)v=0$$
+
+        <p>conduce a $x=-2y$, luego</p>
+
         $$S_2=\operatorname{gen}\left\{\begin{pmatrix}-2\\1\end{pmatrix}\right\}.$$
 
-        <p>En ambos casos $\dim S_\lambda=1=m_\lambda$, por lo que $A$ <strong>es diagonalizable</strong>. Verificamos
-          además las propiedades de traza y determinante: $\operatorname{Traza}(A)=3+4=7=5+2$ y $\det(A)=3\cdot 4-2\cdot
-          1=10=5\cdot 2$.</p>
+        <p>En ambos casos</p>
+
+        $$\dim S_\lambda=1=m_\lambda,$$
+
+        <p>por lo que $A$ <strong>es diagonalizable</strong>.</p>
+
+        <p>Verificamos además las propiedades de traza y determinante:</p>
+
+        $$\operatorname{Traza}(A)=3+4=7=5+2,$$
+
+        $$\det(A)=3\cdot 4-2\cdot 1=10=5\cdot 2.$$
       </div>
 
       <!-- ===================== 1.4 ===================== -->
       <h3 class="section-title" id="sec-1-4">1.4 Multiplicidades</h3>
+
       <p>Una vez calculados los autovalores, es importante analizar con qué frecuencia se repiten y cuánto espacio
         (autovectores linealmente independientes) producen realmente. Estas características determinarán si la matriz
         puede diagonalizarse.</p>
-      <ul>
-        <li><strong>Algebraica ($m_\lambda$):</strong> orden o cantidad de veces que $\lambda$ se repite como raíz del
-          polinomio característico.</li>
-        <li><strong>Geométrica ($\dim S_\lambda$):</strong> dimensión del autoespacio, es decir, el número máximo de
-          autovectores linealmente independientes asociados a ese autovalor.</li>
-      </ul>
+
+      <p><strong>Multiplicidad algebraica</strong> ($m_\lambda$):</p>
+
+      <p>orden o cantidad de veces que $\lambda$ se repite como raíz del polinomio característico.</p>
+
+      <p><strong>Multiplicidad geométrica</strong> ($\dim S_\lambda$):</p>
+
+      <p>dimensión del autoespacio, es decir, el número máximo de autovectores linealmente independientes asociados a
+        ese autovalor.</p>
+
       <p>Ambos conceptos están ligados por la desigualdad:</p>
+
       $$\dim(S_\lambda)\le m_\lambda.$$
 
       <p>El siguiente ejemplo muestra dos matrices que, a pesar de compartir el mismo polinomio característico, se
@@ -201,108 +291,228 @@
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 3: Matrices con mismas raíces, distintas multiplicidades geométricas
         </div>
+
         <p>Sean</p>
-        $$B=\begin{pmatrix}3&2&-1\\2&3&1\\0&0&5\end{pmatrix},\qquad M=\begin{pmatrix}3&2&1\\2&3&1\\0&0&5\end{pmatrix}.$$
-        <p>Ambas matrices comparten el polinomio característico $p(\lambda)=-(\lambda-5)^2(\lambda-1)$. Se pide hallar
-          sus autovalores y autoespacios, y analizar las multiplicidades algebraicas y geométricas.</p>
+
+        $$B=\begin{pmatrix}3&2&-1\\2&3&1\\0&0&5\end{pmatrix},$$
+
+        $$M=\begin{pmatrix}3&2&1\\2&3&1\\0&0&5\end{pmatrix}.$$
+
+        <p>Ambas matrices comparten el polinomio característico</p>
+
+        $$p(\lambda)=-(\lambda-5)^2(\lambda-1).$$
+
+        <p>Se pide hallar sus autovalores y autoespacios, y analizar las multiplicidades algebraicas y geométricas.</p>
 
         <details class="solution">
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
-            <p><strong>Autovalores comunes.</strong> $\lambda_1=5$ con multiplicidad algebraica $m_{\lambda_1}=2$, y
-              $\lambda_2=1$ con $m_{\lambda_2}=1$.</p>
+            <p><strong>Autovalores comunes.</strong></p>
+
+            $$\lambda_1=5$$
+
+            <p>con multiplicidad algebraica $m_{\lambda_1}=2$, y</p>
+
+            $$\lambda_2=1$$
+
+            <p>con $m_{\lambda_2}=1$.</p>
 
             <p><strong>Autoespacios de $B$.</strong></p>
-            <ul>
-              <li>Para $\lambda=5$: $B-5I=\begin{pmatrix}-2&2&-1\\2&-2&1\\0&0&0\end{pmatrix}$, cuya ecuación asociada es
-                $x-y+\tfrac12 z=0$. Por tanto,
-                $$S_5^{(B)}=\operatorname{gen}\left\{\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}-1\\0\\2\end{pmatrix}\right\},\qquad
-                \dim S_5^{(B)}=2.$$
-              </li>
-              <li>Para $\lambda=1$: $B-I=\begin{pmatrix}2&2&-1\\2&2&1\\0&0&4\end{pmatrix}$, que conduce a $x+y=0$ y
-                $z=0$. Así,
-                $$S_1^{(B)}=\operatorname{gen}\left\{\begin{pmatrix}-1\\1\\0\end{pmatrix}\right\},\qquad \dim
-                S_1^{(B)}=1.$$
-              </li>
-            </ul>
+
+            <p>Para $\lambda=5$:</p>
+
+            $$B-5I=\begin{pmatrix}-2&2&-1\\2&-2&1\\0&0&0\end{pmatrix},$$
+
+            <p>cuya ecuación asociada es</p>
+
+            $$x-y+\tfrac12 z=0.$$
+
+            <p>Por tanto,</p>
+
+            $$S_5^{(B)}=\operatorname{gen}\left\{\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}-1\\0\\2\end{pmatrix}\right\},$$
+
+            $$\dim S_5^{(B)}=2.$$
+
+            <p>Para $\lambda=1$:</p>
+
+            $$B-I=\begin{pmatrix}2&2&-1\\2&2&1\\0&0&4\end{pmatrix},$$
+
+            <p>que conduce a</p>
+
+            $$x+y=0 \qquad\text{y}\qquad z=0.$$
+
+            <p>Así,</p>
+
+            $$S_1^{(B)}=\operatorname{gen}\left\{\begin{pmatrix}-1\\1\\0\end{pmatrix}\right\},$$
+
+            $$\dim S_1^{(B)}=1.$$
 
             <p><strong>Autoespacios de $M$.</strong></p>
-            <ul>
-              <li>Para $\lambda=5$: $M-5I=\begin{pmatrix}-2&2&1\\2&-2&1\\0&0&0\end{pmatrix}$, que conduce a $x=y$ y
-                $z=0$. Así,
-                $$S_5^{(M)}=\operatorname{gen}\left\{\begin{pmatrix}1\\1\\0\end{pmatrix}\right\},\qquad \dim
-                S_5^{(M)}=1.$$
-              </li>
-              <li>Para $\lambda=1$: $M-I$ conduce, análogamente al caso de $B$, a
-                $$S_1^{(M)}=\operatorname{gen}\left\{\begin{pmatrix}-1\\1\\0\end{pmatrix}\right\},\qquad \dim
-                S_1^{(M)}=1.$$
-              </li>
-            </ul>
+
+            <p>Para $\lambda=5$:</p>
+
+            $$M-5I=\begin{pmatrix}-2&2&1\\2&-2&1\\0&0&0\end{pmatrix},$$
+
+            <p>que conduce a</p>
+
+            $$x=y \qquad\text{y}\qquad z=0.$$
+
+            <p>Así,</p>
+
+            $$S_5^{(M)}=\operatorname{gen}\left\{\begin{pmatrix}1\\1\\0\end{pmatrix}\right\},$$
+
+            $$\dim S_5^{(M)}=1.$$
+
+            <p>Para $\lambda=1$, la matriz $M-I$ conduce, análogamente al caso de $B$, a</p>
+
+            $$S_1^{(M)}=\operatorname{gen}\left\{\begin{pmatrix}-1\\1\\0\end{pmatrix}\right\},$$
+
+            $$\dim S_1^{(M)}=1.$$
 
             <p><strong>Comparación.</strong> Aunque $B$ y $M$ comparten el mismo polinomio característico, su
-              comportamiento es distinto:</p>
-            <ul>
-              <li>$B$ <strong>es diagonalizable</strong>: para cada autovalor la multiplicidad geométrica coincide con
-                la algebraica ($\dim S_5^{(B)}=2=m_5$ y $\dim S_1^{(B)}=1=m_1$).</li>
-              <li>$M$ <strong>no es diagonalizable</strong>: para $\lambda=5$ se tiene $m_5=2$ pero $\dim S_5^{(M)}=1$,
-                es decir, la multiplicidad geométrica es estrictamente menor que la algebraica.</li>
-            </ul>
+              comportamiento es distinto.</p>
+
+            <p>$B$ <strong>es diagonalizable</strong>: para cada autovalor la multiplicidad geométrica coincide con la
+              algebraica,</p>
+
+            $$\dim S_5^{(B)}=2=m_5,$$
+
+            $$\dim S_1^{(B)}=1=m_1.$$
+
+            <p>$M$ <strong>no es diagonalizable</strong>: para $\lambda=5$ se tiene $m_5=2$ pero</p>
+
+            $$\dim S_5^{(M)}=1,$$
+
+            <p>es decir, la multiplicidad geométrica es estrictamente menor que la algebraica.</p>
           </div>
         </details>
       </div>
 
       <!-- ===================== 1.5 ===================== -->
       <h3 class="section-title" id="sec-1-5">1.5 Propiedades mediante autovalores</h3>
+
       <div class="callout callout-thm">
         <div class="callout-title">📐 Propiedades de los autovalores</div>
-        <p style="margin:0;">Sea $A\in\mathbb{R}^{n\times n}$ con autovalores $\lambda_1,\lambda_2,\dots,\lambda_n$:</p>
-        <ul>
-          <li><strong>Traza:</strong> $\lambda_1+\lambda_2+\dots+\lambda_n=\operatorname{Traza}(A)$.</li>
-          <li><strong>Determinante:</strong> $\lambda_1\cdot\lambda_2\cdots\lambda_n=\det(A)$.</li>
-          <li><strong>Triangular:</strong> si $A$ es triangular, sus autovalores son los elementos de su diagonal
-            principal.</li>
-          <li><strong>Independencia:</strong> autovectores asociados a autovalores distintos son linealmente
-            independientes.</li>
-          <li><strong>Autovalor nulo:</strong> $\lambda=0$ es autovalor de $A$ $\iff$ $A$ no es inversible.</li>
-        </ul>
+
+        <p style="margin:0;">Sea</p>
+
+        $$A\in\mathbb{R}^{n\times n}$$
+
+        <p style="margin:.4rem 0 .6rem 0;">con autovalores</p>
+
+        $$\lambda_1,\lambda_2,\dots,\lambda_n.$$
+
+        <p style="margin:.6rem 0 .3rem 0;"><strong>Traza.</strong></p>
+
+        $$\lambda_1+\lambda_2+\dots+\lambda_n=\operatorname{Traza}(A).$$
+
+        <p style="margin:.6rem 0 .3rem 0;"><strong>Determinante.</strong></p>
+
+        $$\lambda_1\cdot\lambda_2\cdots\lambda_n=\det(A).$$
+
+        <p style="margin:.6rem 0 .3rem 0;"><strong>Triangular.</strong></p>
+
+        <p style="margin:0;">Si $A$ es triangular, sus autovalores son los elementos de su diagonal principal.</p>
+
+        <p style="margin:.6rem 0 .3rem 0;"><strong>Independencia.</strong></p>
+
+        <p style="margin:0;">Autovectores asociados a autovalores distintos son linealmente independientes.</p>
+
+        <p style="margin:.6rem 0 .3rem 0;"><strong>Autovalor nulo.</strong></p>
+
+        <p style="margin:0;">$\lambda=0$ es autovalor de $A$ si y sólo si $A$ no es inversible.</p>
       </div>
 
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 4: Matriz singular — verificación del autovalor nulo</div>
-        <p>Sea $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$. Su polinomio característico es</p>
-        $$p(\lambda)=(1-\lambda)(4-\lambda)-4=\lambda^2-5\lambda=\lambda(\lambda-5).$$
-        <p>Autovalores: $\lambda_1=5$ y $\lambda_2=0$.</p>
 
-        <p><strong>Autoespacio $S_5$.</strong> La ecuación $(A-5I)v=0$ conduce a $x=\tfrac12 y$, luego</p>
+        <p>Sea</p>
+
+        $$A=\begin{pmatrix}1&2\\2&4\end{pmatrix}.$$
+
+        <p>Su polinomio característico es</p>
+
+        $$p(\lambda)=(1-\lambda)(4-\lambda)-4=\lambda^2-5\lambda=\lambda(\lambda-5).$$
+
+        <p>Autovalores:</p>
+
+        $$\lambda_1=5 \qquad\text{y}\qquad \lambda_2=0.$$
+
+        <p><strong>Autoespacio $S_5$.</strong> La ecuación</p>
+
+        $$(A-5I)v=0$$
+
+        <p>conduce a $x=\tfrac12 y$, luego</p>
+
         $$S_5=\operatorname{gen}\left\{\begin{pmatrix}1\\2\end{pmatrix}\right\}.$$
 
-        <p><strong>Autoespacio $S_0$.</strong> La ecuación $Av=0$ conduce a $x+2y=0$, luego</p>
+        <p><strong>Autoespacio $S_0$.</strong> La ecuación</p>
+
+        $$Av=0$$
+
+        <p>conduce a $x+2y=0$, luego</p>
+
         $$S_0=\operatorname{gen}\left\{\begin{pmatrix}-2\\1\end{pmatrix}\right\}.$$
 
-        <p><strong>Verificación.</strong> Como $\det(A)=1\cdot 4-2\cdot 2=0$, la matriz $A$ es singular (no inversible).
-          La segunda fila es el doble de la primera ($R_2=2R_1$), lo que genera dependencia lineal y un núcleo no
-          trivial $\mathcal{N}(A)$ de dimensión $1$, que coincide con el autoespacio $S_0$. Se confirma así la
-          propiedad: $\lambda=0$ es autovalor si y solo si $A$ no es inversible. Además,
-          $\operatorname{Traza}(A)=1+4=5=5+0$ y $\det(A)=0=5\cdot 0$, en concordancia con las propiedades de traza y
-          determinante.</p>
+        <p><strong>Verificación.</strong> Como</p>
+
+        $$\det(A)=1\cdot 4-2\cdot 2=0,$$
+
+        <p>la matriz $A$ es singular (no inversible). La segunda fila es el doble de la primera</p>
+
+        $$R_2=2R_1,$$
+
+        <p>lo que genera dependencia lineal y un núcleo no trivial</p>
+
+        $$\mathcal{N}(A)$$
+
+        <p>de dimensión $1$, que coincide con el autoespacio $S_0$.</p>
+
+        <p>Se confirma así la propiedad: $\lambda=0$ es autovalor si y solo si $A$ no es inversible. Además,</p>
+
+        $$\operatorname{Traza}(A)=1+4=5=5+0,$$
+
+        $$\det(A)=0=5\cdot 0,$$
+
+        <p>en concordancia con las propiedades de traza y determinante.</p>
       </div>
 
       <!-- ===================== 1.6 ===================== -->
       <h3 class="section-title" id="sec-1-6">1.6 Autovalores complejos</h3>
+
       <p>Hasta aquí todos los ejemplos han tenido autovalores reales. Sin embargo, el polinomio característico de una
         matriz real puede tener raíces complejas no reales; en tal caso, la matriz no es diagonalizable sobre
         $\mathbb{R}$ (aunque sí lo sea sobre $\mathbb{C}$).</p>
 
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 5:</div>
-        <p>Sea $C=\begin{pmatrix}0&-2\\2&0\end{pmatrix}$. Su polinomio característico es</p>
-        $$p(\lambda)=\begin{vmatrix}-\lambda&-2\\2&-\lambda\end{vmatrix}=\lambda^2+4=(\lambda-2i)(\lambda+2i).$$
-        <p>Autovalores complejos: $\lambda_{1,2}=\pm 2i$.</p>
 
-        <p><strong>Autoespacio $S_{2i}$.</strong> La ecuación $(C-2iI)v=0$ conduce a $x-iy=0$, luego</p>
+        <p>Sea</p>
+
+        $$C=\begin{pmatrix}0&-2\\2&0\end{pmatrix}.$$
+
+        <p>Su polinomio característico es</p>
+
+        $$p(\lambda)=\begin{vmatrix}-\lambda&-2\\2&-\lambda\end{vmatrix}=\lambda^2+4=(\lambda-2i)(\lambda+2i).$$
+
+        <p>Autovalores complejos:</p>
+
+        $$\lambda_{1,2}=\pm 2i.$$
+
+        <p><strong>Autoespacio $S_{2i}$.</strong> La ecuación</p>
+
+        $$(C-2iI)v=0$$
+
+        <p>conduce a $x-iy=0$, luego</p>
+
         $$S_{2i}=\operatorname{gen}\left\{\begin{pmatrix}i\\1\end{pmatrix}\right\}.$$
 
-        <p><strong>Autoespacio $S_{-2i}$.</strong> La ecuación $(C+2iI)v=0$ conduce a $x+iy=0$, luego</p>
+        <p><strong>Autoespacio $S_{-2i}$.</strong> La ecuación</p>
+
+        $$(C+2iI)v=0$$
+
+        <p>conduce a $x+iy=0$, luego</p>
+
         $$S_{-2i}=\operatorname{gen}\left\{\begin{pmatrix}-i\\1\end{pmatrix}\right\}.$$
 
         <p>Como los autovalores son complejos no reales, $C$ <strong>no es diagonalizable sobre $\mathbb{R}$</strong>
@@ -311,37 +521,73 @@
 
       <!-- ===================== 1.7 ===================== -->
       <h3 class="section-title" id="sec-1-7">1.7 Ejercicio integrador</h3>
+
       <p>Para cerrar el módulo, planteamos un problema inverso que combina las herramientas anteriores: a partir de un
         autovector conocido, se pide reconstruir la matriz y completar su análisis espectral.</p>
 
       <div class="example-box">
-        <div class="example-header">🧩 Ejemplo 6: </div>
-        <p>Sea $A=\begin{pmatrix}A_1&A_2&A_3\end{pmatrix}\in\mathbb{R}^{3\times 3}$ con
-          $A_1=\begin{pmatrix}1\\2\\3\end{pmatrix}$ y $A_2=\begin{pmatrix}1\\1\\0\end{pmatrix}$.</p>
+        <div class="example-header">🧩 Ejemplo 6:</div>
+
+        <p>Sea</p>
+
+        $$A=\begin{pmatrix}A_1&A_2&A_3\end{pmatrix}\in\mathbb{R}^{3\times 3}$$
+
+        <p>con</p>
+
+        $$A_1=\begin{pmatrix}1\\2\\3\end{pmatrix},\qquad A_2=\begin{pmatrix}1\\1\\0\end{pmatrix}.$$
+
         <ol type="i">
-          <li>Hallar $A_3$ para que $v=\begin{pmatrix}0\\1\\-1\end{pmatrix}$ sea autovector de $A$ asociado al autovalor
-            $\lambda=2$.</li>
-          <li>Hallar los autovalores restantes y los autoespacios correspondientes de $A$.</li>
+          <li>Hallar $A_3$ para que</li>
         </ol>
+
+        $$v=\begin{pmatrix}0\\1\\-1\end{pmatrix}$$
+
+        <p>sea autovector de $A$ asociado al autovalor $\lambda=2$.</p>
+
+        <p>ii. Hallar los autovalores restantes y los autoespacios correspondientes de $A$.</p>
 
         <details class="solution">
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
-            <p><strong>(i)</strong> Sea $A_3=\begin{pmatrix}x\\y\\z\end{pmatrix}$. La condición $Av=2v$ se escribe como
-            </p>
+            <p><strong>(i)</strong> Sea</p>
+
+            $$A_3=\begin{pmatrix}x\\y\\z\end{pmatrix}.$$
+
+            <p>La condición</p>
+
+            $$Av=2v$$
+
+            <p>se escribe como</p>
+
             $$\begin{pmatrix}1&1&x\\2&1&y\\3&0&z\end{pmatrix}\begin{pmatrix}0\\1\\-1\end{pmatrix}=\begin{pmatrix}0\\2\\-2\end{pmatrix}\;\Longrightarrow\;\begin{pmatrix}1-x\\1-y\\-z\end{pmatrix}=\begin{pmatrix}0\\2\\-2\end{pmatrix}.$$
-            <p>De aquí se obtiene $x=1$, $y=-1$ y $z=2$. Por tanto,</p>
-            $$A_3=\begin{pmatrix}1\\-1\\2\end{pmatrix},\qquad A=\begin{pmatrix}1&1&1\\2&1&-1\\3&0&2\end{pmatrix}.$$
+
+            <p>De aquí se obtiene</p>
+
+            $$x=1,\qquad y=-1,\qquad z=2.$$
+
+            <p>Por tanto,</p>
+
+            $$A_3=\begin{pmatrix}1\\-1\\2\end{pmatrix},$$
+
+            $$A=\begin{pmatrix}1&1&1\\2&1&-1\\3&0&2\end{pmatrix}.$$
 
             <p><strong>(ii)</strong> El polinomio característico es</p>
+
             $$p(\lambda)=-(\lambda-2)\bigl(\lambda-(1+\sqrt{5})\bigr)\bigl(\lambda-(1-\sqrt{5})\bigr).$$
-            <p>Autovalores: $\lambda_1=2$, $\lambda_2=1+\sqrt{5}$ y $\lambda_3=1-\sqrt{5}$, todos con multiplicidad
-              algebraica $m_\lambda=1$.</p>
+
+            <p>Autovalores:</p>
+
+            $$\lambda_1=2,\qquad \lambda_2=1+\sqrt{5},\qquad \lambda_3=1-\sqrt{5},$$
+
+            <p>todos con multiplicidad algebraica $m_\lambda=1$.</p>
 
             <p>Los autoespacios correspondientes son</p>
-            $$S_2=\operatorname{gen}\left\{\begin{pmatrix}0\\1\\-1\end{pmatrix}\right\},\quad
-            S_{1+\sqrt{5}}=\operatorname{gen}\left\{\begin{pmatrix}\sqrt{5}-1\\2-\sqrt{5}\\3\end{pmatrix}\right\},\quad
-            S_{1-\sqrt{5}}=\operatorname{gen}\left\{\begin{pmatrix}-1-\sqrt{5}\\2+\sqrt{5}\\3\end{pmatrix}\right\}.$$
+
+            $$S_2=\operatorname{gen}\left\{\begin{pmatrix}0\\1\\-1\end{pmatrix}\right\},$$
+
+            $$S_{1+\sqrt{5}}=\operatorname{gen}\left\{\begin{pmatrix}\sqrt{5}-1\\2-\sqrt{5}\\3\end{pmatrix}\right\},$$
+
+            $$S_{1-\sqrt{5}}=\operatorname{gen}\left\{\begin{pmatrix}-1-\sqrt{5}\\2+\sqrt{5}\\3\end{pmatrix}\right\}.$$
 
             <p>Como los tres autovalores son distintos, $A$ <strong>es diagonalizable</strong>.</p>
           </div>
@@ -351,25 +597,46 @@
       <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
     </section>
     <!-- ===================================================================== -->
-    <!-- MÓDULO 03: DIAGONALIZACIÓN                                           -->
+    <!-- MÓDULO 02: DIAGONALIZACIÓN                                           -->
     <!-- ===================================================================== -->
     <section class="card" id="mod-2">
       <h2 class="module-title"><span class="badge">MÓDULO 02</span> Diagonalización y Matrices Semejantes</h2>
 
       <h3 class="section-title" id="sec-2-1">2.1 Relación con transformaciones lineales</h3>
+
       <div class="callout callout-def">
         <div class="callout-title">📌 Autovalores de una TL</div>
-        <p style="margin:0;">Sea $T:V\to V$ una transformación lineal. Un escalar $\lambda\in\mathbb{R}$ es
-          <strong>autovalor</strong> de $T$ si y sólo si existe un vector $v\in V$ no nulo ($v\neq 0_V$) tal que:</p>
+
+        <p style="margin:0;">Sea</p>
+
+        $$T:V\to V$$
+
+        <p style="margin:.4rem 0 .4rem 0;">una transformación lineal. Un escalar</p>
+
+        $$\lambda\in\mathbb{R}$$
+
+        <p style="margin:.4rem 0 .4rem 0;">es <strong>autovalor</strong> de $T$ si y sólo si existe un vector $v\in V$
+          no nulo ($v\neq 0_V$) tal que:</p>
+
         $$T(v)=\lambda\cdot v.$$
+
         <p style="margin:.5rem 0 0 0;">Al vector $v$ se lo denomina <strong>autovector</strong> asociado al autovalor
           $\lambda$.</p>
       </div>
 
       <div class="callout callout-thm">
         <div class="callout-title">📐 Autovalores de $T$ y de su matriz asociada</div>
-        <p style="margin:0;">Sea $T:\mathbb{R}^n\to\mathbb{R}^n$ una TL y $A=M_{T(E_V)}$ su matriz canónica. Se cumple:
-        </p>
+
+        <p style="margin:0;">Sea</p>
+
+        $$T:\mathbb{R}^n\to\mathbb{R}^n$$
+
+        <p style="margin:.4rem 0 .4rem 0;">una TL y</p>
+
+        $$A=M_{T(E_V)}$$
+
+        <p style="margin:.4rem 0 .4rem 0;">su matriz canónica. Se cumple:</p>
+
         $$\lambda\text{ es autovalor de }T \;\Leftrightarrow\; \lambda\text{ es autovalor de la matriz }A.$$
       </div>
 
@@ -378,85 +645,161 @@
         de modo que la matriz sea cuadrada).</p>
 
       <h3 class="section-title" id="sec-2-2">2.2 Matrices semejantes</h3>
+
       <p>Si el dominio y codominio coinciden y usamos la misma base $B_1$, la matriz asociada se obtiene mediante la
         fórmula de semejanza:</p>
+
       $$M(T)_{B_1B_1}=M_{B_1}^{-1}\,M_{T(E)}\,M_{B_1}.$$
+
       <p>Esto muestra que la matriz en la base $B_1$ y la matriz canónica representan la misma TL desde perspectivas
         distintas. Da pie al concepto de matrices semejantes:</p>
 
       <div class="callout callout-def">
         <div class="callout-title">📌 Matrices semejantes y diagonalizables</div>
-        <p style="margin:0;">Dos matrices $A,B\in\mathbb{R}^{n\times n}$ son <strong>semejantes</strong> si existe una
-          matriz inversible $P\in\mathbb{R}^{n\times n}$ tal que:</p>
+
+        <p style="margin:0;">Dos matrices</p>
+
+        $$A,B\in\mathbb{R}^{n\times n}$$
+
+        <p style="margin:.4rem 0 .4rem 0;">son <strong>semejantes</strong> si existe una matriz inversible</p>
+
+        $$P\in\mathbb{R}^{n\times n}$$
+
+        <p style="margin:.4rem 0 .4rem 0;">tal que:</p>
+
         $$B=P^{-1}\,A\,P.$$
+
         <p style="margin:.5rem 0 0 0;">Una matriz $A$ se dice <strong>diagonalizable</strong> si es semejante a una
           matriz diagonal $D$.</p>
       </div>
 
       <h3 class="section-title" id="sec-2-3">2.3 Teorema de diagonalización</h3>
+
       <div class="callout callout-thm">
         <div class="callout-title">📐 Diagonalización y polinomio característico</div>
+
         <p style="margin:0;">$A$ es <strong>diagonalizable si y sólo si</strong> tiene $n$ autovectores linealmente
           independientes. Si esto se cumple:</p>
-        <ul>
-          <li>La matriz inversible $P$ se construye ubicando dichos autovectores como columnas:
-            $$P=\begin{pmatrix}v_1&v_2&\dots&v_n\end{pmatrix}.$$
-          </li>
-          <li>La matriz diagonal $D$ contiene los respectivos autovalores en su diagonal principal:
-            $$D=\operatorname{diag}(\lambda_1,\lambda_2,\dots,\lambda_n).$$
-          </li>
-        </ul>
+
+        <p style="margin:.6rem 0 .3rem 0;">La matriz inversible $P$ se construye ubicando dichos autovectores como
+          columnas:</p>
+
+        $$P=\begin{pmatrix}v_1&v_2&\dots&v_n\end{pmatrix}.$$
+
+        <p style="margin:.6rem 0 .3rem 0;">La matriz diagonal $D$ contiene los respectivos autovalores en su diagonal
+          principal:</p>
+
+        $$D=\operatorname{diag}(\lambda_1,\lambda_2,\dots,\lambda_n).$$
       </div>
 
       <h3 class="section-title" id="sec-2-4">2.4 Ejemplos</h3>
 
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 7</div>
-        <p>Hallar, si existe, la diagonalización de la matriz $A=\begin{pmatrix}3&1\\2&2\end{pmatrix}$; es decir,
-          determinar $P$ inversible y $D$ diagonal tales que $P^{-1}AP=D$.</p>
+
+        <p>Hallar, si existe, la diagonalización de la matriz</p>
+
+        $$A=\begin{pmatrix}3&1\\2&2\end{pmatrix};$$
+
+        <p>es decir, determinar $P$ inversible y $D$ diagonal tales que</p>
+
+        $$P^{-1}AP=D.$$
+
         <details class="solution">
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
             <p><strong>Autovalores.</strong></p>
-            $$\begin{vmatrix}3-\lambda&1\\2&2-\lambda\end{vmatrix}=\lambda^2-5\lambda+4=(\lambda-4)(\lambda-1).$$
-            <p>$\lambda_1=4$, $\lambda_2=1$. Como son distintos, la matriz es diagonalizable.</p>
 
-            <p><strong>Autoespacio $S_4$.</strong> $(A-4I)v=0\Rightarrow x=y$:</p>
+            $$\begin{vmatrix}3-\lambda&1\\2&2-\lambda\end{vmatrix}=\lambda^2-5\lambda+4=(\lambda-4)(\lambda-1).$$
+
+            <p>Es decir,</p>
+
+            $$\lambda_1=4,\qquad \lambda_2=1.$$
+
+            <p>Como son distintos, la matriz es diagonalizable.</p>
+
+            <p><strong>Autoespacio $S_4$.</strong> De</p>
+
+            $$(A-4I)v=0\;\Rightarrow\; x=y,$$
+
+            <p>se obtiene</p>
+
             $$v_1=\begin{pmatrix}1\\1\end{pmatrix}.$$
 
-            <p><strong>Autoespacio $S_1$.</strong> $(A-I)v=0\Rightarrow y=-2x$:</p>
+            <p><strong>Autoespacio $S_1$.</strong> De</p>
+
+            $$(A-I)v=0\;\Rightarrow\; y=-2x,$$
+
+            <p>se obtiene</p>
+
             $$v_2=\begin{pmatrix}1\\-2\end{pmatrix}.$$
 
             <p><strong>Matrices.</strong></p>
-            $$P=\begin{pmatrix}1&1\\1&-2\end{pmatrix},\qquad D=\begin{pmatrix}4&0\\0&1\end{pmatrix}.$$
-            <p>Verificación: $P^{-1}=\dfrac{1}{-3}\begin{pmatrix}-2&-1\\-1&1\end{pmatrix}$, y $P^{-1}AP=D$.</p>
+
+            $$P=\begin{pmatrix}1&1\\1&-2\end{pmatrix},$$
+
+            $$D=\begin{pmatrix}4&0\\0&1\end{pmatrix}.$$
+
+            <p>Verificación:</p>
+
+            $$P^{-1}=\dfrac{1}{-3}\begin{pmatrix}-2&-1\\-1&1\end{pmatrix},$$
+
+            <p>y</p>
+
+            $$P^{-1}AP=D.$$
           </div>
         </details>
       </div>
 
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 8</div>
-        <p>Diagonalizar, si es posible, la matriz $B=\begin{pmatrix}3&2&4\\2&3&-4\\0&0&5\end{pmatrix}$, identificando
-          $P$ inversible y $D$ diagonal con $P^{-1}BP=D$.</p>
+
+        <p>Diagonalizar, si es posible, la matriz</p>
+
+        $$B=\begin{pmatrix}3&2&4\\2&3&-4\\0&0&5\end{pmatrix},$$
+
+        <p>identificando $P$ inversible y $D$ diagonal con</p>
+
+        $$P^{-1}BP=D.$$
+
         <details class="solution">
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
             <p><strong>Autovalores.</strong> Desarrollando por la tercera fila:</p>
-            $$p(\lambda)=(5-\lambda)(\lambda^2-6\lambda+5)=(5-\lambda)(\lambda-5)(\lambda-1).$$
-            <p>$\lambda_1=5$ ($m_\lambda=2$), $\lambda_2=1$ ($m_\lambda=1$).</p>
 
-            <p><strong>Autoespacio $S_5$.</strong> $(B-5I)v=0\Rightarrow x-y-2z=0$ (dos variables libres):</p>
+            $$p(\lambda)=(5-\lambda)(\lambda^2-6\lambda+5)=(5-\lambda)(\lambda-5)(\lambda-1).$$
+
+            <p>Es decir,</p>
+
+            $$\lambda_1=5\;(m_\lambda=2),\qquad \lambda_2=1\;(m_\lambda=1).$$
+
+            <p><strong>Autoespacio $S_5$.</strong> De</p>
+
+            $$(B-5I)v=0\;\Rightarrow\; x-y-2z=0$$
+
+            <p>(dos variables libres), resulta</p>
+
             $$S_5=\operatorname{gen}\left\{\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}2\\0\\1\end{pmatrix}\right\}.$$
 
-            <p><strong>Autoespacio $S_1$.</strong> $(B-I)v=0\Rightarrow z=0,\;2x+2y=0$:</p>
+            <p><strong>Autoespacio $S_1$.</strong> De</p>
+
+            $$(B-I)v=0\;\Rightarrow\; z=0,\;2x+2y=0,$$
+
+            <p>resulta</p>
+
             $$S_1=\operatorname{gen}\left\{\begin{pmatrix}-1\\1\\0\end{pmatrix}\right\}.$$
 
-            <p>La suma de las dimensiones geométricas es $2+1=3$, que coincide con el orden de la matriz, por lo que $B$
-              es diagonalizable.</p>
+            <p>La suma de las dimensiones geométricas es</p>
+
+            $$2+1=3,$$
+
+            <p>que coincide con el orden de la matriz, por lo que $B$ es diagonalizable.</p>
 
             <p><strong>Matrices.</strong></p>
-            $$P=\begin{pmatrix}1&2&-1\\1&0&1\\0&1&0\end{pmatrix},\qquad
-            D=\begin{pmatrix}5&0&0\\0&5&0\\0&0&1\end{pmatrix}.$$
+
+            $$P=\begin{pmatrix}1&2&-1\\1&0&1\\0&1&0\end{pmatrix},$$
+
+            $$D=\begin{pmatrix}5&0&0\\0&5&0\\0&0&1\end{pmatrix}.$$
           </div>
         </details>
       </div>
@@ -471,62 +814,105 @@
       <h2 class="module-title"><span class="badge">MÓDULO 03</span> Diagonalización Ortogonal</h2>
 
       <h3 class="section-title" id="sec-3-1">3.1 Teorema espectral para matrices simétricas</h3>
+
       <div class="callout callout-thm">
         <div class="callout-title">📐 Teorema espectral</div>
-        <p style="margin:0;">Sea $A\in\mathbb{R}^{n\times n}$. La matriz $A$ es <strong>ortogonalmente
-            diagonalizable</strong> (es decir, existe una matriz ortogonal $P$ tal que $P^T A P=D$, con $D$ diagonal) si
-          y sólo si $A$ es <strong>simétrica</strong> ($A=A^T$).</p>
+
+        <p style="margin:0;">Sea</p>
+
+        $$A\in\mathbb{R}^{n\times n}.$$
+
+        <p style="margin:.4rem 0 .4rem 0;">La matriz $A$ es <strong>ortogonalmente diagonalizable</strong> (es decir,
+          existe una matriz ortogonal $P$ tal que</p>
+
+        $$P^T A P=D,$$
+
+        <p style="margin:.4rem 0 .4rem 0;">con $D$ diagonal) si y sólo si $A$ es <strong>simétrica</strong></p>
+
+        $$(A=A^T).$$
+
         <p style="margin:.6rem 0 .4rem 0;">Como consecuencia directa:</p>
-        <ul>
-          <li>Las columnas de $P$ forman una base ortonormal de $\mathbb{R}^n$ ($P^{-1}=P^T$).</li>
-          <li>Los autovectores de $A$ asociados a autovalores distintos son ortogonales entre sí.</li>
-          <li>Toda matriz simétrica se puede diagonalizar.</li>
-        </ul>
+
+        <p style="margin:.4rem 0 .3rem 0;">Las columnas de $P$ forman una base ortonormal de $\mathbb{R}^n$
+          ($P^{-1}=P^T$).</p>
+
+        <p style="margin:.4rem 0 .3rem 0;">Los autovectores de $A$ asociados a autovalores distintos son ortogonales
+          entre sí.</p>
+
+        <p style="margin:.4rem 0 .3rem 0;">Toda matriz simétrica se puede diagonalizar.</p>
       </div>
 
       <h3 class="section-title" id="sec-3-2">3.2 Casos prácticos: raíces simples vs. múltiples</h3>
+
       <p>El teorema garantiza la existencia de $P$ ortogonal, pero el procedimiento práctico varía según la naturaleza
-        de los autovalores:</p>
+        de los autovalores.</p>
 
       <div class="callout callout-note">
         <div class="callout-title">📝 Caso 1: Todos los autovalores son distintos</div>
+
         <p style="margin:0;">Los autovectores son automáticamente ortogonales. Basta con <strong>normalizar</strong>
           cada autovector:</p>
+
         $$u_i=\frac{v_i}{\|v_i\|}=\frac{v_i}{\sqrt{v_i\cdot v_i}}.$$
       </div>
 
       <div class="callout callout-note">
         <div class="callout-title">📝 Caso 2: Existen autovalores repetidos</div>
+
         <p style="margin:0;">El autoespacio del autovalor múltiple tiene dimensión $>1$, y sus vectores no garantizan
           ser ortogonales. Se aplica <strong>Gram-Schmidt</strong> dentro del autoespacio:</p>
+
         $$u_2=v_2-\frac{v_2\cdot u_1}{\|u_1\|^2}\,u_1.$$
+
         <p style="margin:.5rem 0 0 0;">Luego se normalizan individualmente.</p>
       </div>
 
       <p>Con esto, $P$ ortogonal cumple $P^{-1}=P^T$, y podemos escribir:</p>
-      $$P^T A P = D\quad\text{o bien}\quad A=P D P^T.$$
-      <p>Si $P$ no es ortogonal, la diagonalización sigue siendo válida con la fórmula general $P^{-1}AP=D$.</p>
+
+      $$P^T A P = D,$$
+
+      <p>o bien</p>
+
+      $$A=P D P^T.$$
+
+      <p>Si $P$ no es ortogonal, la diagonalización sigue siendo válida con la fórmula general</p>
+
+      $$P^{-1}AP=D.$$
 
       <h3 class="section-title" id="sec-3-3">3.3 Ejemplos</h3>
+
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 9</div>
-        <p>Diagonalizar ortogonalmente la matriz simétrica $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$, cuyos autovalores
-          son distintos.</p>
+
+        <p>Diagonalizar ortogonalmente la matriz simétrica</p>
+
+        $$A=\begin{pmatrix}1&2\\2&4\end{pmatrix},$$
+
+        <p>cuyos autovalores son distintos.</p>
+
         <details class="solution">
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
-            <p><strong>Autovalores.</strong> $\lambda_1=0$, $\lambda_2=5$.</p>
+            <p><strong>Autovalores.</strong></p>
+
+            $$\lambda_1=0,\qquad \lambda_2=5.$$
 
             <p><strong>Autoespacios.</strong></p>
-            $$S_5=\operatorname{gen}\left\{\begin{pmatrix}1\\2\end{pmatrix}\right\},\qquad
-            S_0=\operatorname{gen}\left\{\begin{pmatrix}-2\\1\end{pmatrix}\right\}.$$
 
-            <p><strong>Ortogonalidad.</strong> $(1,2)\cdot(-2,1)=-2+2=0$. ✔</p>
+            $$S_5=\operatorname{gen}\left\{\begin{pmatrix}1\\2\end{pmatrix}\right\},$$
+
+            $$S_0=\operatorname{gen}\left\{\begin{pmatrix}-2\\1\end{pmatrix}\right\}.$$
+
+            <p><strong>Ortogonalidad.</strong></p>
+
+            $$(1,2)\cdot(-2,1)=-2+2=0.\;✔$$
 
             <p>Como los autovalores son distintos y $A$ es simétrica, basta con normalizar:</p>
+
             $$Q=\begin{pmatrix}\frac{1}{\sqrt5}&-\frac{2}{\sqrt5}\\[2pt]\frac{2}{\sqrt5}&\frac{1}{\sqrt5}\end{pmatrix}.$$
 
             <p>Diagonalización ortogonal:</p>
+
             $$Q^T A Q=D=\begin{pmatrix}5&0\\0&0\end{pmatrix}.$$
           </div>
         </details>
@@ -534,38 +920,63 @@
 
       <div class="example-box">
         <div class="example-header">🧩 Ejemplo 10</div>
-        <p>Diagonalizar ortogonalmente la matriz simétrica $A=\begin{pmatrix}3&1&1\\1&3&1\\1&1&3\end{pmatrix}$, que
-          presenta un autovalor doble.</p>
+
+        <p>Diagonalizar ortogonalmente la matriz simétrica</p>
+
+        $$A=\begin{pmatrix}3&1&1\\1&3&1\\1&1&3\end{pmatrix},$$
+
+        <p>que presenta un autovalor doble.</p>
+
         <details class="solution">
           <summary>🔍 Ver solución</summary>
           <div class="solution-content">
             <p><strong>Autovalores.</strong> Sumando las filas 2 y 3 a la fila 1 y factorizando:</p>
+
             $$p(\lambda)=(5-\lambda)(2-\lambda)^2.$$
-            <p>$\lambda_1=5$ ($m_\lambda=1$), $\lambda_2=2$ ($m_\lambda=2$).</p>
+
+            <p>Es decir,</p>
+
+            $$\lambda_1=5\;(m_\lambda=1),\qquad \lambda_2=2\;(m_\lambda=2).$$
 
             <p><strong>Autoespacio $S_5$.</strong></p>
+
             $$S_5=\operatorname{gen}\left\{\begin{pmatrix}1\\1\\1\end{pmatrix}\right\}.$$
 
-            <p><strong>Autoespacio $S_2$.</strong> $x+y+z=0$:</p>
+            <p><strong>Autoespacio $S_2$.</strong> De</p>
+
+            $$x+y+z=0,$$
+
+            <p>se obtiene</p>
+
             $$S_2=\operatorname{gen}\left\{v_1=\begin{pmatrix}1\\0\\-1\end{pmatrix},\;v_2=\begin{pmatrix}0\\1\\-1\end{pmatrix}\right\}.$$
 
-            <p>Los vectores $v_1$ y $v_2$ <strong>no son ortogonales</strong> ($v_1\cdot v_2=1$). Aplicamos
-              Gram-Schmidt:</p>
+            <p>Los vectores $v_1$ y $v_2$ <strong>no son ortogonales</strong>:</p>
+
+            $$v_1\cdot v_2=1.$$
+
+            <p>Aplicamos Gram-Schmidt:</p>
+
             $$u_1=v_1=\begin{pmatrix}1\\0\\-1\end{pmatrix},$$
-            $$u_2=v_2-\frac{v_2\cdot
-            u_1}{\|u_1\|^2}u_1=\begin{pmatrix}0\\1\\-1\end{pmatrix}-\frac{1}{2}\begin{pmatrix}1\\0\\-1\end{pmatrix}=\begin{pmatrix}-1/2\\1\\-1/2\end{pmatrix}\sim\begin{pmatrix}-1\\2\\-1\end{pmatrix}.$$
+
+            $$u_2=v_2-\frac{v_2\cdot u_1}{\|u_1\|^2}u_1=\begin{pmatrix}0\\1\\-1\end{pmatrix}-\frac{1}{2}\begin{pmatrix}1\\0\\-1\end{pmatrix}=\begin{pmatrix}-1/2\\1\\-1/2\end{pmatrix}\sim\begin{pmatrix}-1\\2\\-1\end{pmatrix}.$$
 
             <p><strong>Normalizamos.</strong></p>
-            $$w_1=\frac{1}{\sqrt3}\begin{pmatrix}1\\1\\1\end{pmatrix},\quad
-            w_2=\frac{1}{\sqrt2}\begin{pmatrix}1\\0\\-1\end{pmatrix},\quad
-            w_3=\frac{1}{\sqrt6}\begin{pmatrix}-1\\2\\-1\end{pmatrix}.$$
+
+            $$w_1=\frac{1}{\sqrt3}\begin{pmatrix}1\\1\\1\end{pmatrix},$$
+
+            $$w_2=\frac{1}{\sqrt2}\begin{pmatrix}1\\0\\-1\end{pmatrix},$$
+
+            $$w_3=\frac{1}{\sqrt6}\begin{pmatrix}-1\\2\\-1\end{pmatrix}.$$
 
             <p><strong>Matriz ortogonal.</strong></p>
-            $$Q=\begin{pmatrix}\frac{1}{\sqrt3}&\frac{1}{\sqrt2}&-\frac{1}{\sqrt6}\\[2pt]\frac{1}{\sqrt3}&0&\frac{2}{\sqrt6}\\[2pt]\frac{1}{\sqrt3}&-\frac{1}{\sqrt2}&-\frac{1}{\sqrt6}\end{pmatrix},\qquad
-            D=Q^T A Q=\begin{pmatrix}5&0&0\\0&2&0\\0&0&2\end{pmatrix}.$$
+
+            $$Q=\begin{pmatrix}\frac{1}{\sqrt3}&\frac{1}{\sqrt2}&-\frac{1}{\sqrt6}\\[2pt]\frac{1}{\sqrt3}&0&\frac{2}{\sqrt6}\\[2pt]\frac{1}{\sqrt3}&-\frac{1}{\sqrt2}&-\frac{1}{\sqrt6}\end{pmatrix},$$
+
+            $$D=Q^T A Q=\begin{pmatrix}5&0&0\\0&2&0\\0&0&2\end{pmatrix}.$$
           </div>
         </details>
       </div>
+
       <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
     </section>
   </div>
