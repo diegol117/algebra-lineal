@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Álgebra de Matrices</title>
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+
+  <!-- Estilos externos -->
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="doc-header" id="inicio">
+      <h1>🧮 Álgebra de Matrices</h1>
+      <p style="margin: 0; color: #e2e8f0; font-size: 1.05rem;">
+        Apuntes completos sobre operaciones matriciales, propiedades algebraicas, determinantes, operaciones
+        elementales, eliminación gaussiana y resolución de sistemas de ecuaciones lineales.
+      </p>
+      <!-- Se eliminaron las viñetas bullet de la cabecera y se añadió margen para separación -->
+      <div class="meta-bar">
+        <span><strong>Autor:</strong> Diego Linares</span>
+        <span style="margin-left: 20px;"><strong>Área:</strong> Álgebra Lineal y Cálculo III</span>
+        <span style="margin-left: 20px;"><strong>Nivel:</strong> Universitario</span>
+      </div>
+    </header>
+
+    <!-- CONTROLES -->
+    <div class="controls-bar">
+      <button class="btn" onclick="toggleAllDetails(true)">📂 Expandir todas las soluciones</button>
+      <button class="btn" onclick="toggleAllDetails(false)">📁 Contraer todas las soluciones</button>
+    </div>
+
+    <!-- MAPA DE CONTENIDOS -->
+    <section class="card" id="mapa-de-contenidos">
+      <h2 class="module-title">📑 Mapa de Contenidos</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 80px;">Módulo</th>
+              <th style="width: 280px;">Tema Principal</th>
+              <th>Subtemas Clave</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge">01</span></td>
+              <td><a href="#mod-1">Álgebra de Matrices: Operaciones Básicas</a></td>
+              <td>
+                <div style="margin-bottom: 4px;"><a href="#sec-1-1">1.1 Igualdad de matrices</a></div>
+                <div style="margin-bottom: 4px;"><a href="#sec-1-2">1.2 Suma y resta</a></div>
+                <div><a href="#sec-1-3">1.3 Producto por escalar</a></div>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="badge">02</span></td>
+              <td><a href="#mod-2">Producto, Potencias y Traspuesta</a></td>
+              <td>
+                <div style="margin-bottom: 4px;"><a href="#sec-2-1">2.1 Producto de matrices</a></div>
+                <div style="margin-bottom: 4px;"><a href="#sec-2-2">2.2 Potencias de matrices</a></div>
+                <div><a href="#sec-2-3">2.3 Trasposición</a></div>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="badge">04</span></td>
+              <td><a href="#mod-4">Determinantes</a></td>
+              <td>
+                <div style="margin-bottom: 4px;"><a href="#sec-4-1">4.1 Definición e invertibilidad</a></div>
+                <div style="margin-bottom: 4px;"><a href="#sec-4-2">4.2 Expansión de Laplace</a></div>
+                <div style="margin-bottom: 4px;"><a href="#sec-4-3">4.3 Casos 2×2, 3×3 y 4×4</a></div>
+                <div><a href="#sec-4-4">4.4 Propiedades de los determinantes</a></div>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="badge">05</span></td>
+              <td><a href="#mod-5">Operaciones Elementales y Eliminación</a></td>
+              <td>
+                <div style="margin-bottom: 4px;"><a href="#sec-5-1">5.1 Operaciones elementales</a></div>
+                <div style="margin-bottom: 4px;"><a href="#sec-5-2">5.2 Eliminación Gaussiana</a></div>
+                <div><a href="#sec-5-3">5.3 Eliminación Gauss-Jordan</a></div>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="badge">06</span></td>
+              <td><a href="#mod-6">Sistemas de Ecuaciones Lineales</a></td>
+              <td>
+                <div style="margin-bottom: 4px;"><a href="#sec-6-1">6.1 Representación matricial</a></div>
+                <div style="margin-bottom: 4px;"><a href="#sec-6-2">6.2 Criterios de consistencia</a></div>
+                <div><a href="#sec-6-3">6.3 Métodos de resolución</a></div>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="badge">REF</span></td>
+              <td><a href="#bibliografia">Bibliografía</a></td>
+              <td>Referencias sobre Álgebra Lineal y Teoría de Matrices</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 1 -->
+    <!-- ===================================================================== -->
+    <section class="card" id="mod-1">
+      <h2 class="module-title"><span class="badge">MÓDULO 01</span> Álgebra de Matrices: Operaciones Básicas</h2>
+
+      <p>Para operar con matrices y establecer comparaciones, es fundamental conocer las condiciones estructurales y las
+        reglas que rigen cada operación. A continuación se describen los conceptos fundamentales para matrices de mismas
+        dimensiones: la <strong>igualdad</strong> requiere que los elementos coincidan posición a posición; la
+        <strong>suma y resta</strong> se realizan entrada por entrada; y el <strong>producto por escalar</strong>
+        multiplica cada elemento por un número real \(k\).
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Expresión</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Igualdad</strong></td>
+              <td>$A = B \Leftrightarrow a_{ij} = b_{ij}$</td>
+            </tr>
+            <tr>
+              <td><strong>Suma y Resta</strong></td>
+              <td>$C = A \pm B \Rightarrow c_{ij} = a_{ij} \pm b_{ij}$</td>
+            </tr>
+            <tr>
+              <td><strong>Producto por Escalar</strong></td>
+              <td>$k \cdot A = (k \cdot a_{ij})$</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="section-title" id="sec-1-1">1.1 Igualdad de Matrices</h3>
+      <div class="callout callout-def">
+        <p style="margin:0;"><strong>📌 Definición 1.1.1.</strong> Dos matrices $A$ y $B$ del mismo orden $m \times n$
+          son iguales si y solo si todos sus elementos correspondientes coinciden:</p>
+        $$A = B \Leftrightarrow a_{ij} = b_{ij}  \forall i, j$$
+      </div>
+
+      <div class="example-box">
+        <p><strong>🧩 Ejemplo 1.1.1.</strong> Dadas las matrices $M$ y $N$ de orden $2 \times 2$, determine las
+          condiciones para que se cumpla la igualdad $M = N$.</p>
+        $$\begin{aligned}
+        M &= \begin{pmatrix} x + 1 & 2y \\ z - 3 & w \end{pmatrix} \\[4pt]
+        N &= \begin{pmatrix} 5 & -4 \\ 0 & 7 \end{pmatrix}
+        \end{aligned}$$
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            <p>Como ambas matrices comparten el mismo orden $(2 \times 2)$, igualamos algebraicamente cada elemento de
+              $M$ con su homólogo exacto en $N$:</p>
+
+            <p><strong>Posición (1,1).</strong></p>
+            $$x + 1 = 5 \Rightarrow x = 4$$
+
+            <p><strong>Posición (1,2).</strong></p>
+            $$2y = -4 \Rightarrow y = -2$$
+
+            <p><strong>Posición (2,1).</strong></p>
+            $$z - 3 = 0 \Rightarrow z = 3$$
+
+            <p><strong>Posición (2,2).</strong></p>
+            $$w = 7$$
+
+            <p>Las condiciones necesarias y suficientes para que se cumpla $M = N$ son:</p>
+            $$x = 4, y = -2, z = 3, w = 7$$
+          </div>
+        </details>
+      </div>
+
+      <h3 class="section-title" id="sec-1-2">1.2 Suma y Resta de Matrices</h3>
+      <p>La suma (o resta) de matrices está definida únicamente cuando ambas tienen el mismo orden. La operación se
+        realiza entrada por entrada.</p>
+
+      <div class="example-box">
+        <p><strong>🧩 Ejemplo 1.2.1.</strong> Dadas las matrices $A$ y $B$ de orden $2 \times 2$, calcule $A + B$:</p>
+        $$\begin{aligned}
+        A &= \begin{pmatrix} 2 & -1 \\ 4 & 0 \end{pmatrix} \\[4pt]
+        B &= \begin{pmatrix} 3 & 5 \\ -2 & 1 \end{pmatrix}
+        \end{aligned}$$
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            $$\begin{aligned}
+            A + B &= \begin{pmatrix} 2+3 & -1+5 \\ 4+(-2) & 0+1 \end{pmatrix} \\[4pt]
+            &= \begin{pmatrix} 5 & 4 \\ 2 & 1 \end{pmatrix}
+            \end{aligned}$$
+          </div>
+        </details>
+      </div>
+
+      <div class="example-box">
+        <p><strong>🧩 Ejemplo 1.2.2.</strong> Dadas $A$ y $B$ de orden $2 \times 2$, determine $A - B$:</p>
+        $$\begin{aligned}
+        A &= \begin{pmatrix} 2 & -1 \\ 4 & 0 \end{pmatrix} \\[4pt]
+        B &= \begin{pmatrix} 3 & 5 \\ -2 & 1 \end{pmatrix}
+        \end{aligned}$$
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            <p>La resta se define como:</p>
+            $$A - B = A + (-1)\cdot B$$
+
+            <p>Primero calculamos el opuesto de $B$:</p>
+            $$-B = \begin{pmatrix} -3 & -5 \\ 2 & -1 \end{pmatrix}$$
+
+            <p>Luego sumamos:</p>
+            $$\begin{aligned}
+            A - B &= \begin{pmatrix} 2 + (-3) & -1 + (-5) \\ 4 + 2 & 0 + (-1) \end{pmatrix} \\[4pt]
+            &= \begin{pmatrix} -1 & -6 \\ 6 & -1 \end{pmatrix}
+            \end{aligned}$$
+          </div>
+        </details>
+      </div>
+
+      <div class="example-box">
+        <p><strong>🧩 Ejemplo 1.2.3.</strong> Consideremos las matrices:</p>
+        $$\begin{aligned}
+        C &= \begin{pmatrix} 1 & 2 \end{pmatrix} \\[4pt]
+        D &= \begin{pmatrix} 3 \\ 4 \end{pmatrix}
+        \end{aligned}$$
+        <p>Determine si es posible realizar $C + D$.</p>
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            <p>La matriz $C$ tiene orden $1 \times 2$ y $D$ tiene orden $2 \times 1$. La suma $C + D$ <strong>no está
+                definida</strong>: la suma matricial requiere que las matrices tengan la misma dimensión.</p>
+
+            <p>El elemento</p>
+            $$c_{1,2} = 2$$
+            <p>no tiene pareja en $D$. Por lo tanto, $C$ y $D$ no son conformables para la suma.</p>
+          </div>
+        </details>
+      </div>
+
+      <h3 class="section-title" id="sec-1-3">1.3 Producto por Escalar</h3>
+      <div class="callout callout-def">
+        <p style="margin:0;"><strong>📌 Definición 1.3.1.</strong> Al multiplicar una matriz $A$ por un escalar $k \in
+          \mathbb{R}$, cada elemento de $A$ se multiplica por $k$:</p>
+        $$k \cdot A = (k \cdot a_{ij})$$
+      </div>
+
+      <div class="example-box">
+        <p><strong>🧩 Ejemplo 1.3.1.</strong> Calcule el resultado de multiplicar la siguiente matriz por el escalar
+          $3$:</p>
+        $$3 \cdot \begin{pmatrix} 1 & -2 \\ 4 & 5 \end{pmatrix}$$
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            $$\begin{aligned}
+            3 \cdot \begin{pmatrix} 1 & -2 \\ 4 & 5 \end{pmatrix}
+            &= \begin{pmatrix} 3 \cdot (1) & 3 \cdot (-2) \\ 3 \cdot (4) & 3 \cdot (5) \end{pmatrix} \\[4pt]
+            &= \begin{pmatrix} 3 & -6 \\ 12 & 15 \end{pmatrix}
+            \end{aligned}$$
+          </div>
+        </details>
+      </div>
+
+      <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 2 -->
+    <!-- ===================================================================== -->
+    <section class="card" id="mod-2">
+      <h2 class="module-title"><span class="badge">MÓDULO 02</span> Producto, Potencias y Traspuesta</h2>
+
+      <h3 class="section-title" id="sec-2-1">2.1 Producto de Matrices</h3>
+      <p>A diferencia de la suma o el escalamiento, el producto de matrices representa una transformación más compleja:
+        permite componer linealmente los datos contenidos en dos matrices.</p>
+
+      <div class="callout callout-def">
+        <p style="margin:0;"><strong>📌 Definición 2.1.1.</strong> Dadas $A_{m \times n}$ y $B_{n \times p}$, su
+          producto $C = AB$ es una matriz $C_{m \times p}$ donde cada elemento se calcula como el producto escalar entre
+          la fila $i$ de $A$ y la columna $j$ de $B$:</p>
+        $$\begin{aligned}
+        c_{ij} &= \sum_{k=1}^{n} a_{ik}b_{kj} \\[4pt]
+        &= a_{i1}b_{1j} + a_{i2}b_{2j} + \dots + a_{in}b_{nj}
+        \end{aligned}$$
+      </div>
+
+      <p><strong>Compatibilidad multiplicativa:</strong> la operación solo es posible si el número de columnas de $A$
+        coincide con el número de filas de $B$.</p>
+
+      <div class="example-box">
+        <p><strong>🧩 Ejemplo 2.1.1.</strong> Dadas la matriz fila $A$ de orden $1 \times 3$ y la matriz columna $B$ de
+          orden $3 \times 1$:</p>
+        $$\begin{aligned}
+        A &= \begin{pmatrix} 1 & 2 & 3 \end{pmatrix} \\[4pt]
+        B &= \begin{pmatrix} 4 \\ 5 \\ 6 \end{pmatrix}
+        \end{aligned}$$
+        <p>Efectúe el producto $A \cdot B$ y analice la dimensión del resultado.</p>
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            <p>El producto está definido $(3$ columnas de $A$ = $3$ filas de $B)$ y resulta una matriz $1 \times 1$, es
+              decir, un escalar:</p>
+            $$\begin{aligned}
+            A \cdot B &= \begin{pmatrix} 1 & 2 & 3 \end{pmatrix} \begin{pmatrix} 4 \\ 5 \\ 6 \end{pmatrix} \\[4pt]
+            &= (1 \cdot 4) + (2 \cdot 5) + (3 \cdot 6) \\[4pt]
+            &= 4 + 10 + 18 \\[4pt]
+            &= \mathbf{32}
+            \end{aligned}$$
+            <p>Este producto proyecta la relación lineal de los vectores en un único valor numérico.</p>
+          </div>
+        </details>
+      </div>
+
+      <h3 class="section-title" id="sec-2-2">2.2 Potencia de Matrices</h3>
+      <div class="callout callout-def">
+        <p style="margin:0;"><strong>📌 Definición 2.2.1.</strong> Sea $A$ una matriz cuadrada de orden $n$. Para
+          cualquier entero positivo $k$:</p>
+        $$A^k = \underbrace{A \cdot A \cdot \dots \cdot A}_{k \text{ veces}}$$
+
+        <p style="margin:0.5rem 0 0 0;">Por convención, si $A$ es no nula:</p>
+        $$A^0 = I_n$$
+        <p style="margin:0.5rem 0 0 0;">donde $I_n$ es la matriz identidad de orden $n$.</p>
+      </div>
+
+      <div class="example-box">
+        <p><strong>🧩 Ejemplo 2.2.1.</strong> Dada la matriz</p>
+        $$A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$$
+        <p>calcule $A^2$ e interprete el resultado.</p>
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            $$\begin{aligned}
+            A^2 &= \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \\[4pt]
+            &= \begin{pmatrix} 0(0)+1(0) & 0(1)+1(0) \\ 0(0)+0(0) & 0(1)+0(0) \end{pmatrix} \\[4pt]
+            &= \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}
+            \end{aligned}$$
+            <p>Una matriz no nula elevada a una potencia puede resultar en la matriz nula.</p>
+          </div>
+        </details>
+      </div>
+
+      <h3 class="section-title" id="sec-2-3">2.3 Trasposición</h3>
+      <div class="callout callout-def">
+        <p style="margin:0;"><strong>📌 Definición 2.3.1.</strong> La traspuesta de $A$, denotada $A^T$, se obtiene al
+          intercambiar filas por columnas.</p>
+        <p>Si $A$ es de orden $m \times n$, entonces $A^T$ es de orden $n \times m$.</p>
+        <p>Sus elementos cumplen:</p>
+        $$(A^T)_{ij} = a_{ji}$$
+      </div>
+
+      <div class="example-box">
+        <p><strong>🧩 Ejemplo 2.3.1.</strong> Halle la matriz traspuesta $(A^T)$ de la siguiente matriz $A$ de orden $2
+          \times 3$:</p>
+        $$A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}$$
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            <p>Reescribimos secuencialmente cada fila de $A$ como columna:</p>
+
+            <p><strong>Primera fila.</strong> La fila $(1, 2, 3)$ se convierte en la primera columna de
+              $A^T$.</p>
+
+            <p><strong>Segunda fila.</strong> La fila $(4, 5, 6)$ se convierte en la segunda columna de
+              $A^T$.</p>
+
+            $$A^T = \begin{pmatrix} 1 & 4 \\ 2 & 5 \\ 3 & 6 \end{pmatrix}$$
+            <p>El orden ahora es $3 \times 2$.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 4 -->
+    <!-- ===================================================================== -->
+    <section class="card" id="mod-4">
+      <h2 class="module-title"><span class="badge">MÓDULO 04</span> Determinantes</h2>
+
+      <h3 class="section-title" id="sec-4-1">4.1 Definición e Invertibilidad</h3>
+      <div class="callout callout-def">
+        <p style="margin:0;"><strong>📌 Definición 4.1.1.</strong> El <strong>determinante</strong> es una función
+          escalar asignada exclusivamente a matrices cuadradas. Se denota $\det(A)$ o $|A|$, y contiene información
+          sobre la naturaleza del sistema de ecuaciones asociado.</p>
+      </div>
+
+      <div class="callout callout-thm">
+        <p style="margin:0;"><strong>📐 Teorema 4.1.1.</strong> Una matriz cuadrada es <strong>invertible</strong> si y
+          solo si su determinante es distinto de cero:</p>
+        $$A \text{ es invertible} \Leftrightarrow \det(A) \neq 0$$
+        <p style="margin:0.5rem 0 0 0;">Si $\det(A) = 0$, la matriz es <strong>singular</strong> (no invertible) y sus
+          filas/columnas son linealmente dependientes.</p>
+      </div>
+
+      <h3 class="section-title" id="sec-4-2">4.2 Expansión de Laplace</h3>
+      <div class="callout callout-thm">
+        <p style="margin:0;"><strong>📐 Teorema 4.2.1.</strong> Sea $A_{n \times n}$. Su determinante se calcula como:
+        </p>
+        $$\det(A) = \sum_{j=1}^n a_{ij} (-1)^{i+j} \det(M_{ij})$$
+        <p style="margin:0.5rem 0 0 0;">Donde $(-1)^{i+j}$ es el signo alternado $(+$ si $i+j$ par, $-$ si impar), y
+          $M_{ij}$ es la submatriz de orden $(n-1) \times (n-1)$ obtenida al eliminar la fila $i$ y la columna $j$.</p>
+      </div>
+
+      <p>El procedimiento consiste en:</p>
+      <ol>
+        <li>Elegir una fila (o columna) cualquiera.</li>
+        <li>Por cada elemento, determinar el signo según la suma $i+j$.</li>
+        <li>Construir la submatriz $M_{ij}$ eliminando la fila y columna del elemento.</li>
+        <li>Calcular el determinante de la submatriz y multiplicar por el elemento con su signo.</li>
+        <li>Sumar todos los productos.</li>
+      </ol>
+
+      <h4 class="sub-title">Determinante de una matriz $2 \times 2$</h4>
+      <p>Para la matriz</p>
+      $$A = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}$$
+      <p>desarrollando por la primera fila:</p>
+      $$\begin{aligned}
+      \det(A) &= a_{11}(+1)\det(M_{11}) + a_{12}(-1)\det(M_{12}) \\[4pt]
+      &= a_{11}a_{22} - a_{12}a_{21}
+      \end{aligned}$$
+
+      <h4 class="sub-title">Determinante de una matriz $3 \times 3$</h4>
+      <p>Para la matriz</p>
+      $$A = \begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33}
+        \end{pmatrix}$$
+      <p>con signos $(+,-,+)$ en la primera fila:</p>
+      $$\det(A) = a_{11}\det(M_{11}) - a_{12}\det(M_{12}) + a_{13}\det(M_{13})$$
+      $$\begin{aligned}
+      \det(A) &= a_{11}(a_{22}a_{33} - a_{23}a_{32}) \\[4pt]
+      & - a_{12}(a_{21}a_{33} - a_{23}a_{31}) \\[4pt]
+      & + a_{13}(a_{21}a_{32} - a_{22}a_{31})
+      \end{aligned}$$
+
+      <h3 class="section-title" id="sec-4-3">4.3 Ejemplo — Determinante $4 \times 4$ por Laplace</h3>
+      <div class="example-box">
+        <p><strong>🧩 Ejemplo 4.3.1.</strong> Considérese la siguiente matriz $A$ de orden $4 \times 4$:</p>
+        $$A = \begin{pmatrix} 2 & 0 & 1 & 0 \\ 0 & 3 & 0 & 4 \\ -1 & 0 & 0 & 5 \\ 0 & 2 & 0 & 0 \end{pmatrix}$$
+        <p>Calcule el valor de su determinante aplicando el desarrollo por cofactores.</p>
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            <p>Aplicamos el desarrollo a lo largo de la primera fila con signos alternados $(+,-,+,-)$:</p>
+            $$\begin{aligned}
+            \det(A) &= 2\det(M_{11}) - 0\det(M_{12}) \\[4pt]
+            & + 1\det(M_{13}) - 0\det(M_{14})
+            \end{aligned}$$
+
+            <p><strong>Menor $M_{11}$</strong> (eliminando fila 1 y columna 1):</p>
+            $$M_{11} = \begin{pmatrix} 3 & 0 & 4 \\ 0 & 0 & 5 \\ 2 & 0 & 0 \end{pmatrix}$$
+            <p>Su segunda columna es nula, por lo que:</p>
+            $$\det(M_{11}) = 0$$
+
+            <p><strong>Menor $M_{13}$</strong> (eliminando fila 1 y columna 3):</p>
+            $$M_{13} = \begin{pmatrix} 0 & 3 & 4 \\ -1 & 0 & 5 \\ 0 & 2 & 0 \end{pmatrix}$$
+            <p>Desarrollando por la primera columna:</p>
+            $$\begin{aligned}
+            \det(M_{13}) &= -(-1)\cdot\det\begin{pmatrix} 3 & 4 \\ 2 & 0 \end{pmatrix} \\[4pt]
+            &= (+1)(3 \cdot 0 - 4 \cdot 2) \\[4pt]
+            &= -8
+            \end{aligned}$$
+
+            <p>Por lo tanto:</p>
+            $$\begin{aligned}
+            \det(A) &= 2(0) + 1(-8) \\[4pt]
+            &= \mathbf{-8}
+            \end{aligned}$$
+          </div>
+        </details>
+      </div>
+
+      <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 5 -->
+    <!-- ===================================================================== -->
+    <section class="card" id="mod-5">
+      <h2 class="module-title"><span class="badge">MÓDULO 05</span> Operaciones Elementales y Eliminación</h2>
+
+      <h3 class="section-title" id="sec-5-1">5.1 Operaciones Elementales</h3>
+      <div class="callout callout-def">
+        <p style="margin:0;"><strong>📌 Definición 5.1.1.</strong> Transformaciones básicas que permiten modificar las
+          filas de una matriz sin alterar su información esencial:</p>
+
+        <p><strong>Intercambio.</strong> Permutar la posición de dos filas:</p>
+        $$F_i \leftrightarrow F_j$$
+
+        <p><strong>Escalamiento.</strong> Multiplicar todos los elementos de una fila por un escalar no nulo:</p>
+        $$F_i \leftarrow kF_i  (k \neq 0)$$
+
+        <p><strong>Sustitución.</strong> Reemplazar una fila por ella misma más un múltiplo de otra:</p>
+        $$F_i \leftarrow F_i + kF_j$$
+      </div>
+
+      <h4 class="sub-title">Matrices Elementales y Equivalencia por Filas</h4>
+      <p>Cada operación elemental aplicada sobre la matriz identidad define una <strong>matriz elemental</strong>:</p>
+      $$I_n \xrightarrow{\text{1 op.}} E_1$$
+      <p>Cada matriz elemental $E_i$ puede revertirse a la identidad con otra operación elemental del mismo tipo. Si se
+        aplican varias operaciones sucesivas, se define la <strong>matriz de transformación</strong> $E$ como el
+        producto
+        de las matrices elementales asociadas:</p>
+      $$I_n \xrightarrow{op_1} E_1 \xrightarrow{op_2} E_2 \longrightarrow \dots \longrightarrow E_{k-1}
+      \xrightarrow{op_k}
+      E$$
+      <p>Cuando una matriz se deriva de otra por operaciones elementales por filas, se dice que son <strong>equivalentes
+          por filas</strong> (notación $\sim)$.</p>
+
+      <div class="example-box">
+        <p><strong>🧩 Ejemplo 5.1.1.</strong> Dada $I_3$, halle las matrices elementales resultantes al aplicar las
+          siguientes operaciones:</p>
+
+        <p><strong>Operación 1.</strong> Multiplicar la segunda fila por $5$:</p>
+        $$F_2 \leftarrow 5F_2$$
+
+        <p><strong>Operación 2.</strong> Multiplicar la primera fila por $-3$ y sumarla a la tercera:</p>
+        $$F_3 \leftarrow F_3 - 3F_1$$
+
+        <p><strong>Operación 3.</strong> Permutar la segunda y tercera fila:</p>
+        $$F_2 \leftrightarrow F_3$$
+
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            <p><strong>Matriz elemental para $F_2 \leftarrow 5F_2$.</strong></p>
+            $$\begin{pmatrix} 1 & 0 & 0 \\ 0 & 5 & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
+
+            <p><strong>Matriz elemental para $F_3 \leftarrow F_3 - 3F_1$.</strong></p>
+            $$\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ -3 & 0 & 1 \end{pmatrix}$$
+
+            <p><strong>Matriz elemental para $F_2 \leftrightarrow F_3$.</strong></p>
+            $$\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}$$
+          </div>
+        </details>
+      </div>
+
+      <h3 class="section-title" id="sec-5-2">5.2 Eliminación Gaussiana</h3>
+      <p>El objetivo es obtener la <strong>forma escalonada</strong> de una matriz. El primer elemento no nulo de cada
+        fila se denomina <strong>elemento pivote</strong>. Una matriz está en forma escalonada si:</p>
+
+      <p><strong>Condición 1.</strong> Si el pivote es cero, se intercambia la fila con una inferior que tenga elemento
+        no nulo en esa columna.</p>
+
+      <p><strong>Condición 2.</strong> Todos los elementos por debajo de un pivote se anulan usando:</p>
+      $$F_i \leftarrow F_i - \left(\frac{b}{\text{pivote}}\right) F_{\text{pivote}}$$
+      <p>donde $b$ es el elemento a anular.</p>
+
+      <p><strong>Condición 3.</strong> El pivote de una fila inferior está estrictamente a la derecha del pivote de la
+        fila superior.</p>
+
+      <p><strong>Condición 4.</strong> Las filas nulas se ubican al final.</p>
+
+      <p>Al concatenar $A$ con $I$ y aplicar operaciones por fila, se obtienen simultáneamente la forma escalonada $U$ y
+        la matriz de transformación $E$:</p>
+      $$[A \mid I] \xrightarrow{\text{operaciones}} [U \mid E]$$
+      <p>Estas matrices cumplen la relación $EA = U$.</p>
+
+      <div class="example-box">
+        <p><strong>🧩 Ejemplo 5.2.1.</strong> Dada la matriz</p>
+        $$A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 3 & 2 \\ 1 & 1 & 2 \end{pmatrix}$$
+        <p>obtenga su forma escalonada.</p>
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            $$\begin{pmatrix} 1 & 2 & 1 \\ 2 & 3 & 2 \\ 1 & 1 & 2 \end{pmatrix}
+            \xrightarrow{F_2 - 2F_1}
+            \begin{pmatrix} 1 & 2 & 1 \\ 0 & -1 & 0 \\ 1 & 1 & 2 \end{pmatrix}$$
+            $$\xrightarrow{F_3 - F_1}
+            \begin{pmatrix} 1 & 2 & 1 \\ 0 & -1 & 0 \\ 0 & -1 & 1 \end{pmatrix}
+            \xrightarrow{F_3 - F_2}
+            \begin{pmatrix} 1 & 2 & 1 \\ 0 & -1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = U$$
+            <p>Cada pivote se sitúa a la derecha del pivote superior y todos los elementos por debajo son cero.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="example-box">
+        <p><strong>🧩 Ejemplo 5.2.2.</strong> Sea la matriz</p>
+        $$A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 3 & 2 \\ 1 & 1 & 3 \end{pmatrix}$$
+        <p>Obtenga $U$ y $E$ escalonando $[A | I]$.</p>
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            $$[A | I] = \left[\begin{array}{ccc|ccc} 1 & 2 & 1 & 1 & 0 & 0 \\ 2 & 3 & 2 & 0 & 1 & 0 \\ 1 & 1 & 3 & 0 & 0
+            &
+            1 \end{array}\right]$$
+            $$\xrightarrow{F_2 - 2F_1}
+            \left[\begin{array}{ccc|ccc} 1 & 2 & 1 & 1 & 0 & 0 \\ 0 & -1 & 0 & -2 & 1 & 0 \\ 1 & 1 & 3 & 0 & 0 & 1
+            \end{array}\right]$$
+            $$\xrightarrow{F_3 - F_1}
+            \left[\begin{array}{ccc|ccc} 1 & 2 & 1 & 1 & 0 & 0 \\ 0 & -1 & 0 & -2 & 1 & 0 \\ 0 & -1 & 2 & -1 & 0 & 1
+            \end{array}\right]$$
+            $$\xrightarrow{F_3 - F_2}
+            \left[\begin{array}{ccc|ccc} 1 & 2 & 1 & 1 & 0 & 0 \\ 0 & -1 & 0 & -2 & 1 & 0 \\ 0 & 0 & 2 & 1 & -1 & 1
+            \end{array}\right] = [U | E]$$
+            <p>Se verifica entonces la relación $EA = U$.</p>
+          </div>
+        </details>
+      </div>
+
+      <h3 class="section-title" id="sec-5-3">5.3 Eliminación de Gauss-Jordan</h3>
+      <p>Continuando el proceso sobre la forma escalonada se llega a la <strong>forma escalonada reducida por
+          filas</strong>. Requisitos adicionales:</p>
+
+      <p><strong>Requisito 5.</strong> Cada pivote debe ser igual a $1$:</p>
+      $$F_{\text{pivote}} \leftarrow \left(\frac{1}{\text{pivote}}\right) F_{\text{pivote}}$$
+
+      <p><strong>Requisito 6.</strong> Los elementos tanto por encima como por debajo de cada pivote deben ser cero:</p>
+      $$F_i \leftarrow F_i - c \cdot F_{\text{pivote}}$$
+
+      <div class="callout callout-thm">
+        <p style="margin:0;"><strong>📐 Teorema 5.3.1.</strong> Si $A$ es cuadrada de orden $n$ y al aplicar
+          Gauss-Jordan
+          se obtienen $n$ pivotes, entonces $A \sim I_n$. La matriz de transformación $E$ resultante es la inversa de
+          $A$:
+        </p>
+        $$[A \mid I_n] \xrightarrow{\text{operaciones}} [I_n \mid A^{-1}]$$
+        <p style="margin:0.5rem 0 0 0;">En tal caso $A^{-1}A = AA^{-1} = I_n$ y $A$ se denomina
+          <strong>invertible</strong> o <strong>no singular</strong>.
+        </p>
+      </div>
+
+      <p><strong>Propiedades de la forma reducida:</strong></p>
+
+      <p><strong>Unicidad.</strong> La forma escalonada reducida por filas es <strong>única</strong>.</p>
+
+      <p><strong>Rango.</strong> El número de pivotes en la forma escalonada define el <strong>rango</strong> de la
+        matriz, denotado $\text{rango}(A)$ o $\text{ran}(A)$.</p>
+
+      <p><strong>Rango máximo.</strong> Para $A$ de orden $n$:</p>
+      $$U_{red} = I_n \Leftrightarrow \text{rango}(A) = n$$
+      <p>es decir, rango máximo con $n$ pivotes.</p>
+
+      <p><strong>No inversible.</strong> Si $A$ no es inversible:</p>
+      $$U_{red} \neq I_n, \text{rango}(A) < n$$
+      <p>y tiene menos de $n$ pivotes.</p>
+
+      <div class="example-box">
+        <p><strong>🧩 Ejemplo 5.3.1.</strong> Considere las matrices</p>
+        $$A = \begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix},
+        A^{-1} = \begin{pmatrix} 3 & -5 \\ -1 & 2 \end{pmatrix}$$
+        <p>Verifique que $A^{-1}$ es efectivamente la inversa.</p>
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            $$\begin{aligned}
+            AA^{-1} &= \begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix} \begin{pmatrix} 3 & -5 \\ -1 & 2 \end{pmatrix}
+            \\[4pt]
+            &= \begin{pmatrix} 6-5 & -10+10 \\ 3-3 & -5+6 \end{pmatrix} \\[4pt]
+            &= \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I_2
+            \end{aligned}$$
+            <p>Como $AA^{-1} = I_2$, se valida la invertibilidad.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="example-box">
+        <p><strong>🧩 Ejemplo 5.3.2.</strong> Identifique y justifique las estructuras de las siguientes matrices:</p>
+        $$\begin{aligned}
+        A &= \begin{pmatrix} 2 & 3 & 2 & 1 \\ 0 & 0 & 5 & 4 \\ 0 & 0 & 0 & 0 \end{pmatrix} \\[6pt]
+        B &= \begin{pmatrix} 1 & 2 & 0 & 1 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 0 & 0 \end{pmatrix} \\[6pt]
+        C &= \begin{pmatrix} 0 & 1 & 3 \\ 1 & 0 & 2 \end{pmatrix}
+        \end{aligned}$$
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            <p>
+              <strong>Primero:</strong><br>
+              La matriz <em>A</em> (orden 3 &times; 4) tiene pivotes en <em>a</em><sub>11</sub> = 2 y
+              <em>a</em><sub>23</sub> = 5, con la fila 3 nula al final y ceros debajo de cada pivote.
+              Está en forma escalonada, pero no en forma reducida porque el pivote 5 &ne; 1 y hay un 2
+              encima del segundo pivote.
+            </p>
+
+            <p>
+              <strong>Luego:</strong><br>
+              La matriz <em>B</em> (orden 3 &times; 4) tiene pivotes unitarios
+              <em>b</em><sub>11</sub> = 1 y <em>b</em><sub>23</sub> = 1, con ceros debajo y encima de los
+              pivotes correspondientes y la fila nula al final. Está en forma escalonada reducida por filas.
+            </p>
+
+            <p>
+              <strong>Finalmente:</strong><br>
+              La matriz <em>C</em> (orden 2 &times; 3) tiene el primer pivote de la fila 1 en la columna 2 y
+              el de la fila 2 en la columna 1, es decir, a la izquierda del pivote superior. Esto viola la
+              condición de escalonamiento, por lo que <em>C</em> no está en forma escalonada; se corregiría
+              intercambiando <em>F</em><sub>1</sub> &harr; <em>F</em><sub>2</sub>.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 6 -->
+    <!-- ===================================================================== -->
+    <section class="card" id="mod-6">
+      <h2 class="module-title"><span class="badge">MÓDULO 06</span> Sistemas de Ecuaciones Lineales</h2>
+
+      <h3 class="section-title" id="sec-6-1">6.1 Representación Matricial de Sistemas</h3>
+      <p>Un <strong>Sistema de Ecuaciones Lineales</strong> (SEL) es un conjunto de dos o más ecuaciones de primer grado
+        que comparten las mismas variables. El primer paso fundamental en el álgebra lineal es la abstracción de estos
+        sistemas mediante matrices para facilitar su análisis y resolución.</p>
+
+      <div class="callout callout-def">
+        <div class="callout-title">📌 Definición: Sistema de ecuaciones</div>
+        <p style="margin:0;">Un sistema de $m$ ecuaciones lineales con $n$ incógnitas se expresa formalmente como:</p>
+        $$\begin{align*}
+        a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n &= b_1 \\
+        a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n &= b_2 \\
+        \vdots \hspace{2cm} \vdots \hspace{2cm} \vdots & \\
+        a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n &= b_m
+        \end{align*}$$
+
+        <p style="margin:0.5rem 0 0 0;">El cual puede separarse en un producto matricial de la siguiente manera:</p>
+        $$\begin{pmatrix}
+        a_{11} & a_{12} & \dots & a_{1n} \\
+        a_{21} & a_{22} & \dots & a_{2n} \\
+        \vdots & \vdots & \ddots & \vdots \\
+        a_{m1} & a_{m2} & \dots & a_{mn}
+        \end{pmatrix}
+        \begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{pmatrix}
+        =
+        \begin{pmatrix} b_1 \\ b_2 \\ \vdots \\ b_m \end{pmatrix}$$
+
+        <p style="margin:0.5rem 0 0 0;">Este sistema puede condensarse en la forma matricial:</p>
+        $$Ax = b$$
+        <p style="margin:0.5rem 0 0 0;">donde:</p>
+
+        <p><strong>Matriz de coeficientes.</strong></p>
+        $$A \in \mathbb{R}^{m \times n}$$
+        <p>Es la matriz de coeficientes del sistema.</p>
+
+        <p><strong>Vector columna de incógnitas.</strong></p>
+        $$x \in \mathbb{R}^{n \times 1}$$
+        <p>Es el vector columna de incógnitas $(x_1, x_2, \dots, x_n)^T$.</p>
+
+        <p><strong>Vector columna de términos independientes.</strong></p>
+        $$b \in \mathbb{R}^{m \times 1}$$
+        <p>Es el vector columna de términos independientes $(b_1, b_2, \dots, b_m)^T$.</p>
+      </div>
+
+      <p>A partir de esto, definimos la <strong>matriz ampliada</strong> del sistema, denotada como $A^*$ o $[A|b]$,
+        agregando el vector de términos independientes como una última columna separada por una barra vertical:</p>
+      $$A^* = \left[
+      \begin{array}{cccc|c}
+      a_{11} & a_{12} & \dots & a_{1n} & b_1 \\
+      a_{21} & a_{22} & \dots & a_{2n} & b_2 \\
+      \vdots & \vdots & \ddots & \vdots & \vdots \\
+      a_{m1} & a_{m2} & \dots & a_{mn} & b_m
+      \end{array}
+      \right]$$
+
+      <p>Se llama <strong>solución del sistema</strong> en $\mathbb{K}$ a todo conjunto de valores de las incógnitas
+        $\{x_1, x_2, \dots, x_n\}$ que satisfaga simultáneamente las $m$ ecuaciones. Si el sistema tiene solución se
+        denomina <strong>compatible</strong>; en caso contrario <strong>incompatible</strong>.</p>
+
+      <h3 class="section-title" id="sec-6-2">6.2 Criterios de Consistencia</h3>
+      <p>El valor del determinante de la matriz de coeficientes $A$ no solo define la invertibilidad de la matriz, sino
+        que es el indicador principal para clasificar el comportamiento de su SEL asociado.</p>
+
+      <div class="callout callout-thm">
+        <div class="callout-title">📐 Clasificación mediante determinante</div>
+
+        <p><strong>Caso 1: determinante no nulo.</strong> Si</p>
+        $$\det(A) \neq 0$$
+        <p>la matriz es invertible y el sistema es <strong>Consistente Determinado</strong>, garantizando una solución
+          única.</p>
+
+        <p><strong>Caso 2: determinante nulo.</strong> Si</p>
+        $$\det(A) = 0$$
+        <p>la matriz es <strong>singular</strong> y el sistema no posee solución única. Puede ocurrir:</p>
+
+        <p><strong>Subcaso 2.1: contradicción.</strong> Si durante la reducción se obtiene una fila</p>
+        $$[0 \dots 0 \mid c]  \text{con } c \neq 0$$
+        <p>se produce la contradicción $0 = c$. El sistema es <strong>Inconsistente</strong> (sin solución).</p>
+
+        <p><strong>Subcaso 2.2: fila nula.</strong> Si la reducción produce una fila</p>
+        $$[0 \dots 0 \mid 0]$$
+        <p>el sistema es <strong>Consistente Indeterminado</strong> con variables libres (infinitas soluciones).</p>
+      </div>
+
+      <h4 class="sub-title">Clasificación mediante el Análisis de Rangos</h4>
+      <div class="callout callout-thm">
+        <div class="callout-title">📐 Teorema: Clasificación de un SEL</div>
+        <p style="margin:0;">Dado un sistema con $n$ incógnitas, analizamos el rango de $A$ y de la matriz ampliada
+          $A^*$:
+        </p>
+        <div class="table-wrapper" style="margin:0.8rem 0 0 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo de Sistema</th>
+                <th>Condición de los Rangos</th>
+                <th>Soluciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Compatible determinado</td>
+                <td>$\operatorname{rg} A^{*} = \operatorname{rg} A = n$</td>
+                <td>Única</td>
+              </tr>
+              <tr>
+                <td>Compatible indeterminado</td>
+                <td>$\operatorname{rg} A^{*} = \operatorname{rg} A < n$</td>
+                <td>Infinitas (parámetros libres: $n-\operatorname{rg} A)$</td>
+              </tr>
+              <tr>
+                <td>Incompatible</td>
+                <td>$\operatorname{rg} A^{*} = \operatorname{rg} A + 1$</td>
+                <td>No tiene solución</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h4 class="sub-title">Sistemas Homogéneos y Estructura de la Solución General</h4>
+      <div class="callout callout-def">
+        <div class="callout-title">📌 Definición: Sistema Homogéneo</div>
+        <p style="margin:0;">El sistema</p>
+        $$Ax = 0$$
+        <p>se denomina <strong>Homogéneo</strong> y es <strong>siempre consistente</strong>.</p>
+        <p>El vector nulo</p>
+        $$\vec{x} = \vec{0}$$
+        <p>siempre es solución.</p>
+      </div>
+
+      <div class="callout callout-thm">
+        <div class="callout-title">📐 Teorema: Solución general</div>
+        <p style="margin:0;">Sea un sistema $A\vec{x}=\vec{b}$ compatible con una solución particular $\vec{p}$.
+          Entonces la solución general de $A\vec{x}=\vec{b}$ es:</p>
+        $$\vec{x} = \vec{p} + \vec{x}_h$$
+        <p>donde $\vec{x}_h$ es la solución general del sistema homogéneo asociado $A\vec{x}=\vec{0}$.</p>
+      </div>
+
+      <h3 class="section-title" id="sec-6-3">6.3 Métodos Prácticos de Resolución por Eliminación</h3>
+      <p>A dos matrices equivalentes por filas les corresponden sistemas de ecuaciones equivalentes. Para determinar si
+        un
+        sistema tiene solución y obtener ésta, se sustituye el sistema dado por otro equivalente de resolución más
+        sencilla mediante operaciones elementales.</p>
+
+      <div class="callout callout-def">
+        <div class="callout-title">📌 Eliminación de Gauss</div>
+        <p style="margin:0;">Consiste en aplicar operaciones elementales en la matriz aumentada $[A|b]$ para llevarla a
+          una <strong>forma escalonada por filas</strong>. Una vez obtenida, el sistema se resuelve mediante una
+          <strong>sustitución regresiva</strong>.
+        </p>
+      </div>
+
+      <div class="callout callout-def">
+        <div class="callout-title">📌 Eliminación de Gauss-Jordan</div>
+        <p style="margin:0;">Es una extensión del método anterior que continúa el proceso operando tanto debajo como por
+          encima de los pivotes hasta obtener la <strong>forma escalonada reducida por filas</strong>. Permite leer las
+          soluciones directamente.</p>
+      </div>
+
+      <div class="example-box">
+        <div class="example-header">🧩 Ejemplo 6.1:</div>
+        <p>Dado el siguiente sistema de 3 ecuaciones con 3 incógnitas:</p>
+        $$\begin{align*}
+        x + y - z &= 1 \\
+        -2x - y + z &= 2 \\
+        3x &= 3
+        \end{align*}$$
+        <p>Determine su representación matricial $Ax=b$, construya la matriz aumentada $[A|b]$ y analice el tipo de
+          sistema bajo dos escenarios:</p>
+
+        <p><strong>Escenario A.</strong></p>
+        $$b = (1, 2, 3)^T$$
+
+        <p><strong>Escenario B.</strong></p>
+        $$b = (1, 2, 5)^T$$
+
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            <p><strong>Representación matricial:</strong></p>
+            $$\begin{pmatrix} 1 & 1 & -1 \\ -2 & -1 & 1 \\ 3 & 0 & 0 \end{pmatrix}
+            \begin{pmatrix} x \\ y \\ z \end{pmatrix} =
+            \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$$
+
+            <p><strong>Determinante de $A$:</strong></p>
+            $$\det(A) = 1(0) - 1(-3) - 1(3) = 0$$
+            <p>El sistema no tendrá solución única. Construimos la matriz aumentada:</p>
+            $$[A|b] = \left[ \begin{array}{ccc|c}
+            1 & 1 & -1 & 1 \\
+            -2 & -1 & 1 & 2 \\
+            3 & 0 & 0 & 3
+            \end{array} \right]$$
+
+            <p><strong>Escenario A: $b = (1,2,3)^T$ — Inconsistente</strong></p>
+            $$\left[ \begin{array}{ccc|c}
+            1 & 1 & -1 & 1 \\
+            -2 & -1 & 1 & 2 \\
+            3 & 0 & 0 & 3
+            \end{array} \right]
+            \xrightarrow{\substack{F_2 + 2F_1 \\ F_3 - 3F_1}}
+            \left[ \begin{array}{ccc|c}
+            1 & 1 & -1 & 1 \\
+            0 & 1 & -1 & 4 \\
+            0 & -3 & 3 & 0
+            \end{array} \right]
+            \xrightarrow{F_3 + 3F_2}
+            \left[ \begin{array}{ccc|c}
+            1 & 1 & -1 & 1 \\
+            0 & 1 & -1 & 4 \\
+            0 & 0 & 0 & 12
+            \end{array} \right]$$
+            <p>La última fila representa:</p>
+            $$0x + 0y + 0z = 12$$
+            <p>es decir,</p>
+            $$0 = 12$$
+            <p>Es una <strong>contradicción matemática</strong>. El sistema es <strong>Inconsistente</strong> (no tiene
+              solución).</p>
+
+            <p><strong>Escenario B: $b = (1,2,5)^T$ — Inconsistente</strong></p>
+            $$\left[ \begin{array}{ccc|c}
+            1 & 1 & -1 & 1 \\
+            -2 & -1 & 1 & 2 \\
+            3 & 0 & 0 & 5
+            \end{array} \right]
+            \xrightarrow{\substack{F_2 + 2F_1 \\ F_3 - 3F_1}}
+            \left[ \begin{array}{ccc|c}
+            1 & 1 & -1 & 1 \\
+            0 & 1 & -1 & 4 \\
+            0 & -3 & 3 & 2
+            \end{array} \right]
+            \xrightarrow{F_3 + 3F_2}
+            \left[ \begin{array}{ccc|c}
+            1 & 1 & -1 & 1 \\
+            0 & 1 & -1 & 4 \\
+            0 & 0 & 0 & 14
+            \end{array} \right]$$
+            <p>La última fila representa:</p>
+            $$0x + 0y + 0z = 14$$
+            <p>es decir,</p>
+            $$0 = 14$$
+            <p>Es una <strong>contradicción matemática</strong>. El sistema es <strong>Inconsistente</strong> (no tiene
+              solución).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="example-box">
+        <div class="example-header">🧩 Ejemplo 6.2:</div>
+        <p>Dado el siguiente sistema de ecuaciones:</p>
+        $$\begin{align*}
+        x + y + z &= 6 \\
+        2x - y + 3z &= 9 \\
+        -x + 2y - z &= 0
+        \end{align*}$$
+        <p>Resuélvalo aplicando Eliminación de Gauss y luego continúe con Gauss-Jordan hasta la forma escalonada
+          reducida.
+        </p>
+        <details class="solution">
+          <summary>🔍 Ver solución</summary>
+          <div class="solution-content">
+            <p><strong>Fase 1: Eliminación de Gauss (forma escalonada)</strong></p>
+            $$\left[ \begin{array}{ccc|c}
+            1 & 1 & 1 & 6 \\
+            2 & -1 & 3 & 9 \\
+            -1 & 2 & -1 & 0
+            \end{array} \right]
+            \xrightarrow{\substack{F_2 - 2F_1 \\ F_3 + F_1}}
+            \left[ \begin{array}{ccc|c}
+            1 & 1 & 1 & 6 \\
+            0 & -3 & 1 & -3 \\
+            0 & 3 & 0 & 6
+            \end{array} \right]
+            \xrightarrow{F_3 + F_2}
+            \left[ \begin{array}{ccc|c}
+            1 & 1 & 1 & 6 \\
+            0 & -3 & 1 & -3 \\
+            0 & 0 & 1 & 3
+            \end{array} \right]$$
+            <p>Por sustitución hacia atrás:</p>
+            $$\begin{align*}
+            z = 3 &\Rightarrow z = 3 \\
+            -3y + z = -3 \Rightarrow -3y + 3 = -3 &\Rightarrow y = 2 \\
+            x + y + z = 6 \Rightarrow x + 2 + 3 = 6 &\Rightarrow x = 1
+            \end{align*}$$
+
+            <p><strong>Fase 2: Gauss-Jordan (forma escalonada reducida)</strong></p>
+            $$\left[ \begin{array}{ccc|c}
+            1 & 1 & 1 & 6 \\
+            0 & -3 & 1 & -3 \\
+            0 & 0 & 1 & 3
+            \end{array} \right]
+            \xrightarrow{-\frac{1}{3}F_2}
+            \left[ \begin{array}{ccc|c}
+            1 & 1 & 1 & 6 \\
+            0 & 1 & -1/3 & 1 \\
+            0 & 0 & 1 & 3
+            \end{array} \right]$$
+            $$\xrightarrow{\substack{F_1 - F_3 \\ F_2 + \frac{1}{3}F_3}}
+            \left[ \begin{array}{ccc|c}
+            1 & 1 & 0 & 3 \\
+            0 & 1 & 0 & 2 \\
+            0 & 0 & 1 & 3
+            \end{array} \right]
+            \xrightarrow{F_1 - F_2}
+            \left[ \begin{array}{ccc|c}
+            1 & 0 & 0 & 1 \\
+            0 & 1 & 0 & 2 \\
+            0 & 0 & 1 & 3
+            \end{array} \right]$$
+            <p>La matriz está en <strong>forma escalonada reducida por filas</strong>. El vector solución se lee
+              directamente:</p>
+            $$x = 1,  y = 2,  z = 3$$
+            <p>Es un <strong>Sistema Consistente Determinado</strong>.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BIBLIOGRAFÍA -->
+    <!-- ===================================================================== -->
+    <section class="card" id="bibliografia">
+      <h2 class="module-title">📚 Bibliografía</h2>
+      <ul style="line-height:1.9;">
+        <li>Anton, H., &amp; Rorres, C. <em>Elementary Linear Algebra: Applications Version</em>. Wiley.</li>
+        <li>Strang, G. <em>Linear Algebra and Its Applications</em>. Cengage Learning.</li>
+        <li>Lay, D. C., Lay, S. R., &amp; McDonald, J. J. <em>Linear Algebra and Its Applications</em>. Pearson.</li>
+        <li>Grossman, S. I. <em>Álgebra Lineal</em>. McGraw-Hill.</li>
+        <li>Kolman, B., &amp; Hill, D. R. <em>Álgebra Lineal con Aplicaciones y MATLAB</em>. Pearson.</li>
+        <li>Hoffman, K., &amp; Kunze, R. <em>Linear Algebra</em>. Prentice-Hall.</li>
+      </ul>
+      <div class="back-top"><a href="#mapa-de-contenidos">⬆️ Volver al índice</a></div>
+    </section>
+
+    <footer style="text-align:center; color:var(--text-muted); font-size:0.88rem; margin-top:2rem;">
+      <p>Apuntes de Cálculo III — Autor: Diego Linares<br>
+        Documento generado como material de estudio universitario.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    function toggleAllDetails(open) {
+      document.querySelectorAll('details.solution').forEach(function (d) {
+        d.open = open;
+      });
+    }
+  </script>
+
+</body>
+
+</html>
