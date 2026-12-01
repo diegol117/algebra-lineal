@@ -229,7 +229,7 @@
 
       <p><strong>Positividad definida.</strong></p>
       \[
-        \vec{u}\cdot\vec{u} \ge 0, \qquad \vec{u}\cdot\vec{u}=0 \Leftrightarrow \vec{u}=\vec{0}
+        \vec{u}\cdot\vec{u} \ge 0,  \vec{u}\cdot\vec{u}=0 \Leftrightarrow \vec{u}=\vec{0}
       \]
     </div>
 
@@ -239,7 +239,7 @@
       \begin{aligned}
         (c_1\vec{u}_1 + \dots + c_p\vec{u}_p)\cdot\vec{w}
         &= c_1(\vec{u}_1\cdot\vec{w}) + \dots \\[0.5em]
-        &\quad + c_p(\vec{u}_p\cdot\vec{w}).
+        & + c_p(\vec{u}_p\cdot\vec{w}).
       \end{aligned}
     \]
 
@@ -428,14 +428,14 @@
       <p><strong>Conjunto ortogonal.</strong> Un conjunto de vectores es ortogonal cuando todo par de vectores
         distintos es perpendicular:</p>
       \[
-        \vec{u}_i \cdot \vec{u}_j = 0 \quad \text{si } i \ne j.
+        \vec{u}_i \cdot \vec{u}_j = 0  \text{si } i \ne j.
       \]
 
       <p><strong>Conjunto ortonormal.</strong> Un conjunto es ortonormal cuando es ortogonal y además todos sus
         vectores son unitarios:</p>
       \[
         \vec{u}_i\cdot\vec{u}_j = 0 \;\text{si } i \ne j,
-        \qquad
+
         \vec{u}_i\cdot\vec{u}_i = 1.
       \]
     </div>
@@ -523,7 +523,7 @@
 
       <p><strong>Vector ortogonal a un subespacio.</strong> $\vec{z}$ es ortogonal a $W$ si</p>
       \[
-        \vec{z}\cdot\vec{w} = 0 \quad \forall\, \vec{w}\in W.
+        \vec{z}\cdot\vec{w} = 0  \forall\, \vec{w}\in W.
       \]
 
       <p><strong>Subespacios ortogonales.</strong> Dos subespacios $V$ y $W$ son ortogonales si todo
@@ -592,7 +592,7 @@
     \[
       \begin{aligned}
         \vec{y} &= \hat{\vec{y}} + \vec{z}, \\[0.5em]
-        \hat{\vec{y}} &\in H, \quad \vec{z} \in H^\perp.
+        \hat{\vec{y}} &\in H,  \vec{z} \in H^\perp.
       \end{aligned}
     \]
 
@@ -724,7 +724,7 @@
         \begin{aligned}
           \text{proy}_H\vec{y} &=
           \frac{\vec{y}\cdot\vec{u}_1}{\vec{u}_1\cdot\vec{u}_1}\vec{u}_1 + \dots \\[0.5em]
-          &\quad + \frac{\vec{y}\cdot\vec{u}_p}{\vec{u}_p\cdot\vec{u}_p}\vec{u}_p.
+          & + \frac{\vec{y}\cdot\vec{u}_p}{\vec{u}_p\cdot\vec{u}_p}\vec{u}_p.
         \end{aligned}
       \]
     </div>
@@ -735,7 +735,7 @@
       \begin{aligned}
         \text{proy}_H\vec{y} &=
         (\vec{y}\cdot\vec{u}_1)\vec{u}_1 + \dots \\[0.5em]
-        &\quad + (\vec{y}\cdot\vec{u}_p)\vec{u}_p.
+        & + (\vec{y}\cdot\vec{u}_p)\vec{u}_p.
       \end{aligned}
     \]
 
@@ -812,7 +812,7 @@
             \frac{\vec{x}_2\cdot\vec{v}_1}{\vec{v}_1\cdot\vec{v}_1}\vec{v}_1 \\[0.5em]
           \vec{v}_3 &= \vec{x}_3 -
             \frac{\vec{x}_3\cdot\vec{v}_1}{\vec{v}_1\cdot\vec{v}_1}\vec{v}_1 \\[0.3em]
-          &\quad - \frac{\vec{x}_3\cdot\vec{v}_2}{\vec{v}_2\cdot\vec{v}_2}\vec{v}_2 \\[0.5em]
+          & - \frac{\vec{x}_3\cdot\vec{v}_2}{\vec{v}_2\cdot\vec{v}_2}\vec{v}_2 \\[0.5em]
           &\vdots \\[0.5em]
           \vec{v}_k &= \vec{x}_k - \sum_{j=1}^{k-1}
             \frac{\vec{x}_k\cdot\vec{v}_j}{\vec{v}_j\cdot\vec{v}_j}\,\vec{v}_j.
@@ -825,7 +825,7 @@
       \[
         \langle\vec{v}_1,\dots,\vec{v}_k\rangle
         = \langle\vec{x}_1,\dots,\vec{x}_k\rangle
-        \quad \forall k.
+         \forall k.
       \]
 
       <p style="margin:0;">Finalmente, normalizando</p>
@@ -874,7 +874,7 @@
     <h3 class="section-title" id="sec-4-2">4.2 Ejemplo Completo</h3>
 
     <div class="example-box">
-      <div class="example-header">🧩 Ejemplo 4.1: base ortonormal para el plano $x+y+z=0$</div>
+      <div class="example-header">🧩 Ejemplo 4.1:</div>
       <p>Sea $H$ el plano $x+y+z=0$ en $\mathbb{R}^3$. Encontrar una base ortonormal para $H$.</p>
       <details class="solution" open>
         <summary>🔍 Ver solución paso a paso</summary>
@@ -971,7 +971,7 @@
     </div>
 
     <div class="example-box">
-      <div class="example-header">🧩 Ejemplo 4.2: complemento $H^\perp$, proyección y matriz $Q$</div>
+      <div class="example-header">🧩 Ejemplo 4.2:</div>
       <p>Con el mismo $H$ del ejemplo anterior y $\mathbf{v}=(1,2,3)$, calcular $H^\perp$, la proyección
         $\text{proy}_H\mathbf{v}$ y la matriz ortogonal $Q$.</p>
       <details class="solution">
@@ -1145,7 +1145,7 @@
     <h3 class="section-title" id="sec-5-3">5.3 Ejemplo</h3>
 
     <div class="example-box">
-      <div class="example-header">🧩 Ejemplo 5.1: espacios fundamentales de una matriz $3\times4$</div>
+      <div class="example-header">🧩 Ejemplo 5.1: </div>
       <p>Sistema homogéneo:</p>
 
       \[

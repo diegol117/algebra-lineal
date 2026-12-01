@@ -159,7 +159,7 @@
       <div class="callout callout-def">
         <p style="margin:0;"><strong>📌 Definición 1.1.1.</strong> Dos matrices $A$ y $B$ del mismo orden $m \times n$
           son iguales si y solo si todos sus elementos correspondientes coinciden:</p>
-        $$A = B \Leftrightarrow a_{ij} = b_{ij} \quad \forall i, j$$
+        $$A = B \Leftrightarrow a_{ij} = b_{ij}  \forall i, j$$
       </div>
 
       <div class="example-box">
@@ -188,7 +188,7 @@
             $$w = 7$$
 
             <p>Las condiciones necesarias y suficientes para que se cumpla $M = N$ son:</p>
-            $$x = 4,\quad y = -2,\quad z = 3,\quad w = 7$$
+            $$x = 4, y = -2, z = 3, w = 7$$
           </div>
         </details>
       </div>
@@ -448,8 +448,8 @@
       $$\det(A) = a_{11}\det(M_{11}) - a_{12}\det(M_{12}) + a_{13}\det(M_{13})$$
       $$\begin{aligned}
       \det(A) &= a_{11}(a_{22}a_{33} - a_{23}a_{32}) \\[4pt]
-      &\quad - a_{12}(a_{21}a_{33} - a_{23}a_{31}) \\[4pt]
-      &\quad + a_{13}(a_{21}a_{32} - a_{22}a_{31})
+      & - a_{12}(a_{21}a_{33} - a_{23}a_{31}) \\[4pt]
+      & + a_{13}(a_{21}a_{32} - a_{22}a_{31})
       \end{aligned}$$
 
       <h3 class="section-title" id="sec-4-3">4.3 Ejemplo — Determinante $4 \times 4$ por Laplace</h3>
@@ -463,7 +463,7 @@
             <p>Aplicamos el desarrollo a lo largo de la primera fila con signos alternados $(+,-,+,-)$:</p>
             $$\begin{aligned}
             \det(A) &= 2\det(M_{11}) - 0\det(M_{12}) \\[4pt]
-            &\quad + 1\det(M_{13}) - 0\det(M_{14})
+            & + 1\det(M_{13}) - 0\det(M_{14})
             \end{aligned}$$
 
             <p><strong>Menor $M_{11}$</strong> (eliminando fila 1 y columna 1):</p>
@@ -508,7 +508,7 @@
         $$F_i \leftrightarrow F_j$$
 
         <p><strong>Escalamiento.</strong> Multiplicar todos los elementos de una fila por un escalar no nulo:</p>
-        $$F_i \leftarrow kF_i \quad (k \neq 0)$$
+        $$F_i \leftarrow kF_i  (k \neq 0)$$
 
         <p><strong>Sustitución.</strong> Reemplazar una fila por ella misma más un múltiplo de otra:</p>
         $$F_i \leftarrow F_i + kF_j$$
@@ -574,7 +574,7 @@
       <p>Al concatenar $A$ con $I$ y aplicar operaciones por fila, se obtienen simultáneamente la forma escalonada $U$ y
         la matriz de transformación $E$:</p>
       $$[A \mid I] \xrightarrow{\text{operaciones}} [U \mid E]$$
-      <p>Estas matrices cumplen la relación $EA = U$.</p>
+      <p>Estas matrices cumplen la relación $$EA = U$$</p>
 
       <div class="example-box">
         <p><strong>🧩 Ejemplo 5.2.1.</strong> Dada la matriz</p>
@@ -653,12 +653,12 @@
       <p>es decir, rango máximo con $n$ pivotes.</p>
 
       <p><strong>No inversible.</strong> Si $A$ no es inversible:</p>
-      $$U_{red} \neq I_n,\quad \text{rango}(A) < n$$
+      $$U_{red} \neq I_n, \text{rango}(A) < n$$
       <p>y tiene menos de $n$ pivotes.</p>
 
       <div class="example-box">
         <p><strong>🧩 Ejemplo 5.3.1.</strong> Considere las matrices</p>
-        $$A = \begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix}, \qquad
+        $$A = \begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix},$$ $$
         A^{-1} = \begin{pmatrix} 3 & -5 \\ -1 & 2 \end{pmatrix}$$
         <p>Verifique que $A^{-1}$ es efectivamente la inversa.</p>
         <details class="solution">
@@ -795,7 +795,7 @@
         <p>la matriz es <strong>singular</strong> y el sistema no posee solución única. Puede ocurrir:</p>
 
         <p><strong>Subcaso 2.1: contradicción.</strong> Si durante la reducción se obtiene una fila</p>
-        $$[0 \dots 0 \mid c] \quad \text{con } c \neq 0$$
+        $$[0 \dots 0 \mid c]  \text{con } c \neq 0$$
         <p>se produce la contradicción $0 = c$. El sistema es <strong>Inconsistente</strong> (sin solución).</p>
 
         <p><strong>Subcaso 2.2: fila nula.</strong> Si la reducción produce una fila</p>
@@ -1031,7 +1031,7 @@
             \end{array} \right]$$
             <p>La matriz está en <strong>forma escalonada reducida por filas</strong>. El vector solución se lee
               directamente:</p>
-            $$x = 1, \quad y = 2, \quad z = 3$$
+            $$x = 1,  y = 2,  z = 3$$
             <p>Es un <strong>Sistema Consistente Determinado</strong>.</p>
           </div>
         </details>

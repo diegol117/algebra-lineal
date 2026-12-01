@@ -447,3 +447,29 @@ svg.fig.wide {
     font-size: 0.95em;
   }
 }
+
+/* 1) Fórmulas inline en celdas: nunca se parten */
+.table-wrapper table td .katex,
+.table-wrapper table th .katex {
+  white-space: nowrap;
+}
+
+/* 2) Celdas con matemática: no parten palabras/fórmulas */
+.table-wrapper table td,
+.table-wrapper table th {
+  white-space: nowrap;
+  vertical-align: middle;      /* centrado vertical */
+}
+
+/* 3) Scroll horizontal si la fórmula es más ancha que la columna */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;   /* iOS */
+}
+
+/* 4) Si alguna celda SÍ necesita texto largo con salto (p. ej. la columna "Subtemas"), */
+/*    márcala con class="wrap" para revertir el nowrap */
+.table-wrapper table td.wrap,
+.table-wrapper table th.wrap {
+  white-space: normal;
+}

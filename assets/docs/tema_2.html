@@ -228,10 +228,10 @@
         (propiedad de cerradura):</p>
 
       <p><strong>Suma de vectores.</strong> A cada par de vectores se les asigna un único vector:</p>
-      $$u, v \in V \implies u + v \in V$$
+      $$u, v \in V \Rightarrow u + v \in V$$
 
       <p><strong>Multiplicación por un escalar.</strong> A cada escalar y a cada vector se les asigna un único vector:</p>
-      $$\alpha \in F,\; v \in V \implies \alpha \cdot v \in V$$
+      $$\alpha \in F,\; v \in V \Rightarrow \alpha \cdot v \in V$$
     </div>
 
     <h3 class="section-title" id="sec-2-2">2.2 Los Ocho Axiomas</h3>
@@ -271,24 +271,24 @@
     $$u_i \in \mathbb{R}$$
 
     <p><strong>Suma de vectores $(+)$.</strong> Se define operando componente a componente. Si los vectores son:</p>
-    $$u = (u_1, u_2), \quad v = (v_1, v_2)$$
+    $$u = (u_1, u_2),  v = (v_1, v_2)$$
     <p>entonces:</p>
     $$u + v = (u_1 + v_1,\; u_2 + v_2)$$
 
     <p><strong>Multiplicación por un escalar $(\cdot)$.</strong> Si el escalar y el vector son:</p>
-    $$\alpha \in \mathbb{R}, \quad u \in \mathbb{R}^2$$
+    $$\alpha \in \mathbb{R},  u \in \mathbb{R}^2$$
     <p>se multiplica a cada componente del vector de forma individual:</p>
     $$\alpha \cdot u = (\alpha u_1,\; \alpha u_2)$$
 
     <div class="example-box">
-      <div class="example-header">🧩 Ejemplo 2.1: Demostración de los 8 axiomas en $\mathbb{R}^2$</div>
+      <div class="example-header">🧩 Ejemplo 2.1: </div>
       <p>Verifique que las operaciones recién definidas cumplen los 8 axiomas.</p>
       <details class="solution">
         <summary>🔍 Ver demostración paso a paso</summary>
         <div class="solution-content">
           <p>La clave de esta demostración es observar que <strong>todas las propiedades se heredan directamente de
             la aritmética de los números reales</strong>. Sean los vectores:</p>
-          $$u = (u_1, u_2), \quad v = (v_1, v_2), \quad w = (w_1, w_2) \in \mathbb{R}^2$$
+          $$u = (u_1, u_2),  v = (v_1, v_2),  w = (w_1, w_2) \in \mathbb{R}^2$$
           <p>y los escalares:</p>
           $$\alpha, \beta \in \mathbb{R}$$
 
@@ -371,12 +371,12 @@
       vectorial bajo las siguientes definiciones:</p>
 
     <p><strong>Suma de matrices.</strong> Si dos matrices tienen elementos genéricos:</p>
-    $$A, B \in M_{n \times n}(\mathbb{R}), \quad A = (a_{ij}), \quad B = (b_{ij})$$
+    $$A, B \in M_{n \times n}(\mathbb{R}),  A = (a_{ij}),  B = (b_{ij})$$
     <p>su suma se define como:</p>
     $$A + B = (a_{ij} + b_{ij})$$
 
     <p><strong>Multiplicación por un escalar.</strong> Si el escalar y la matriz son:</p>
-    $$\alpha \in \mathbb{R}, \quad A = (a_{ij}) \in M_{n \times n}(\mathbb{R})$$
+    $$\alpha \in \mathbb{R},  A = (a_{ij}) \in M_{n \times n}(\mathbb{R})$$
     <p>el producto se define como:</p>
     $$\alpha A = (\alpha a_{ij})$$
 
@@ -497,10 +497,10 @@
       $$\mathbf{0} \in S$$
 
       <p><strong>Condición 2: cerradura bajo la suma.</strong> Para cualesquiera vectores:</p>
-      $$u, v \in S \implies u + v \in S$$
+      $$u, v \in S \Rightarrow u + v \in S$$
 
       <p><strong>Condición 3: cerradura bajo la multiplicación escalar.</strong> Para cualquier vector y escalar:</p>
-      $$v \in S,\; \alpha \in F \implies \alpha \cdot v \in S$$
+      $$v \in S,\; \alpha \in F \Rightarrow \alpha \cdot v \in S$$
     </div>
 
     <div class="callout callout-thm">
@@ -513,7 +513,7 @@
 
       <p style="margin-bottom:0;">$S$ es un subespacio vectorial de $V$ si y solo si toda combinación lineal de dos de
         sus elementos permanece en el conjunto. Es decir, para cualesquiera escalares y vectores:</p>
-      $$\alpha, \beta \in F, \quad u, w \in S$$
+      $$\alpha, \beta \in F,  u, w \in S$$
       <p>se cumple:</p>
       $$\alpha \cdot u + \beta \cdot w \in S$$
     </div>
@@ -521,7 +521,7 @@
     <h3 class="section-title" id="sec-3-3">3.3 Ejemplos y Contraejemplo</h3>
 
     <div class="example-box">
-      <div class="example-header">🧩 Ejemplo 3.1: Subespacio con una coordenada nula en $\mathbb{R}^3$</div>
+      <div class="example-header">🧩 Ejemplo 3.1:</div>
       <p>Considere el conjunto:</p>
       $$S = \{(x_1, x_2, x_3) \in \mathbb{R}^3 : x_3 = 0\}$$
       <p>Verifique si $S$ es un subespacio vectorial de $\mathbb{R}^3$.</p>
@@ -536,7 +536,7 @@
           $$0 = 0$$
 
           <p><strong>Condición 2: cerradura bajo la suma.</strong> Sean dos vectores en $S$:</p>
-          $$v = (v_1, v_2, 0), \quad w = (w_1, w_2, 0)$$
+          $$v = (v_1, v_2, 0),  w = (w_1, w_2, 0)$$
           <p>Evaluamos su suma:</p>
           $$\begin{aligned}
             v + w &= (v_1, v_2, 0) + (w_1, w_2, 0) && \text{(Definición de } v \text{ y } w\text{)} \\
@@ -547,7 +547,7 @@
           $$v + w \in S$$
 
           <p><strong>Condición 3: cerradura bajo la multiplicación escalar.</strong> Sean:</p>
-          $$v = (v_1, v_2, 0) \in S, \quad \alpha \in \mathbb{R}$$
+          $$v = (v_1, v_2, 0) \in S,  \alpha \in \mathbb{R}$$
           <p>Evaluamos el producto escalar:</p>
           $$\begin{aligned}
             \alpha v &= \alpha(v_1, v_2, 0) && \text{(Definición de } v\text{)} \\
@@ -564,7 +564,7 @@
           <p>porque:</p>
           $$(0,0,0) \in S$$
           <p>Sean:</p>
-          $$v = (v_1, v_2, 0), \quad w = (w_1, w_2, 0) \in S$$
+          $$v = (v_1, v_2, 0),  w = (w_1, w_2, 0) \in S$$
           <p>y los escalares:</p>
           $$\alpha, \beta \in \mathbb{R}$$
           <p>Evaluamos la combinación lineal:</p>
@@ -581,7 +581,7 @@
     </div>
 
     <div class="example-box">
-      <div class="example-header">🧩 Ejemplo 3.2: Subespacio definido por una ecuación lineal en $\mathbb{R}^3$</div>
+      <div class="example-header">🧩 Ejemplo 3.2:</div>
       <p>Considere el conjunto:</p>
       $$S = \{(x_1, x_2, x_3) \in \mathbb{R}^3 : x_1 + x_2 - 2x_3 = 0\}$$
       <p>Verifique si $S$ es un subespacio vectorial de $\mathbb{R}^3$.</p>
@@ -596,9 +596,9 @@
           $$0 + 0 - 2(0) = 0$$
 
           <p><strong>Condición 2: cerradura bajo la suma.</strong> Sean dos vectores en $S$:</p>
-          $$v = (v_1, v_2, v_3), \quad w = (w_1, w_2, w_3)$$
+          $$v = (v_1, v_2, v_3),  w = (w_1, w_2, w_3)$$
           <p>Sabemos por hipótesis que:</p>
-          $$v_1 + v_2 - 2v_3 = 0, \quad w_1 + w_2 - 2w_3 = 0$$
+          $$v_1 + v_2 - 2v_3 = 0,  w_1 + w_2 - 2w_3 = 0$$
           <p>Sumamos ambas ecuaciones miembro a miembro:</p>
           $$\begin{aligned}
             (v_1 + v_2 - 2v_3) + (w_1 + w_2 - 2w_3) &= 0 + 0 && \text{(Suma de las hipótesis)} \\
@@ -610,7 +610,7 @@
           $$v + w \in S$$
 
           <p><strong>Condición 3: cerradura bajo la multiplicación escalar.</strong> Sean:</p>
-          $$v \in S, \quad \alpha \in \mathbb{R}$$
+          $$v \in S,  \alpha \in \mathbb{R}$$
           <p>Sabemos que:</p>
           $$v_1 + v_2 - 2v_3 = 0$$
           <p>Multiplicamos ambos lados por el escalar $\alpha$:</p>
@@ -626,7 +626,7 @@
           <h4 class="sub-title">Test del Subespacio (Forma 2)</h4>
 
           <p>Como $\mathbf{0} \in S$, el conjunto no es vacío. Tomamos:</p>
-          $$v, w \in S, \quad \alpha, \beta \in \mathbb{R}$$
+          $$v, w \in S,  \alpha, \beta \in \mathbb{R}$$
           <p>Multiplicamos la ecuación de $v$ por $\alpha$, la de $w$ por $\beta$, y sumamos ambas igualdades miembro a miembro:</p>
           $$\begin{aligned}
             \alpha(v_1 + v_2 - 2v_3) + \beta(w_1 + w_2 - 2w_3) &= \alpha(0) + \beta(0) && \text{(Combinación lineal)} \\
@@ -804,7 +804,7 @@
       pero siempre manteniendo las líneas de la cuadrícula paralelas y uniformemente espaciadas, sin mover el origen.
       Si observamos las columnas de una matriz de $2 \times 2$, estas nos revelan exactamente dónde aterrizarán los
       vectores de la base estándar:</p>
-    $$\hat{\imath} = (1,0), \qquad \hat{\jmath} = (0,1)$$
+    $$\hat{\imath} = (1,0),  \hat{\jmath} = (0,1)$$
     <p>tras aplicar la transformación.</p>
 
     <div class="diagram-container" style="display: flex; flex-direction: column; align-items: center;">
